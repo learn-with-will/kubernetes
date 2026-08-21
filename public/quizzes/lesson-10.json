@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-10",
+  "lessonId": "lesson-10",
+  "title": "ConfigMaps and Secrets",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "How are the values in a default Kubernetes Secret protected?",
+      "options": [
+        { "id": "a", "text": "They are only base64-encoded (reversible), not encrypted — and stored unencrypted at rest by default" },
+        { "id": "b", "text": "They are strongly encrypted with a per-cluster key automatically" },
+        { "id": "c", "text": "They are hashed so they can never be recovered" },
+        { "id": "d", "text": "They are stored only in the app's memory and never persisted" }
+      ],
+      "answer": "a",
+      "explanation": "Secret values are base64-encoded, which is trivially reversible, and are unencrypted at rest by default. You must add encryption at rest and RBAC to protect them."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which steps actually help protect Secrets? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Enable encryption at rest for Secrets in etcd" },
+        { "id": "b", "text": "Restrict who can read Secrets with RBAC" },
+        { "id": "c", "text": "Commit the Secret manifest to Git because base64 hides it" },
+        { "id": "d", "text": "Use an external secret manager (e.g. Vault, cloud KMS, External Secrets)" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Encryption at rest, tight RBAC, and external secret managers genuinely help. Committing base64 Secrets to Git does not protect them — the values decode in one command."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "A Secret's values are stored using ____ encoding, which is reversible and therefore not a form of encryption.",
+      "answer": ["base64", "base-64", "base 64"],
+      "explanation": "base64 is an encoding, not a cipher; `base64 -d` decodes it instantly. Real protection requires encryption at rest and RBAC."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "You change a value in a ConfigMap, but a running Pod that reads it as an environment variable does not see the change. Why?",
+      "options": [
+        { "id": "a", "text": "Environment variables are read once at container start and do not update; the Pod must restart" },
+        { "id": "b", "text": "ConfigMaps cannot be changed after creation" },
+        { "id": "c", "text": "The change was rejected because base64 was required" },
+        { "id": "d", "text": "Env vars update instantly, so nothing is wrong" }
+      ],
+      "answer": "a",
+      "explanation": "Env vars are fixed at container start. Mounted files, by contrast, are refreshed in the volume over time, so file-based config can update without a restart."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each object or concept to what it is for.",
+      "pairs": [
+        { "left": "ConfigMap", "right": "Non-confidential configuration (log level, URLs)" },
+        { "left": "Secret", "right": "Sensitive data (passwords, tokens, TLS)" },
+        { "left": "Encryption at rest", "right": "Encrypts Secret data stored in etcd" },
+        { "left": "RBAC", "right": "Controls who may read the Secret" }
+      ],
+      "explanation": "ConfigMaps hold non-secret config; Secrets hold sensitive data; encryption at rest and RBAC are what actually protect Secrets."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order the steps to externalise and protect a database password.",
+      "items": [
+        { "id": "create", "text": "Create a Secret with the password (out of Git)" },
+        { "id": "consume", "text": "Reference it in the Pod (env var or mounted file)" },
+        { "id": "encrypt", "text": "Enable encryption at rest for Secrets in etcd" },
+        { "id": "rbac", "text": "Restrict read access with RBAC" }
+      ],
+      "answer": ["create", "consume", "encrypt", "rbac"],
+      "explanation": "Store the credential in a Secret (not the image or Git), consume it in the Pod, then harden with encryption at rest and RBAC."
+    }
+  ]
+}

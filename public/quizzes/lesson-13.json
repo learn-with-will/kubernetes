@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-13",
+  "lessonId": "lesson-13",
+  "title": "Resource Requests, Limits, and QoS",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is a resource REQUEST used for?",
+      "options": [
+        { "id": "a", "text": "Scheduling — the scheduler finds a node whose unreserved capacity fits the Pod's requests" },
+        { "id": "b", "text": "The hard maximum a container may ever use" },
+        { "id": "c", "text": "Building the container image" },
+        { "id": "d", "text": "Deciding the Pod's IP address" }
+      ],
+      "answer": "a",
+      "explanation": "Requests are a reservation the scheduler uses to place the Pod. Limits (not requests) are the runtime maximum."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "A container exceeds its MEMORY limit. What happens?",
+      "options": [
+        { "id": "a", "text": "It is OOMKilled (killed) and then restarted" },
+        { "id": "b", "text": "It is throttled but keeps running" },
+        { "id": "c", "text": "Nothing — memory limits are advisory" },
+        { "id": "d", "text": "The node reboots" }
+      ],
+      "answer": "a",
+      "explanation": "Memory is incompressible, so exceeding its limit gets the container OOMKilled. Exceeding a CPU limit only throttles (slows) the container."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "When a container exceeds its CPU limit it is ____ (slowed), rather than killed.",
+      "answer": ["throttled", "throttle", "cpu throttled", "CPU throttled"],
+      "explanation": "CPU is compressible: over-limit usage is throttled, not killed. Only memory over-limit causes an OOM kill."
+    },
+    {
+      "id": "q4",
+      "type": "match-pair",
+      "prompt": "Match each QoS class to how its requests/limits are set.",
+      "pairs": [
+        { "left": "Guaranteed", "right": "Every container has limits equal to its requests" },
+        { "left": "Burstable", "right": "Some requests/limits are set but not all equal" },
+        { "left": "BestEffort", "right": "No requests or limits set at all" },
+        { "left": "Evicted first under memory pressure", "right": "BestEffort" }
+      ],
+      "explanation": "QoS is derived from requests/limits and sets eviction order: BestEffort is evicted first, Guaranteed last."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which statements are TRUE about requests, limits, and scheduling? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "The sum of requests on a node must fit its capacity" },
+        { "id": "b", "text": "A node can be overcommitted on limits (their sum may exceed capacity)" },
+        { "id": "c", "text": "500m CPU means half of one core's worth of time" },
+        { "id": "d", "text": "A BestEffort Pod is the last to be evicted under memory pressure" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Requests must fit; limits may be overcommitted; 500m is half a core. BestEffort is evicted FIRST, not last."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order what happens for a new Pod with requests 250m/256Mi and limits 500m/512Mi.",
+      "items": [
+        { "id": "sched", "text": "Scheduler checks the requests fit a node's free capacity" },
+        { "id": "place", "text": "The Pod is placed on a node with room" },
+        { "id": "run", "text": "The kubelet runs the container and enforces the limits" },
+        { "id": "bound", "text": "Over-CPU is throttled; over-memory is OOMKilled" }
+      ],
+      "answer": ["sched", "place", "run", "bound"],
+      "explanation": "Requests drive scheduling (fit and place); limits drive runtime enforcement (throttle CPU, OOMKill memory)."
+    }
+  ]
+}

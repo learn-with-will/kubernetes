@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-14",
+  "lessonId": "lesson-14",
+  "title": "Ingress and External Access",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "You apply a perfectly valid Ingress but nothing is reachable. What is the most likely reason?",
+      "options": [
+        { "id": "a", "text": "No Ingress controller is running to implement the Ingress rules" },
+        { "id": "b", "text": "Ingress objects can only route to one Service ever" },
+        { "id": "c", "text": "Ingress requires the Pods to be deleted first" },
+        { "id": "d", "text": "Ingress only works without TLS" }
+      ],
+      "answer": "a",
+      "explanation": "An Ingress is just rules. Without an Ingress controller (ingress-nginx, Traefik, a cloud controller) watching and implementing it, nothing routes."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What kind of traffic does an Ingress handle?",
+      "options": [
+        { "id": "a", "text": "HTTP and HTTPS (layer 7)" },
+        { "id": "b", "text": "Any raw TCP or UDP traffic" },
+        { "id": "c", "text": "Only internal Pod-to-Pod traffic" },
+        { "id": "d", "text": "Only traffic to etcd" }
+      ],
+      "answer": "a",
+      "explanation": "Ingress does HTTP/HTTPS routing. For non-HTTP (raw TCP/UDP) you use a Service of type NodePort or LoadBalancer."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "The field on an Ingress that selects which controller should handle it is spec.____.",
+      "answer": ["ingressClassName", "ingressclassname", "ingress class name"],
+      "explanation": "ingressClassName ties an Ingress to a specific controller (IngressClass), which matters when more than one controller runs."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Which are true reasons to prefer one Ingress over many LoadBalancer Services for HTTP apps? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A single external entry point instead of one per app" },
+        { "id": "b", "text": "Host- and path-based routing to different Services" },
+        { "id": "c", "text": "Centralised TLS termination" },
+        { "id": "d", "text": "It can also expose raw non-HTTP TCP ports directly" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Ingress gives one entry point, HTTP routing, and shared TLS. It does not handle raw non-HTTP traffic — that needs a Service."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each Ingress concept to its meaning.",
+      "pairs": [
+        { "left": "Ingress object", "right": "The routing rules (host/path to Service)" },
+        { "left": "Ingress controller", "right": "The program that implements the rules" },
+        { "left": "pathType Prefix", "right": "Matches a path and everything under it" },
+        { "left": "tls with a Secret", "right": "Terminates HTTPS using a certificate" }
+      ],
+      "explanation": "The object holds rules; the controller enforces them; pathType controls matching; the tls block references a certificate Secret."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order the steps to expose two Services under one HTTPS hostname via Ingress.",
+      "items": [
+        { "id": "controller", "text": "Install an Ingress controller (gets one external address)" },
+        { "id": "tls", "text": "Create a TLS Secret with the certificate and key" },
+        { "id": "ingress", "text": "Apply an Ingress with host/path rules and ingressClassName" },
+        { "id": "route", "text": "Traffic to the hostname is terminated and routed to the right Service" }
+      ],
+      "answer": ["controller", "tls", "ingress", "route"],
+      "explanation": "First a controller must exist; then a TLS Secret and the Ingress rules; only then does traffic get terminated and routed."
+    }
+  ]
+}
