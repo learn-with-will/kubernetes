@@ -43,6 +43,10 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # Enable GitHub Pages (Actions source) on first run using the job's
+          # pages:write token, so no manual Settings → Pages step is needed.
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
