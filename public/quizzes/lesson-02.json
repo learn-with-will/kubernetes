@@ -1,0 +1,80 @@
+{
+  "id": "quiz-lesson-02",
+  "lessonId": "lesson-02",
+  "title": "Containers and Images",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the key difference between a container and a virtual machine?",
+      "options": [
+        { "id": "a", "text": "A container shares the host OS kernel; a VM runs a full guest operating system on virtualized hardware" },
+        { "id": "b", "text": "A container is always larger and slower than a VM" },
+        { "id": "c", "text": "A VM shares the host kernel; a container includes its own kernel" },
+        { "id": "d", "text": "There is no difference; the terms are interchangeable" }
+      ],
+      "answer": "a",
+      "explanation": "Containers virtualize the OS and share the host kernel (lightweight, fast); VMs virtualize hardware and each run a full guest OS (heavier, more isolated)."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What is the relationship between an image and a container?",
+      "options": [
+        { "id": "a", "text": "An image is a read-only template; a container is a running instance started from it" },
+        { "id": "b", "text": "A container is a template; an image is a running instance of it" },
+        { "id": "c", "text": "They are two words for exactly the same thing" },
+        { "id": "d", "text": "An image can only ever start one container" }
+      ],
+      "answer": "a",
+      "explanation": "The image is the read-only template; a container is a running instance. One image can start many identical containers."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "The immutable content hash that pins an image to exact bytes (written @sha256:...) is called the image ____.",
+      "answer": ["digest", "digest (sha256)", "sha256 digest"],
+      "explanation": "A digest is a content hash and is immutable; a tag (like 1.4.2 or latest) is a mutable label that can be re-pointed."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Which statements about Kubernetes and container runtimes are TRUE? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Kubernetes uses a container runtime (like containerd or CRI-O) through the CRI to pull and run containers" },
+        { "id": "b", "text": "Kubernetes builds your container images from a Dockerfile" },
+        { "id": "c", "text": "Removing dockershim broke all Docker-built images" },
+        { "id": "d", "text": "Docker-built images are OCI images and still run on CRI runtimes" }
+      ],
+      "answer": ["a", "d"],
+      "explanation": "Kubernetes runs images via a CRI runtime and never builds them. Removing dockershim did not break images, because Docker builds OCI-standard images that run on containerd/CRI-O."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each image concept to its meaning.",
+      "pairs": [
+        { "left": "Registry", "right": "Server that stores and serves images" },
+        { "left": "Tag", "right": "Mutable human label for a version" },
+        { "left": "Digest", "right": "Immutable content hash of the image" },
+        { "left": "Layer", "right": "Cached, stacked piece of an image filesystem" }
+      ],
+      "explanation": "Images (built in layers) live in a registry and are referenced by a mutable tag or an immutable digest."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order the journey of an image from source to a running container in a cluster.",
+      "items": [
+        { "id": "build", "text": "Build the image from a Dockerfile" },
+        { "id": "push", "text": "Push the image to a registry" },
+        { "id": "ref", "text": "Reference the image in a Kubernetes object" },
+        { "id": "pull", "text": "The kubelet asks the runtime to pull the image" },
+        { "id": "run", "text": "The runtime starts a container from the image" }
+      ],
+      "answer": ["build", "push", "ref", "pull", "run"],
+      "explanation": "You build and push (steps 1-2); Kubernetes references, pulls, and runs (steps 3-5). Kubernetes only ever pulls and runs — it never builds."
+    }
+  ]
+}

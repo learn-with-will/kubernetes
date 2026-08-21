@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-08",
+  "lessonId": "lesson-08",
+  "title": "Services: Stable Networking for Pods",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Why is a Service needed rather than connecting to a Pod's IP directly?",
+      "options": [
+        { "id": "a", "text": "Pod IPs are ephemeral and change when Pods are replaced; a Service gives a stable IP and DNS name" },
+        { "id": "b", "text": "Pods have no IP addresses at all" },
+        { "id": "c", "text": "Services make Pods run faster" },
+        { "id": "d", "text": "A Service is required to build the Pod's image" }
+      ],
+      "answer": "a",
+      "explanation": "Pods are ephemeral and get new IPs when replaced. A Service provides a stable virtual IP and DNS name in front of the changing set of Pods."
+    },
+    {
+      "id": "q2",
+      "type": "fill-blank",
+      "prompt": "The default Service type, a virtual IP reachable only inside the cluster, is called ____.",
+      "answer": ["ClusterIP", "clusterip"],
+      "explanation": "ClusterIP is the default and is reachable only within the cluster — used for Pod-to-Pod and service-to-service traffic."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about how a Service works are TRUE? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "It targets Pods by a label selector" },
+        { "id": "b", "text": "It load-balances traffic across the current healthy matching Pods" },
+        { "id": "c", "text": "port is the Service's own port; targetPort is the Pod's port it forwards to" },
+        { "id": "d", "text": "You maintain the list of backing Pod IPs by hand" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "A Service selects Pods by label, load-balances across healthy ones, and distinguishes port (its own) from targetPort (the Pod's). Kubernetes maintains the Pod-IP list (EndpointSlices) automatically — you never do it by hand."
+    },
+    {
+      "id": "q4",
+      "type": "match-pair",
+      "prompt": "Match each Service type (or object) to its use.",
+      "pairs": [
+        { "left": "ClusterIP", "right": "In-cluster traffic only (default)" },
+        { "left": "NodePort", "right": "Opens a port on every node for external access" },
+        { "left": "LoadBalancer", "right": "Provisions a cloud external load balancer" },
+        { "left": "Ingress", "right": "HTTP host/path routing to several Services" }
+      ],
+      "explanation": "ClusterIP is internal; NodePort and LoadBalancer expose a Service externally; Ingress (a separate object) does HTTP routing to Services."
+    },
+    {
+      "id": "q5",
+      "type": "ordering",
+      "prompt": "A Pod behind a Service is deleted. Order what happens so the client is unaffected.",
+      "items": [
+        { "id": "recreate", "text": "The ReplicaSet creates a replacement Pod" },
+        { "id": "newip", "text": "The new Pod comes up with a new IP" },
+        { "id": "endpoints", "text": "The Service's endpoints update automatically" },
+        { "id": "client", "text": "A client using the Service name keeps working" }
+      ],
+      "answer": ["recreate", "newip", "endpoints", "client"],
+      "explanation": "The controller recreates the Pod (new IP), the Service tracks it by label and refreshes its endpoints, and the client — using the stable Service name — never notices."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "A Service's selector is `app: web` but the Pods are labelled `app: webapp`. What is the result?",
+      "options": [
+        { "id": "a", "text": "The Service has no endpoints, so connections hang or are refused" },
+        { "id": "b", "text": "The Service automatically fixes the label mismatch" },
+        { "id": "c", "text": "The Pods are deleted" },
+        { "id": "d", "text": "Traffic is sent to a random namespace" }
+      ],
+      "answer": "a",
+      "explanation": "A Service targets Pods purely by matching labels. A mismatch means it selects an empty set (no endpoints), so traffic fails even though the Pods are healthy."
+    }
+  ]
+}

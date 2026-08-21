@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-01",
+  "lessonId": "lesson-01",
+  "title": "What Is Kubernetes?",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which statement best describes Kubernetes?",
+      "options": [
+        { "id": "a", "text": "An open-source system for automating the deployment, scaling, and management of containerized applications" },
+        { "id": "b", "text": "A tool that builds container images from source code" },
+        { "id": "c", "text": "A programming language for writing web servers" },
+        { "id": "d", "text": "A cloud provider that rents you virtual machines" }
+      ],
+      "answer": "a",
+      "explanation": "That is the official definition. Kubernetes runs and manages containers; it does not build images (Lesson 2) and is not a language or a cloud provider."
+    },
+    {
+      "id": "q2",
+      "type": "fill-blank",
+      "prompt": "The continuous process where controllers compare desired state to actual state and act to close the gap is called ____.",
+      "answer": ["reconciliation", "the reconciliation loop", "reconciliation loop", "the control loop", "control loop"],
+      "explanation": "Reconciliation (the control loop) is what makes Kubernetes self-healing: controllers keep driving actual state toward the desired state you declared."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these does Kubernetes NOT do for you? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Build your container images from source" },
+        { "id": "b", "text": "Redesign a poorly architected application so it scales" },
+        { "id": "c", "text": "Restart a container that has crashed" },
+        { "id": "d", "text": "Schedule containers onto healthy nodes" }
+      ],
+      "answer": ["a", "b"],
+      "explanation": "Kubernetes runs pre-built images and cannot fix a bad app design. Restarting crashed containers and scheduling onto healthy nodes are exactly what it DOES do."
+    },
+    {
+      "id": "q4",
+      "type": "ordering",
+      "prompt": "Put the desired-state control loop in order, starting from what you do.",
+      "items": [
+        { "id": "submit", "text": "You submit the desired state (e.g. 3 replicas)" },
+        { "id": "observe", "text": "Kubernetes observes the actual state" },
+        { "id": "compare", "text": "It compares actual state to desired state" },
+        { "id": "act", "text": "It acts to close any gap" }
+      ],
+      "answer": ["submit", "observe", "compare", "act"],
+      "explanation": "You declare intent once; the cluster then loops forever: observe actual state, compare to desired, and act to close the gap."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each part of Kubernetes to what it is.",
+      "pairs": [
+        { "left": "Control plane", "right": "Makes global decisions and stores the desired state" },
+        { "left": "Worker node", "right": "Runs your application containers" },
+        { "left": "Controller", "right": "Reconciles actual state toward desired state" },
+        { "left": "CNCF", "right": "Vendor-neutral foundation that hosts Kubernetes" }
+      ],
+      "explanation": "The control plane is the brain; worker nodes run the workloads; controllers run the reconciliation loops; the CNCF is Kubernetes' open-source home."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "A single container crashes and you take no action. What happens, and why?",
+      "options": [
+        { "id": "a", "text": "A controller notices actual state (fewer copies) differs from desired state and starts a replacement" },
+        { "id": "b", "text": "Nothing — Kubernetes only acts when you run a command" },
+        { "id": "c", "text": "The whole cluster restarts to recover" },
+        { "id": "d", "text": "Kubernetes rewrites your application code to prevent the crash" }
+      ],
+      "answer": "a",
+      "explanation": "Self-healing comes from the control loop: the gap between desired and actual state is detected automatically and closed by starting a replacement."
+    }
+  ]
+}
