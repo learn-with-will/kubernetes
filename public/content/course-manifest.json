@@ -1,0 +1,410 @@
+[
+  {
+    "id": "lesson-01",
+    "slug": "what-is-kubernetes",
+    "title": "What Is Kubernetes?",
+    "level": "beginner",
+    "order": 1,
+    "duration": 16,
+    "file": "beginner/what-is-kubernetes.md",
+    "summary": "What Kubernetes actually is — an open-source system for automating the deployment, scaling, and management of containerized applications — the problem it solves, its declarative desired-state model, what a cluster is, and an honest account of what Kubernetes does and does not do.",
+    "tags": [
+      "foundations",
+      "orchestration",
+      "containers",
+      "control-plane",
+      "overview"
+    ]
+  },
+  {
+    "id": "lesson-02",
+    "slug": "containers-and-images",
+    "title": "Containers and Images",
+    "level": "beginner",
+    "order": 2,
+    "duration": 18,
+    "file": "beginner/containers-and-images.md",
+    "summary": "The thing Kubernetes actually runs — containers and the images they come from: how a container differs from a virtual machine, what an image is and how it is tagged, where images live (registries), and how Kubernetes uses a container runtime through the CRI to pull and run them.",
+    "tags": [
+      "containers",
+      "images",
+      "registry",
+      "runtime",
+      "oci"
+    ]
+  },
+  {
+    "id": "lesson-03",
+    "slug": "kubernetes-architecture",
+    "title": "Kubernetes Architecture",
+    "level": "beginner",
+    "order": 3,
+    "duration": 20,
+    "file": "beginner/kubernetes-architecture.md",
+    "summary": "How a Kubernetes cluster is built — the control-plane components (API server, etcd, scheduler, controller manager) that make decisions and store state, and the node components (kubelet, kube-proxy, container runtime) that run your workloads — and how they cooperate through the API server.",
+    "tags": [
+      "architecture",
+      "control-plane",
+      "nodes",
+      "etcd",
+      "kubelet"
+    ]
+  },
+  {
+    "id": "lesson-04",
+    "slug": "pods",
+    "title": "Pods: The Smallest Deployable Unit",
+    "level": "beginner",
+    "order": 4,
+    "duration": 18,
+    "file": "beginner/pods.md",
+    "summary": "The Pod — the smallest thing you deploy in Kubernetes: a group of one or more containers that share a network identity and storage, why most Pods run a single container, the sidecar and init-container patterns, the Pod lifecycle, and why Pods are ephemeral and managed by controllers rather than created by hand.",
+    "tags": [
+      "pods",
+      "containers",
+      "sidecar",
+      "networking",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": "lesson-05",
+    "slug": "kubectl-and-clusters",
+    "title": "kubectl and Your First Cluster",
+    "level": "beginner",
+    "order": 5,
+    "duration": 18,
+    "file": "beginner/kubectl-and-clusters.md",
+    "summary": "How you actually talk to a cluster — kubectl, the command-line tool that sends requests to the API server: getting a local cluster to practice on, the kubeconfig file and contexts, the everyday commands (get, describe, logs, exec, apply), and the difference between imperative and declarative commands.",
+    "tags": [
+      "kubectl",
+      "kubeconfig",
+      "imperative",
+      "declarative",
+      "cli"
+    ]
+  },
+  {
+    "id": "lesson-06",
+    "slug": "yaml-and-manifests",
+    "title": "YAML and Manifests",
+    "level": "beginner",
+    "order": 6,
+    "duration": 18,
+    "file": "beginner/yaml-and-manifests.md",
+    "summary": "The language of Kubernetes configuration — YAML: its maps, lists, and indentation rules, the four top-level fields every Kubernetes object has (apiVersion, kind, metadata, spec), how status is filled in by the system, how to combine objects in one file, and the YAML gotchas that trip up beginners.",
+    "tags": [
+      "yaml",
+      "manifests",
+      "declarative",
+      "api-version",
+      "spec"
+    ]
+  },
+  {
+    "id": "lesson-07",
+    "slug": "deployments-and-replicasets",
+    "title": "Deployments and ReplicaSets",
+    "level": "beginner",
+    "order": 7,
+    "duration": 20,
+    "file": "beginner/deployments-and-replicasets.md",
+    "summary": "The workload you will use most — the Deployment: how it manages a ReplicaSet, which keeps a desired number of identical Pods running and self-healing; how the selector and Pod template tie them together; how to scale by changing one number; and how a Deployment gives you safe rolling updates and rollbacks.",
+    "tags": [
+      "deployments",
+      "replicasets",
+      "scaling",
+      "self-healing",
+      "rollout"
+    ]
+  },
+  {
+    "id": "lesson-08",
+    "slug": "services-and-networking",
+    "title": "Services: Stable Networking for Pods",
+    "level": "beginner",
+    "order": 8,
+    "duration": 20,
+    "file": "beginner/services-and-networking.md",
+    "summary": "How Pods find and reach each other despite changing IPs — the Service: a stable virtual IP and DNS name in front of a set of Pods selected by labels, load-balancing traffic across them; the Service types (ClusterIP, NodePort, LoadBalancer) and how in-cluster DNS turns a Service name into an address.",
+    "tags": [
+      "services",
+      "networking",
+      "clusterip",
+      "dns",
+      "load-balancing"
+    ]
+  },
+  {
+    "id": "lesson-09",
+    "slug": "labels-selectors-namespaces",
+    "title": "Labels, Selectors, and Namespaces",
+    "level": "intermediate",
+    "order": 9,
+    "duration": 18,
+    "file": "intermediate/labels-selectors-namespaces.md",
+    "summary": "How Kubernetes organises and connects objects — labels (key/value tags used to identify and select objects), selectors (the queries that Deployments and Services use to find their Pods), annotations (non-identifying metadata), and namespaces (virtual clusters that scope names) — plus the crucial caveat that a namespace is not a security boundary by default.",
+    "tags": [
+      "labels",
+      "selectors",
+      "namespaces",
+      "annotations",
+      "organization"
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "slug": "configmaps-and-secrets",
+    "title": "ConfigMaps and Secrets",
+    "level": "intermediate",
+    "order": 10,
+    "duration": 20,
+    "file": "intermediate/configmaps-and-secrets.md",
+    "summary": "Keeping configuration out of your images — ConfigMaps for non-confidential settings and Secrets for sensitive values, how Pods consume them as environment variables or mounted files, and the crucial security fact that a Secret is only base64-encoded (not encrypted) by default, so it needs encryption at rest and RBAC to be truly protected.",
+    "tags": [
+      "configmaps",
+      "secrets",
+      "configuration",
+      "base64",
+      "security"
+    ]
+  },
+  {
+    "id": "lesson-11",
+    "slug": "volumes-and-persistent-storage",
+    "title": "Volumes and Persistent Storage",
+    "level": "intermediate",
+    "order": 11,
+    "duration": 20,
+    "file": "intermediate/volumes-and-persistent-storage.md",
+    "summary": "How Pods keep data that outlives a container restart — why a container's filesystem is ephemeral, what a Volume is, and the PersistentVolume / PersistentVolumeClaim / StorageClass trio that lets a Pod request durable storage and get it provisioned dynamically, including access modes and reclaim policies.",
+    "tags": [
+      "volumes",
+      "persistentvolume",
+      "persistentvolumeclaim",
+      "storageclass",
+      "storage"
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "slug": "health-checks-and-probes",
+    "title": "Health Checks: Liveness, Readiness, and Startup Probes",
+    "level": "intermediate",
+    "order": 12,
+    "duration": 20,
+    "file": "intermediate/health-checks-and-probes.md",
+    "summary": "How Kubernetes knows whether your container is healthy and ready — the three probe types: liveness (restart if it fails), readiness (remove from Service traffic if it fails), and startup (protect slow starters) — the ways probes check (HTTP, TCP, exec, gRPC), and how to tune them without causing restart loops.",
+    "tags": [
+      "probes",
+      "liveness",
+      "readiness",
+      "startup",
+      "health"
+    ]
+  },
+  {
+    "id": "lesson-13",
+    "slug": "resource-management",
+    "title": "Resource Requests, Limits, and QoS",
+    "level": "intermediate",
+    "order": 13,
+    "duration": 20,
+    "file": "intermediate/resource-management.md",
+    "summary": "How Kubernetes shares CPU and memory fairly — resource requests (used to schedule Pods onto nodes with room) versus limits (enforced ceilings), why exceeding a CPU limit throttles while exceeding a memory limit gets you OOMKilled, and the three Quality of Service classes that decide who gets evicted first under pressure.",
+    "tags": [
+      "resources",
+      "requests",
+      "limits",
+      "qos",
+      "scheduling"
+    ]
+  },
+  {
+    "id": "lesson-14",
+    "slug": "ingress-and-external-access",
+    "title": "Ingress and External Access",
+    "level": "intermediate",
+    "order": 14,
+    "duration": 20,
+    "file": "intermediate/ingress-and-external-access.md",
+    "summary": "How to expose many HTTP services through one entry point — the Ingress object: host- and path-based routing to Services, TLS termination, and the critical fact that an Ingress does nothing without an Ingress controller running in the cluster to implement its rules.",
+    "tags": [
+      "ingress",
+      "ingress-controller",
+      "routing",
+      "tls",
+      "http"
+    ]
+  },
+  {
+    "id": "lesson-15",
+    "slug": "rolling-updates-and-rollbacks",
+    "title": "Rolling Updates and Rollbacks",
+    "level": "intermediate",
+    "order": 15,
+    "duration": 20,
+    "file": "intermediate/rolling-updates-and-rollbacks.md",
+    "summary": "How a Deployment ships a new version without downtime — the RollingUpdate strategy with maxSurge and maxUnavailable, how readiness probes gate progress, the Recreate strategy for versions that cannot coexist, and how to watch, pause, and roll back a rollout when something goes wrong.",
+    "tags": [
+      "rollout",
+      "rolling-update",
+      "rollback",
+      "strategy",
+      "deployment"
+    ]
+  },
+  {
+    "id": "lesson-16",
+    "slug": "statefulsets-and-daemonsets",
+    "title": "StatefulSets and DaemonSets",
+    "level": "intermediate",
+    "order": 16,
+    "duration": 20,
+    "file": "intermediate/statefulsets-and-daemonsets.md",
+    "summary": "Two workload controllers beyond the Deployment — the StatefulSet, which gives each Pod a stable name, stable per-Pod storage, and ordered rollout for stateful apps like databases; and the DaemonSet, which runs exactly one Pod on every node for node-level agents like log collectors and monitoring.",
+    "tags": [
+      "statefulset",
+      "daemonset",
+      "stable-identity",
+      "storage",
+      "workloads"
+    ]
+  },
+  {
+    "id": "lesson-17",
+    "slug": "rbac-and-security",
+    "title": "RBAC and Cluster Security",
+    "level": "advanced",
+    "order": 17,
+    "duration": 22,
+    "file": "advanced/rbac-and-security.md",
+    "summary": "How Kubernetes controls who can do what — authentication versus authorization, and Role-Based Access Control (RBAC): Roles and ClusterRoles that grant sets of verbs on resources, RoleBindings and ClusterRoleBindings that assign them to users, groups, and ServiceAccounts, all under the principle of least privilege.",
+    "tags": [
+      "rbac",
+      "security",
+      "roles",
+      "serviceaccount",
+      "authorization"
+    ]
+  },
+  {
+    "id": "lesson-18",
+    "slug": "autoscaling",
+    "title": "Autoscaling: HPA, VPA, and Cluster Autoscaler",
+    "level": "advanced",
+    "order": 18,
+    "duration": 20,
+    "file": "advanced/autoscaling.md",
+    "summary": "How Kubernetes scales to match load automatically — the HorizontalPodAutoscaler that adds and removes Pod replicas based on metrics, the VerticalPodAutoscaler that right-sizes each Pod's requests, and the Cluster Autoscaler that adds and removes nodes — plus why the HPA needs a metrics source and resource requests to work.",
+    "tags": [
+      "autoscaling",
+      "hpa",
+      "vpa",
+      "cluster-autoscaler",
+      "metrics"
+    ]
+  },
+  {
+    "id": "lesson-19",
+    "slug": "jobs-and-cronjobs",
+    "title": "Jobs and CronJobs",
+    "level": "advanced",
+    "order": 19,
+    "duration": 18,
+    "file": "advanced/jobs-and-cronjobs.md",
+    "summary": "Running work that finishes, and work that repeats on a schedule — the Job, which runs Pods to successful completion (with completions, parallelism, and retry controls), and the CronJob, which creates Jobs on a cron schedule for recurring tasks like backups, with a concurrency policy to control overlap.",
+    "tags": [
+      "jobs",
+      "cronjobs",
+      "batch",
+      "completions",
+      "parallelism"
+    ]
+  },
+  {
+    "id": "lesson-20",
+    "slug": "helm-and-packaging",
+    "title": "Helm: Packaging and Releasing Apps",
+    "level": "advanced",
+    "order": 20,
+    "duration": 20,
+    "file": "advanced/helm-and-packaging.md",
+    "summary": "The package manager for Kubernetes — Helm: how a chart bundles templated manifests, default values, and metadata; how installing a chart with your values creates a named release; and how upgrade and rollback manage that release's life, so one parameterised package deploys to many environments.",
+    "tags": [
+      "helm",
+      "charts",
+      "templates",
+      "releases",
+      "values"
+    ]
+  },
+  {
+    "id": "lesson-21",
+    "slug": "observability",
+    "title": "Observability: Logs, Metrics, and Events",
+    "level": "advanced",
+    "order": 21,
+    "duration": 20,
+    "file": "advanced/observability.md",
+    "summary": "How to see what is happening in a cluster — the three signals: logs (what your app wrote to stdout/stderr), metrics (numeric measurements over time, via metrics-server and Prometheus), and Events (what the control plane did to objects) — why all three are ephemeral by default, and why you aggregate them centrally.",
+    "tags": [
+      "observability",
+      "logs",
+      "metrics",
+      "events",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "lesson-22",
+    "slug": "network-policies-and-pod-security",
+    "title": "Network Policies and Pod Security",
+    "level": "advanced",
+    "order": 22,
+    "duration": 22,
+    "file": "advanced/network-policies-and-pod-security.md",
+    "summary": "Locking down traffic and workloads — NetworkPolicies that turn the default allow-all network into least-privilege allow rules (and why they need a CNI that enforces them), and Pod-level security: the Pod Security Standards enforced by Pod Security Admission, plus the securityContext settings that stop containers running as root or escalating privileges.",
+    "tags": [
+      "network-policy",
+      "security",
+      "pod-security",
+      "isolation",
+      "least-privilege"
+    ]
+  },
+  {
+    "id": "lesson-23",
+    "slug": "custom-resources-and-operators",
+    "title": "Custom Resources and Operators",
+    "level": "advanced",
+    "order": 23,
+    "duration": 20,
+    "file": "advanced/custom-resources-and-operators.md",
+    "summary": "How to extend Kubernetes with your own object types — CustomResourceDefinitions that teach the API a new kind, the Custom Resources you then create like built-in objects, and the Operator pattern that pairs a CRD with a custom controller so a reconcile loop actually manages your application's day-to-day operations.",
+    "tags": [
+      "crd",
+      "custom-resources",
+      "operators",
+      "controllers",
+      "extensibility"
+    ]
+  },
+  {
+    "id": "lesson-24",
+    "slug": "production-capstone",
+    "title": "Capstone: Deploying a Production-Ready Application",
+    "level": "advanced",
+    "order": 24,
+    "duration": 24,
+    "file": "advanced/production-capstone.md",
+    "summary": "Bringing the whole course together — deploying a realistic three-tier application (web, API, database) to production and applying every practice learned: namespaces and labels, Deployments and a StatefulSet with requests, limits, and probes, ConfigMaps and Secrets, Services and an Ingress with TLS, autoscaling, RBAC, NetworkPolicies, and Pod security — ending with a production-readiness checklist.",
+    "tags": [
+      "capstone",
+      "production",
+      "best-practices",
+      "deployment",
+      "review"
+    ]
+  }
+]

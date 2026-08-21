@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-19",
+  "lessonId": "lesson-19",
+  "title": "Jobs and CronJobs",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "How does a Job differ from a Deployment?",
+      "options": [
+        { "id": "a", "text": "A Job runs Pods to successful completion and then finishes; a Deployment keeps Pods running forever" },
+        { "id": "b", "text": "A Job can only ever run one Pod; a Deployment runs many" },
+        { "id": "c", "text": "A Job provides a stable network identity; a Deployment does not" },
+        { "id": "d", "text": "There is no difference" }
+      ],
+      "answer": "a",
+      "explanation": "Jobs are run-to-completion (migrations, batch work); Deployments are for always-on servers. Using a Deployment for a finishing task restarts it forever."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Which restartPolicy values are valid for a Job's Pods?",
+      "options": [
+        { "id": "a", "text": "OnFailure or Never" },
+        { "id": "b", "text": "Always or OnFailure" },
+        { "id": "c", "text": "Always only" },
+        { "id": "d", "text": "Any value works" }
+      ],
+      "answer": "a",
+      "explanation": "A Job's Pods must be able to finish, so restartPolicy must be OnFailure or Never. Always (run forever) contradicts run-to-completion and is rejected."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "A CronJob creates a ____ on each scheduled tick, which then runs the Pods.",
+      "answer": ["Job", "job"],
+      "explanation": "A CronJob is a Job factory on a timer: it creates a Job on each schedule tick, and that Job runs the Pods."
+    },
+    {
+      "id": "q4",
+      "type": "match-pair",
+      "prompt": "Match each Job/CronJob field to what it controls.",
+      "pairs": [
+        { "left": "completions", "right": "How many Pods must succeed" },
+        { "left": "parallelism", "right": "How many Pods run at once" },
+        { "left": "backoffLimit", "right": "Retries before the Job is marked Failed" },
+        { "left": "concurrencyPolicy", "right": "What happens when scheduled runs overlap" }
+      ],
+      "explanation": "completions/parallelism/backoffLimit shape a Job; concurrencyPolicy (Allow/Forbid/Replace) governs overlapping CronJob runs."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which are valid concurrencyPolicy values for a CronJob? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Allow" },
+        { "id": "b", "text": "Forbid" },
+        { "id": "c", "text": "Replace" },
+        { "id": "d", "text": "Restart" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Allow (run concurrently), Forbid (skip the new run), and Replace (cancel the old, start the new) are the three policies. Restart is not one of them."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order what happens for a CronJob backup at 02:00 with concurrencyPolicy Forbid.",
+      "items": [
+        { "id": "tick", "text": "The schedule reaches 02:00" },
+        { "id": "check", "text": "The controller checks whether the previous run is still going" },
+        { "id": "create", "text": "If none is running, it creates a new Job" },
+        { "id": "run", "text": "The Job runs the backup Pod to completion" }
+      ],
+      "answer": ["tick", "check", "create", "run"],
+      "explanation": "On the tick, Forbid makes the controller skip if the prior run is still active; otherwise it creates a Job that runs the Pod to completion."
+    }
+  ]
+}

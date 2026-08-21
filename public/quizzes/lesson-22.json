@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-22",
+  "lessonId": "lesson-22",
+  "title": "Network Policies and Pod Security",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the default network behaviour between Pods in a cluster?",
+      "options": [
+        { "id": "a", "text": "Allow-all — any Pod can reach any other Pod until a NetworkPolicy restricts it" },
+        { "id": "b", "text": "Deny-all — Pods cannot talk until you allow them" },
+        { "id": "c", "text": "Only Pods in the same namespace can talk, others are blocked" },
+        { "id": "d", "text": "All traffic is encrypted and isolated automatically" }
+      ],
+      "answer": "a",
+      "explanation": "By default the network is flat and permissive; any Pod can reach any other (even across namespaces). You add NetworkPolicies for isolation."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "You write a correct NetworkPolicy but traffic still flows freely. What is the most likely reason?",
+      "options": [
+        { "id": "a", "text": "The CNI network plugin does not enforce NetworkPolicy, so it is silently ignored" },
+        { "id": "b", "text": "NetworkPolicies only work on Deployments, not Pods" },
+        { "id": "c", "text": "You must restart the whole cluster first" },
+        { "id": "d", "text": "NetworkPolicies are deny-only and cannot allow anything" }
+      ],
+      "answer": "a",
+      "explanation": "Like an Ingress needing a controller, a NetworkPolicy needs a CNI that enforces it (Calico, Cilium, ...). Without one, policies exist in the API but do nothing."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "The built-in controller that enforces the Pod Security Standards per namespace (and replaced PodSecurityPolicy) is Pod Security ____.",
+      "answer": ["Admission", "admission", "Pod Security Admission", "PSA"],
+      "explanation": "Pod Security Admission (PSA) enforces Privileged/Baseline/Restricted per namespace via labels; it replaced the removed PodSecurityPolicy."
+    },
+    {
+      "id": "q4",
+      "type": "match-pair",
+      "prompt": "Match each Pod Security Standard or setting to its meaning.",
+      "pairs": [
+        { "left": "Privileged", "right": "Unrestricted (trusted system workloads)" },
+        { "left": "Baseline", "right": "Blocks known privilege escalations (sensible minimum)" },
+        { "left": "Restricted", "right": "Heavily hardened best practices (non-root, etc.)" },
+        { "left": "runAsNonRoot", "right": "Refuse to run the container as root" }
+      ],
+      "explanation": "The three standards range from unrestricted to heavily hardened; securityContext settings like runAsNonRoot implement the hardening."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which securityContext settings harden a container? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "runAsNonRoot: true" },
+        { "id": "b", "text": "allowPrivilegeEscalation: false" },
+        { "id": "c", "text": "capabilities: drop: [\"ALL\"]" },
+        { "id": "d", "text": "privileged: true" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Running non-root, forbidding privilege escalation, and dropping capabilities all harden a container. privileged: true does the opposite — it grants broad host access."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order the steps to lock a service down to least privilege.",
+      "items": [
+        { "id": "deny", "text": "Apply a default-deny-ingress policy to the namespace" },
+        { "id": "allow", "text": "Add a narrow policy allowing only the required flow (web to api)" },
+        { "id": "psa", "text": "Enforce a Pod Security Standard (e.g. Restricted) on the namespace" },
+        { "id": "ctx", "text": "Give the container a hardened securityContext (non-root, drop caps)" }
+      ],
+      "answer": ["deny", "allow", "psa", "ctx"],
+      "explanation": "Deny by default, allow only what is needed (network least privilege), then enforce a Pod Security level and harden the container (workload least privilege)."
+    }
+  ]
+}

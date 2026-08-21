@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-17",
+  "lessonId": "lesson-17",
+  "title": "RBAC and Cluster Security",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the difference between authentication and authorization?",
+      "options": [
+        { "id": "a", "text": "Authentication verifies who you are; authorization decides what you may do" },
+        { "id": "b", "text": "Authentication decides what you may do; authorization verifies who you are" },
+        { "id": "c", "text": "They are two names for the same check" },
+        { "id": "d", "text": "Authentication applies to Pods; authorization applies to nodes" }
+      ],
+      "answer": "a",
+      "explanation": "Authentication establishes identity; authorization (RBAC is the main authorizer) decides whether that identity may perform an action."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Are RBAC rules allow-based or deny-based?",
+      "options": [
+        { "id": "a", "text": "Allow-only and additive — there is no deny rule" },
+        { "id": "b", "text": "Deny-only — you list what is forbidden" },
+        { "id": "c", "text": "Both allow and deny rules, with deny winning" },
+        { "id": "d", "text": "Neither — RBAC does not restrict anything" }
+      ],
+      "answer": "a",
+      "explanation": "RBAC grants are allow-only and additive; a subject can act if any binding permits it. You restrict access by granting fewer permissions, not by writing denials."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "The identity a Pod uses to authenticate to the API server is a ____.",
+      "answer": ["ServiceAccount", "service account", "serviceaccount"],
+      "explanation": "Every Pod runs as a ServiceAccount (the namespace default unless specified). Give apps dedicated, minimal ServiceAccounts."
+    },
+    {
+      "id": "q4",
+      "type": "match-pair",
+      "prompt": "Match each RBAC object to what it is.",
+      "pairs": [
+        { "left": "Role", "right": "Permissions within one namespace" },
+        { "left": "ClusterRole", "right": "Cluster-wide permissions (or cluster-scoped resources)" },
+        { "left": "RoleBinding", "right": "Grants a role to subjects in a namespace" },
+        { "left": "ClusterRoleBinding", "right": "Grants a ClusterRole across the whole cluster" }
+      ],
+      "explanation": "Roles/ClusterRoles define permissions; RoleBindings/ClusterRoleBindings attach them to subjects at namespace or cluster scope."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which are good least-privilege practices? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Give each app a dedicated ServiceAccount with a minimal Role" },
+        { "id": "b", "text": "Prefer namespaced Roles over ClusterRoles when possible" },
+        { "id": "c", "text": "Bind cluster-admin to the default ServiceAccount to avoid trouble" },
+        { "id": "d", "text": "Reuse one ClusterRole via per-namespace RoleBindings instead of a cluster-wide binding" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Dedicated minimal ServiceAccounts, namespaced Roles, and per-namespace RoleBindings all follow least privilege. Binding cluster-admin to the default SA is the opposite — it lets any Pod control the cluster."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order the steps to give an app read-only access to Pods in its namespace.",
+      "items": [
+        { "id": "sa", "text": "Create a dedicated ServiceAccount for the app" },
+        { "id": "role", "text": "Create a Role allowing get/list/watch on pods" },
+        { "id": "bind", "text": "Create a RoleBinding tying the ServiceAccount to the Role" },
+        { "id": "use", "text": "Set the Pod's serviceAccountName to that ServiceAccount" }
+      ],
+      "answer": ["sa", "role", "bind", "use"],
+      "explanation": "Create the identity, define the minimal permissions, bind them together, and run the Pod as that ServiceAccount — least privilege end to end."
+    }
+  ]
+}

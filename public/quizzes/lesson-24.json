@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-24",
+  "lessonId": "lesson-24",
+  "title": "Capstone: Deploying a Production-Ready Application",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "match-pair",
+      "prompt": "Match each part of a web/api/database app to the right Kubernetes object.",
+      "pairs": [
+        { "left": "Stateless web/api tier", "right": "Deployment + ClusterIP Service" },
+        { "left": "Database", "right": "StatefulSet + PVCs + headless Service" },
+        { "left": "External HTTPS access", "right": "Ingress with TLS" },
+        { "left": "Automatic scaling", "right": "HorizontalPodAutoscaler" }
+      ],
+      "explanation": "Stateless tiers use Deployments/Services with an HPA; the database needs a StatefulSet with per-Pod storage; one Ingress terminates TLS at the edge."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which practices belong on a production-readiness checklist? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Pin images to a tag or digest (not latest)" },
+        { "id": "b", "text": "Set resource requests and limits, and add readiness/liveness probes" },
+        { "id": "c", "text": "Default-deny NetworkPolicies plus explicit allows, and enforced Pod security" },
+        { "id": "d", "text": "Commit Secrets to Git since base64 protects them" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Pinned images, requests/limits + probes, and least-privilege networking/Pod security are all essential. Committing base64 Secrets to Git protects nothing — a key mistake."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "Why should the database tier be a StatefulSet rather than a Deployment?",
+      "options": [
+        { "id": "a", "text": "It needs stable identity and per-Pod durable storage, which a StatefulSet provides" },
+        { "id": "b", "text": "Deployments cannot run more than one replica" },
+        { "id": "c", "text": "StatefulSets are always faster than Deployments" },
+        { "id": "d", "text": "Databases must never have storage" }
+      ],
+      "answer": "a",
+      "explanation": "A database needs stable per-member identity and its own persistent storage — exactly the StatefulSet's guarantees. A Deployment's interchangeable Pods sharing one volume can corrupt data."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "For network least privilege, you start each namespace with a default-____ policy and then add explicit allow rules.",
+      "answer": ["deny", "default-deny"],
+      "explanation": "Default-deny then allow is the safe baseline: select all Pods with no allow rules, then permit only required flows like web to api and api to db."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "The team ships everything correctly but forgets resource requests. What is a likely consequence?",
+      "options": [
+        { "id": "a", "text": "The CPU-based HPA cannot compute utilization and never scales, and Pods become BestEffort (evicted first)" },
+        { "id": "b", "text": "Nothing — requests are optional and never matter" },
+        { "id": "c", "text": "The Ingress stops terminating TLS" },
+        { "id": "d", "text": "The database loses its PersistentVolume" }
+      ],
+      "answer": "a",
+      "explanation": "Requests underpin both HPA utilization math and QoS. Without them, autoscaling breaks and Pods are first to be evicted — production readiness is a chain."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order how a request flows through the production stack.",
+      "items": [
+        { "id": "ingress", "text": "HTTPS hits the Ingress (TLS terminated)" },
+        { "id": "web", "text": "Routed to Service web, then a web Pod" },
+        { "id": "api", "text": "web calls Service api, then an api Pod" },
+        { "id": "db", "text": "api reads/writes the database via its headless Service" }
+      ],
+      "answer": ["ingress", "web", "api", "db"],
+      "explanation": "Traffic enters at the Ingress, reaches the web tier, which calls the api tier, which talks to the database — with NetworkPolicies allowing only those hops."
+    }
+  ]
+}
