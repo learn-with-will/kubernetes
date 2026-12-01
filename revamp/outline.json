@@ -1,0 +1,987 @@
+{
+ "tracks": [
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "blurb": "From \"why Kubernetes\" to the café's API and website running on your own cluster.",
+   "level": "beginner"
+  },
+  {
+   "id": "real-apps",
+   "title": "Running real apps",
+   "blurb": "Configuration, health checks, resources, the database with storage, more workload types and traffic from outside.",
+   "level": "intermediate"
+  },
+  {
+   "id": "production",
+   "title": "Kubernetes in production",
+   "blurb": "Deep dives, picked as you need them: security, scheduling, scaling, packaging and delivery, observability, extending Kubernetes and running clusters.",
+   "level": "advanced"
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "id": "kubernetes-basics",
+   "track": "foundations",
+   "title": "Kubernetes",
+   "blurb": "Why one server stops being enough for the café, and what Kubernetes does about it.",
+   "lessons": [
+    {
+     "slug": "container-orchestration",
+     "title": "Container orchestration",
+     "kind": "concept",
+     "from": [
+      1
+     ],
+     "content": "The café after the Docker course: one server and what goes wrong; orchestration; desired state and reconciliation in plain words (stepped diagram: want 3, have 2, start 1)."
+    },
+    {
+     "slug": "kubernetes",
+     "title": "Kubernetes",
+     "kind": "concept",
+     "from": [
+      1
+     ],
+     "content": "The official definition word by word; K8s; from Borg to the CNCF; what Kubernetes does and leaves to you; a cluster = control plane + nodes; where clusters come from."
+    },
+    {
+     "slug": "containers-and-images",
+     "title": "Container images and runtimes",
+     "kind": "concept",
+     "from": [
+      2
+     ],
+     "content": "Image, container, registry, tag; Kubernetes runs OCI images through a container runtime (containerd, CRI-O) via the CRI; dockershim removal (1.24) doesn't break Docker-built images."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "id": "cluster-architecture",
+   "track": "foundations",
+   "title": "Cluster architecture",
+   "blurb": "The parts of a cluster and what happens between kubectl apply and a running container.",
+   "lessons": [
+    {
+     "slug": "control-plane",
+     "title": "The control plane",
+     "kind": "concept",
+     "from": [
+      3
+     ],
+     "content": "API server (the only door), etcd, scheduler, controller manager, cloud controller manager; everything talks through the API server."
+    },
+    {
+     "slug": "nodes",
+     "title": "Nodes",
+     "kind": "concept",
+     "from": [
+      3
+     ],
+     "content": "kubelet, container runtime, kube-proxy; add-ons (DNS, network plugin); from kubectl apply to a running container (stepped diagram)."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "id": "first-cluster",
+   "track": "foundations",
+   "title": "Your first cluster",
+   "blurb": "A local three-node cluster, the kubectl tool, and the café's images inside the cluster.",
+   "lessons": [
+    {
+     "slug": "local-clusters",
+     "title": "Local clusters",
+     "kind": "task",
+     "from": [
+      5
+     ],
+     "content": "kind, minikube, Docker Desktop, k3d compared; install kubectl (version skew) and kind; a cluster config with one control-plane node and two workers; kubectl get nodes; deleting a cluster."
+    },
+    {
+     "slug": "kubectl",
+     "title": "kubectl",
+     "kind": "task",
+     "from": [
+      5
+     ],
+     "content": "Command shape; get, describe, explain, api-resources; -o wide, -o yaml, JSONPath; the control-plane parts in kube-system."
+    },
+    {
+     "slug": "cafe-images",
+     "title": "The café's images",
+     "kind": "task",
+     "from": [],
+     "content": "The API and website files from the Docker course; docker build; kind load docker-image; the cluster's own image store; why not :latest (pull policy)."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "id": "pod-basics",
+   "track": "foundations",
+   "title": "Pods",
+   "blurb": "The smallest thing Kubernetes runs: what a Pod is, how it lives and dies, and why one won't start.",
+   "lessons": [
+    {
+     "slug": "pods",
+     "title": "Pods",
+     "kind": "task",
+     "from": [
+      4
+     ],
+     "content": "Containers sharing a network address and storage; the café API's first Pod manifest; apply, get pods -o wide, logs, port-forward, delete."
+    },
+    {
+     "slug": "pod-lifecycle",
+     "title": "The Pod lifecycle",
+     "kind": "concept",
+     "from": [
+      4
+     ],
+     "content": "Phases, container states, restartPolicy, restart back-off; a deleted Pod is gone for good."
+    },
+    {
+     "slug": "pod-wont-start",
+     "title": "A Pod that won't start",
+     "kind": "troubleshoot",
+     "from": [
+      4
+     ],
+     "content": "ImagePullBackOff (typo, image not loaded, :latest), CrashLoopBackOff (logs --previous), Pending (events in describe)."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "id": "objects-and-manifests",
+   "track": "foundations",
+   "title": "Objects and manifests",
+   "blurb": "Describing what you want in YAML files, and naming and grouping what you create.",
+   "lessons": [
+    {
+     "slug": "yaml-for-kubernetes",
+     "title": "YAML for Kubernetes",
+     "kind": "concept",
+     "from": [
+      6
+     ],
+     "content": "Maps, lists, indentation, --- between documents; quoting traps; multi-line strings; what kubectl prints for broken YAML."
+    },
+    {
+     "slug": "manifests",
+     "title": "Manifests",
+     "kind": "task",
+     "from": [
+      6
+     ],
+     "content": "apiVersion, kind, metadata, spec, status; API groups and versions; kubectl create --dry-run=client -o yaml; explain; apply vs create; kubectl diff; a k8s/ folder in Git."
+    },
+    {
+     "slug": "labels-and-selectors",
+     "title": "Labels and selectors",
+     "kind": "concept",
+     "from": [
+      9
+     ],
+     "content": "Labels on the café's Pods; equality and set selectors, -l; recommended app.kubernetes.io labels; annotations."
+    },
+    {
+     "slug": "namespaces",
+     "title": "Namespaces",
+     "kind": "task",
+     "from": [
+      9
+     ],
+     "content": "A new cluster's namespaces; a cafe namespace; -n and a default namespace for the context; namespaced vs cluster-wide objects; deleting a namespace."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "id": "deployment-basics",
+   "track": "foundations",
+   "title": "Deployments",
+   "blurb": "Keeping copies of the API running, and changing versions without stopping it.",
+   "lessons": [
+    {
+     "slug": "deployments-and-replicasets",
+     "title": "Deployments",
+     "kind": "task",
+     "from": [
+      7
+     ],
+     "content": "Deployment → ReplicaSet → Pods (stepped diagram); the café API with 3 replicas; self-healing; kubectl scale; owner references."
+    },
+    {
+     "slug": "rolling-updates-and-rollbacks",
+     "title": "Rolling updates and rollbacks",
+     "kind": "task",
+     "from": [
+      15
+     ],
+     "content": "Changing the image; RollingUpdate vs Recreate; maxSurge/maxUnavailable (stepped diagram); rollout status, history, undo; a bad tag stuck mid-rollout."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "id": "service-networking",
+   "track": "foundations",
+   "title": "Services",
+   "blurb": "A stable name and address in front of changing Pods, and the first project.",
+   "lessons": [
+    {
+     "slug": "services",
+     "title": "Services",
+     "kind": "task",
+     "from": [
+      8
+     ],
+     "content": "Pod addresses change; a ClusterIP Service: selector, port, targetPort; EndpointSlices; a throwaway Pod and port-forward."
+    },
+    {
+     "slug": "service-discovery",
+     "title": "Service discovery",
+     "kind": "concept",
+     "from": [
+      8
+     ],
+     "content": "Cluster DNS names; how a Service's virtual address reaches a Pod (kube-proxy, stepped diagram); connection-level balancing."
+    },
+    {
+     "slug": "service-types",
+     "title": "Service types",
+     "kind": "concept",
+     "from": [
+      8,
+      14
+     ],
+     "content": "ClusterIP, NodePort, LoadBalancer, ExternalName; headless in one line; LoadBalancer on kind with cloud-provider-kind; why web traffic enters through a Gateway."
+    },
+    {
+     "slug": "service-no-endpoints",
+     "title": "A Service with no endpoints",
+     "kind": "troubleshoot",
+     "from": [
+      8
+     ],
+     "content": "Selector vs labels, wrong targetPort, Pods not ready, wrong namespace; get endpointslices, describe service, a debug Pod."
+    },
+    {
+     "slug": "project-cafe-on-your-cluster",
+     "title": "Project: the café on your cluster",
+     "kind": "build",
+     "from": [],
+     "content": "Namespace cafe; Deployments and Services for api and web; one kubectl apply -f k8s/; scale, update, roll back; the site through port-forward."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "id": "configuration",
+   "track": "real-apps",
+   "title": "Configuration",
+   "blurb": "Settings and passwords that live outside the image.",
+   "lessons": [
+    {
+     "slug": "configmaps",
+     "title": "ConfigMaps",
+     "kind": "task",
+     "from": [
+      10
+     ],
+     "content": "Settings as environment variables and files; what happens when one changes; subPath; immutable ConfigMaps."
+    },
+    {
+     "slug": "secrets",
+     "title": "Secrets",
+     "kind": "task",
+     "from": [
+      10
+     ],
+     "content": "The database password; kubectl create secret generic; base64 is not encryption; who can read Secrets; encryption at rest; keeping them out of Git."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "id": "health-checks",
+   "track": "real-apps",
+   "title": "Health checks",
+   "blurb": "How Kubernetes knows a Pod is alive and ready, and how Pods stop without dropping orders.",
+   "lessons": [
+    {
+     "slug": "probes",
+     "title": "Probes",
+     "kind": "concept",
+     "from": [
+      12
+     ],
+     "content": "Liveness, readiness, startup and what each failure does; httpGet, tcpSocket, exec, grpc; timing fields."
+    },
+    {
+     "slug": "probe-design",
+     "title": "Probe design",
+     "kind": "task",
+     "from": [
+      12
+     ],
+     "content": "Probes for the café: readiness may check the database, liveness must not; a startup probe; probe failures in describe."
+    },
+    {
+     "slug": "pod-termination",
+     "title": "Pod termination",
+     "kind": "concept",
+     "from": [],
+     "content": "Removed from the Service and SIGTERM at the same time, grace period, SIGKILL (stepped diagram); terminationGracePeriodSeconds, preStop; deploys without dropped orders."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "id": "compute-resources",
+   "track": "real-apps",
+   "title": "Resources",
+   "blurb": "CPU and memory: what Pods ask for, what they may use, and what happens when a node runs short.",
+   "lessons": [
+    {
+     "slug": "requests-and-limits",
+     "title": "Requests and limits",
+     "kind": "concept",
+     "from": [
+      13
+     ],
+     "content": "CPU and memory units; requests for scheduling, limits as the ceiling; throttling vs OOM kill; in-place resize (stable since 1.35)."
+    },
+    {
+     "slug": "qos-and-eviction",
+     "title": "QoS classes and eviction",
+     "kind": "concept",
+     "from": [
+      13
+     ],
+     "content": "Guaranteed, Burstable, BestEffort; which Pods go first when a node runs short; eviction vs OOM kill."
+    },
+    {
+     "slug": "quotas-and-defaults",
+     "title": "Quotas and defaults",
+     "kind": "task",
+     "from": [
+      13
+     ],
+     "content": "A LimitRange with defaults for cafe, a ResourceQuota with caps; what someone over the quota sees."
+    },
+    {
+     "slug": "container-keeps-restarting",
+     "title": "A container that keeps restarting",
+     "kind": "troubleshoot",
+     "from": [],
+     "content": "OOMKilled and exit code 137, a liveness probe failing under load, CrashLoopBackOff; describe Last State, logs --previous, events."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "id": "storage",
+   "track": "real-apps",
+   "title": "Storage",
+   "blurb": "Files that outlive a container, shared between containers, and the café's database.",
+   "lessons": [
+    {
+     "slug": "volumes",
+     "title": "Volumes",
+     "kind": "concept",
+     "from": [
+      11
+     ],
+     "content": "Container files vanish on restart; emptyDir, configMap and secret volumes, hostPath and why to avoid it; volumeMounts."
+    },
+    {
+     "slug": "init-and-sidecar-containers",
+     "title": "Init and sidecar containers",
+     "kind": "concept",
+     "from": [
+      4
+     ],
+     "content": "Init containers run first; sidecar containers (restartPolicy: Always, stable since 1.33) start before and stop after the app; a log sidecar sharing an emptyDir."
+    },
+    {
+     "slug": "persistent-volumes",
+     "title": "Persistent volumes",
+     "kind": "task",
+     "from": [
+      11
+     ],
+     "content": "PV, PVC, StorageClass; dynamic provisioning on kind; access modes, reclaim policy; PostgreSQL with a claim; what survives which delete."
+    },
+    {
+     "slug": "statefulsets",
+     "title": "StatefulSets",
+     "kind": "task",
+     "from": [
+      16
+     ],
+     "content": "PostgreSQL as a StatefulSet: stable names, headless Service, volumeClaimTemplates, ordered start; why running databases yourself is hard."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "id": "more-workloads",
+   "track": "real-apps",
+   "title": "Workloads",
+   "blurb": "Work that runs to completion, on a schedule, or once on every node.",
+   "lessons": [
+    {
+     "slug": "jobs",
+     "title": "Jobs",
+     "kind": "task",
+     "from": [
+      19
+     ],
+     "content": "The database migration as a Job; completions, parallelism, backoffLimit, activeDeadlineSeconds, ttlSecondsAfterFinished; kubectl wait."
+    },
+    {
+     "slug": "cronjobs",
+     "title": "CronJobs",
+     "kind": "task",
+     "from": [
+      19
+     ],
+     "content": "The nightly sales report; schedule syntax, timeZone (stable since 1.27), concurrencyPolicy, history limits, missed runs; kubectl create job --from."
+    },
+    {
+     "slug": "daemonsets",
+     "title": "DaemonSets",
+     "kind": "task",
+     "from": [
+      16
+     ],
+     "content": "One Pod per node (a log collector); the control-plane taint; update strategy."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "id": "traffic-from-outside",
+   "track": "real-apps",
+   "title": "Traffic from outside",
+   "blurb": "Getting customers' requests into the cluster by name, and the whole café on Kubernetes.",
+   "lessons": [
+    {
+     "slug": "ingress",
+     "title": "Ingress",
+     "kind": "concept",
+     "from": [
+      14
+     ],
+     "content": "Ingress rules plus a controller; host and path routing; TLS; ingressClassName; ingress-nginx retired in March 2026; new features go to Gateway API."
+    },
+    {
+     "slug": "gateway-api",
+     "title": "Gateway API",
+     "kind": "concept",
+     "from": [
+      14
+     ],
+     "content": "GatewayClass, Gateway, HTTPRoute and who owns each; what it fixes compared with Ingress; implementations."
+    },
+    {
+     "slug": "http-routing",
+     "title": "HTTP routing",
+     "kind": "task",
+     "from": [
+      14
+     ],
+     "content": "cloud-provider-kind's Gateway API support; a Gateway and HTTPRoutes for the café; host names; TLS from a Secret; a canary with weighted backendRefs."
+    },
+    {
+     "slug": "project-whole-cafe",
+     "title": "Project: the whole café on Kubernetes",
+     "kind": "build",
+     "from": [],
+     "content": "Web, API and PostgreSQL with storage and a Secret, a ConfigMap, probes, resources, a migration Job, the nightly report, a Gateway route; a rolling update with no failed orders."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "id": "security",
+   "track": "production",
+   "title": "Security",
+   "blurb": "Who may do what in the cluster, what Pods may do, and which Pods may talk to which.",
+   "lessons": [
+    {
+     "slug": "authentication-and-kubeconfig",
+     "title": "Authentication and kubeconfig",
+     "kind": "concept",
+     "from": [
+      5,
+      17
+     ],
+     "content": "The kubeconfig file and switching contexts safely; certificates, tokens, OIDC; service accounts and their tokens."
+    },
+    {
+     "slug": "rbac",
+     "title": "RBAC",
+     "kind": "task",
+     "from": [
+      17
+     ],
+     "content": "Role, ClusterRole, RoleBinding, ClusterRoleBinding; read-only access for the kitchen team; a service account for the report job; kubectl auth can-i."
+    },
+    {
+     "slug": "pod-security",
+     "title": "Pod security",
+     "kind": "task",
+     "from": [
+      22
+     ],
+     "content": "securityContext for the café API; Pod Security Standards and the restricted label; PodSecurityPolicy removed in 1.25."
+    },
+    {
+     "slug": "network-policies",
+     "title": "Network policies",
+     "kind": "task",
+     "from": [
+      22
+     ],
+     "content": "Default allow; default-deny, then web → API → database; DNS egress; enforcement depends on the network plugin (kind since v0.24)."
+    },
+    {
+     "slug": "admission-control",
+     "title": "Admission control",
+     "kind": "concept",
+     "from": [],
+     "content": "What happens after authorization (stepped diagram); built-in admission; ValidatingAdmissionPolicy with CEL (stable since 1.30); webhooks and policy engines."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "id": "scheduling",
+   "track": "production",
+   "title": "Scheduling",
+   "blurb": "Which node a Pod lands on, keeping copies apart, and taking nodes out for maintenance.",
+   "lessons": [
+    {
+     "slug": "node-selection",
+     "title": "Node selection",
+     "kind": "concept",
+     "from": [],
+     "content": "Filter then score; nodeSelector, node affinity; taints and tolerations; the database on the node with the fast disk."
+    },
+    {
+     "slug": "spreading-pods",
+     "title": "Spreading Pods",
+     "kind": "task",
+     "from": [],
+     "content": "Pod anti-affinity and topology spread constraints; zones in managed clusters; priority classes in brief."
+    },
+    {
+     "slug": "node-maintenance",
+     "title": "Node maintenance",
+     "kind": "task",
+     "from": [],
+     "content": "cordon, drain, uncordon on kind; PodDisruptionBudgets; what a drain does to a bare Pod."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "id": "scaling",
+   "track": "production",
+   "title": "Autoscaling",
+   "blurb": "More Pods and more nodes for the lunch rush, and fewer afterwards.",
+   "lessons": [
+    {
+     "slug": "horizontal-pod-autoscaler",
+     "title": "Horizontal Pod Autoscaler",
+     "kind": "task",
+     "from": [
+      18
+     ],
+     "content": "metrics-server on kind; an autoscaling/v2 HPA for the API; a lunch-rush load; kubectl get hpa --watch; scale-down stabilization; why requests must be set."
+    },
+    {
+     "slug": "vertical-and-cluster-autoscaling",
+     "title": "Vertical and cluster autoscaling",
+     "kind": "concept",
+     "from": [
+      18
+     ],
+     "content": "VerticalPodAutoscaler and in-place resize; Cluster Autoscaler and Karpenter; how the three work together."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "id": "packaging-and-delivery",
+   "track": "production",
+   "title": "Packaging and delivery",
+   "blurb": "One set of manifests for every environment, charts, and Git as the source of truth.",
+   "lessons": [
+    {
+     "slug": "kustomize",
+     "title": "Kustomize",
+     "kind": "task",
+     "from": [],
+     "content": "A base and overlays for dev and prod; configMapGenerator and hashed names; kubectl apply -k, kubectl kustomize."
+    },
+    {
+     "slug": "helm",
+     "title": "Helm",
+     "kind": "task",
+     "from": [
+      20
+     ],
+     "content": "Charts, releases, values; installing a chart from an OCI registry; upgrade, rollback, uninstall; Helm 4 and what changed from Helm 3."
+    },
+    {
+     "slug": "helm-charts",
+     "title": "Helm charts",
+     "kind": "task",
+     "from": [
+      20
+     ],
+     "content": "A chart for the café: Chart.yaml, templates, values.yaml; helm template, helm lint; when Kustomize is enough."
+    },
+    {
+     "slug": "gitops",
+     "title": "GitOps",
+     "kind": "concept",
+     "from": [],
+     "content": "Git as the source of truth; Argo CD and Flux keep the cluster equal to a repository; from image build to sync; drift."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "id": "cluster-observability",
+   "track": "production",
+   "title": "Observability",
+   "blurb": "Seeing what the café's Pods and the cluster are doing, and finding out why something broke.",
+   "lessons": [
+    {
+     "slug": "logs-and-events",
+     "title": "Logs and events",
+     "kind": "task",
+     "from": [
+      21
+     ],
+     "content": "kubectl logs flags, kubectl events; logs on a node and their rotation; cluster-wide logging with a DaemonSet collector."
+    },
+    {
+     "slug": "metrics",
+     "title": "Metrics",
+     "kind": "concept",
+     "from": [
+      21
+     ],
+     "content": "metrics-server and kubectl top; Prometheus scraping the API's /metrics; the control plane's metrics; traces in one paragraph."
+    },
+    {
+     "slug": "debugging",
+     "title": "Debugging",
+     "kind": "task",
+     "from": [
+      21
+     ],
+     "content": "From symptom to cause: describe, events, logs, exec, kubectl debug with an ephemeral container (stable since 1.25), debugging a node."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "id": "extending-kubernetes",
+   "track": "production",
+   "title": "Extending Kubernetes",
+   "blurb": "New kinds of objects, and controllers that run complex apps for you.",
+   "lessons": [
+    {
+     "slug": "custom-resources",
+     "title": "Custom resources",
+     "kind": "concept",
+     "from": [
+      23
+     ],
+     "content": "CustomResourceDefinitions (a Backup resource for the café's database); schema validation; kubectl get works for them; a CRD alone does nothing."
+    },
+    {
+     "slug": "operators",
+     "title": "Operators",
+     "kind": "concept",
+     "from": [
+      23
+     ],
+     "content": "A custom controller that runs an app like a human operator; the reconcile loop (stepped diagram); a PostgreSQL operator in brief; how to judge one."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "id": "cluster-operations",
+   "track": "production",
+   "title": "Cluster operations",
+   "blurb": "Clusters someone else runs for you, and keeping any cluster up to date.",
+   "lessons": [
+    {
+     "slug": "managed-kubernetes",
+     "title": "Managed Kubernetes",
+     "kind": "concept",
+     "from": [],
+     "content": "What EKS, GKE and AKS run for you and what stays yours; node pools; shared responsibility; what drives the bill."
+    },
+    {
+     "slug": "versions-and-upgrades",
+     "title": "Versions and upgrades",
+     "kind": "concept",
+     "from": [],
+     "content": "Three releases a year and about 14 months of patches; version skew; deprecated and removed APIs; upgrade order."
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "id": "final-project",
+   "track": "production",
+   "title": "Final project",
+   "blurb": "Everything together: the café, secured, scaled and shipped.",
+   "lessons": [
+    {
+     "slug": "production-capstone",
+     "title": "Project: the café in production",
+     "kind": "build",
+     "from": [
+      24
+     ],
+     "content": "Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill."
+    }
+   ]
+  }
+ ],
+ "legacy": [
+  {
+   "n": 1,
+   "slug": "what-is-kubernetes",
+   "title": "What Is Kubernetes?",
+   "lessons": [
+    "container-orchestration",
+    "kubernetes"
+   ]
+  },
+  {
+   "n": 2,
+   "slug": "containers-and-images",
+   "title": "Containers and Images",
+   "lessons": [
+    "containers-and-images"
+   ]
+  },
+  {
+   "n": 3,
+   "slug": "kubernetes-architecture",
+   "title": "Kubernetes Architecture",
+   "lessons": [
+    "control-plane",
+    "nodes"
+   ]
+  },
+  {
+   "n": 4,
+   "slug": "pods",
+   "title": "Pods: The Smallest Deployable Unit",
+   "lessons": [
+    "pods",
+    "pod-lifecycle",
+    "pod-wont-start",
+    "init-and-sidecar-containers"
+   ]
+  },
+  {
+   "n": 5,
+   "slug": "kubectl-and-clusters",
+   "title": "kubectl and Your First Cluster",
+   "lessons": [
+    "local-clusters",
+    "kubectl",
+    "authentication-and-kubeconfig"
+   ]
+  },
+  {
+   "n": 6,
+   "slug": "yaml-and-manifests",
+   "title": "YAML and Manifests",
+   "lessons": [
+    "yaml-for-kubernetes",
+    "manifests"
+   ]
+  },
+  {
+   "n": 7,
+   "slug": "deployments-and-replicasets",
+   "title": "Deployments and ReplicaSets",
+   "lessons": [
+    "deployments-and-replicasets"
+   ]
+  },
+  {
+   "n": 8,
+   "slug": "services-and-networking",
+   "title": "Services: Stable Networking for Pods",
+   "lessons": [
+    "services",
+    "service-discovery",
+    "service-types",
+    "service-no-endpoints"
+   ]
+  },
+  {
+   "n": 9,
+   "slug": "labels-selectors-namespaces",
+   "title": "Labels, Selectors, and Namespaces",
+   "lessons": [
+    "labels-and-selectors",
+    "namespaces"
+   ]
+  },
+  {
+   "n": 10,
+   "slug": "configmaps-and-secrets",
+   "title": "ConfigMaps and Secrets",
+   "lessons": [
+    "configmaps",
+    "secrets"
+   ]
+  },
+  {
+   "n": 11,
+   "slug": "volumes-and-persistent-storage",
+   "title": "Volumes and Persistent Storage",
+   "lessons": [
+    "volumes",
+    "persistent-volumes"
+   ]
+  },
+  {
+   "n": 12,
+   "slug": "health-checks-and-probes",
+   "title": "Health Checks: Liveness, Readiness, and Startup Probes",
+   "lessons": [
+    "probes",
+    "probe-design"
+   ]
+  },
+  {
+   "n": 13,
+   "slug": "resource-management",
+   "title": "Resource Requests, Limits, and QoS",
+   "lessons": [
+    "requests-and-limits",
+    "qos-and-eviction",
+    "quotas-and-defaults"
+   ]
+  },
+  {
+   "n": 14,
+   "slug": "ingress-and-external-access",
+   "title": "Ingress and External Access",
+   "lessons": [
+    "ingress",
+    "gateway-api",
+    "http-routing"
+   ]
+  },
+  {
+   "n": 15,
+   "slug": "rolling-updates-and-rollbacks",
+   "title": "Rolling Updates and Rollbacks",
+   "lessons": [
+    "rolling-updates-and-rollbacks"
+   ]
+  },
+  {
+   "n": 16,
+   "slug": "statefulsets-and-daemonsets",
+   "title": "StatefulSets and DaemonSets",
+   "lessons": [
+    "statefulsets",
+    "daemonsets"
+   ]
+  },
+  {
+   "n": 17,
+   "slug": "rbac-and-security",
+   "title": "RBAC and Cluster Security",
+   "lessons": [
+    "rbac",
+    "authentication-and-kubeconfig"
+   ]
+  },
+  {
+   "n": 18,
+   "slug": "autoscaling",
+   "title": "Autoscaling: HPA, VPA, and Cluster Autoscaler",
+   "lessons": [
+    "horizontal-pod-autoscaler",
+    "vertical-and-cluster-autoscaling"
+   ]
+  },
+  {
+   "n": 19,
+   "slug": "jobs-and-cronjobs",
+   "title": "Jobs and CronJobs",
+   "lessons": [
+    "jobs",
+    "cronjobs"
+   ]
+  },
+  {
+   "n": 20,
+   "slug": "helm-and-packaging",
+   "title": "Helm: Packaging and Releasing Apps",
+   "lessons": [
+    "helm",
+    "helm-charts"
+   ]
+  },
+  {
+   "n": 21,
+   "slug": "observability",
+   "title": "Observability: Logs, Metrics, and Events",
+   "lessons": [
+    "logs-and-events",
+    "metrics",
+    "debugging"
+   ]
+  },
+  {
+   "n": 22,
+   "slug": "network-policies-and-pod-security",
+   "title": "Network Policies and Pod Security",
+   "lessons": [
+    "network-policies",
+    "pod-security"
+   ]
+  },
+  {
+   "n": 23,
+   "slug": "custom-resources-and-operators",
+   "title": "Custom Resources and Operators",
+   "lessons": [
+    "custom-resources",
+    "operators"
+   ]
+  },
+  {
+   "n": 24,
+   "slug": "production-capstone",
+   "title": "Capstone: Deploying a Production-Ready Application",
+   "lessons": [
+    "production-capstone"
+   ]
+  }
+ ]
+}

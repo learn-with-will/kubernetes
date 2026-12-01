@@ -1,0 +1,118 @@
+{
+  "$schema": "https://raw.githubusercontent.com/learn-with-will/course-shell/main/course.schema.json",
+  "id": "kubernetes",
+  "name": "Kubernetes Learn",
+  "subject": "Kubernetes",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "From \"why Kubernetes\" to the café's API and website running on your own cluster.",
+      "level": "beginner"
+    },
+    {
+      "id": "real-apps",
+      "title": "Running real apps",
+      "blurb": "Configuration, health checks, resources, the database with storage, more workload types and traffic from outside.",
+      "level": "intermediate"
+    },
+    {
+      "id": "production",
+      "title": "Kubernetes in production",
+      "blurb": "Deep dives, picked as you need them: security, scheduling, scaling, packaging and delivery, observability, extending Kubernetes and running clusters.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn Kubernetes step by step: Pods, Deployments and Services on your own cluster, then configuration, health checks, storage and traffic routing, and running Kubernetes in production, with one running example, quizzes and progress tracking.",
+  "brand": {
+    "color": "#326ce5",
+    "scale": {
+      "50": "#eef4fe",
+      "100": "#dbe7fc",
+      "200": "#bed3f9",
+      "300": "#91b4f3",
+      "400": "#5d8bea",
+      "500": "#326ce5",
+      "600": "#2a5fd0",
+      "700": "#2350ad",
+      "800": "#21458c",
+      "900": "#1f3c72",
+      "950": "#152447"
+    },
+    "gradient": [
+      "#326ce5",
+      "#06b6d4",
+      "#2350ad"
+    ],
+    "gradientDark": [
+      "#5d8bea",
+      "#26c2dc",
+      "#2a5fd0"
+    ],
+    "favicon": "assets/favicon.svg"
+  },
+  "home": {
+    "badge": "Rebuilt as a clear path for beginners",
+    "headline": [
+      "Learn ",
+      "Kubernetes",
+      " one clear step at a time."
+    ],
+    "searchExamples": [
+      "Pod",
+      "Service",
+      "Rolling update"
+    ],
+    "featuredLesson": "deployments-and-replicasets",
+    "featuredCode": {
+      "lang": "yaml",
+      "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: cafe-api\nspec:\n  replicas: 3\n  selector:\n    matchLabels: {app: cafe-api}"
+    },
+    "quizPreview": {
+      "topic": "Pods",
+      "prompt": "You delete a Pod that you created on its own, without a Deployment. What happens?",
+      "options": [
+        "It is gone for good",
+        "Kubernetes starts a new copy",
+        "It restarts on the same node"
+      ],
+      "selected": 0
+    }
+  },
+  "codeLanguages": [
+    "yaml",
+    "bash",
+    "powershell",
+    "json",
+    "docker",
+    "javascript",
+    "nginx"
+  ]
+}

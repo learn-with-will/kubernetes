@@ -1,0 +1,255 @@
+[
+  {
+    "id": "kubernetes-basics",
+    "title": "Kubernetes",
+    "blurb": "Why one server stops being enough for the café, and what Kubernetes does about it.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "container-orchestration",
+      "kubernetes",
+      "containers-and-images"
+    ]
+  },
+  {
+    "id": "cluster-architecture",
+    "title": "Cluster architecture",
+    "blurb": "The parts of a cluster and what happens between kubectl apply and a running container.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "control-plane",
+      "nodes"
+    ]
+  },
+  {
+    "id": "first-cluster",
+    "title": "Your first cluster",
+    "blurb": "A local three-node cluster, the kubectl tool, and the café's images inside the cluster.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "local-clusters",
+      "kubectl",
+      "cafe-images"
+    ]
+  },
+  {
+    "id": "pod-basics",
+    "title": "Pods",
+    "blurb": "The smallest thing Kubernetes runs: what a Pod is, how it lives and dies, and why one won't start.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "pods",
+      "pod-lifecycle",
+      "pod-wont-start"
+    ]
+  },
+  {
+    "id": "objects-and-manifests",
+    "title": "Objects and manifests",
+    "blurb": "Describing what you want in YAML files, and naming and grouping what you create.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "yaml-for-kubernetes",
+      "manifests",
+      "labels-and-selectors",
+      "namespaces"
+    ]
+  },
+  {
+    "id": "deployment-basics",
+    "title": "Deployments",
+    "blurb": "Keeping copies of the API running, and changing versions without stopping it.",
+    "order": 6,
+    "track": "foundations",
+    "lessons": [
+      "deployments-and-replicasets",
+      "rolling-updates-and-rollbacks"
+    ]
+  },
+  {
+    "id": "service-networking",
+    "title": "Services",
+    "blurb": "A stable name and address in front of changing Pods, and the first project.",
+    "order": 7,
+    "track": "foundations",
+    "lessons": [
+      "services",
+      "service-discovery",
+      "service-types",
+      "service-no-endpoints",
+      "project-cafe-on-your-cluster"
+    ]
+  },
+  {
+    "id": "configuration",
+    "title": "Configuration",
+    "blurb": "Settings and passwords that live outside the image.",
+    "order": 8,
+    "track": "real-apps",
+    "lessons": [
+      "configmaps",
+      "secrets"
+    ]
+  },
+  {
+    "id": "health-checks",
+    "title": "Health checks",
+    "blurb": "How Kubernetes knows a Pod is alive and ready, and how Pods stop without dropping orders.",
+    "order": 9,
+    "track": "real-apps",
+    "lessons": [
+      "probes",
+      "probe-design",
+      "pod-termination"
+    ]
+  },
+  {
+    "id": "compute-resources",
+    "title": "Resources",
+    "blurb": "CPU and memory: what Pods ask for, what they may use, and what happens when a node runs short.",
+    "order": 10,
+    "track": "real-apps",
+    "lessons": [
+      "requests-and-limits",
+      "qos-and-eviction",
+      "quotas-and-defaults",
+      "container-keeps-restarting"
+    ]
+  },
+  {
+    "id": "storage",
+    "title": "Storage",
+    "blurb": "Files that outlive a container, shared between containers, and the café's database.",
+    "order": 11,
+    "track": "real-apps",
+    "lessons": [
+      "volumes",
+      "init-and-sidecar-containers",
+      "persistent-volumes",
+      "statefulsets"
+    ]
+  },
+  {
+    "id": "more-workloads",
+    "title": "Workloads",
+    "blurb": "Work that runs to completion, on a schedule, or once on every node.",
+    "order": 12,
+    "track": "real-apps",
+    "lessons": [
+      "jobs",
+      "cronjobs",
+      "daemonsets"
+    ]
+  },
+  {
+    "id": "traffic-from-outside",
+    "title": "Traffic from outside",
+    "blurb": "Getting customers' requests into the cluster by name, and the whole café on Kubernetes.",
+    "order": 13,
+    "track": "real-apps",
+    "lessons": [
+      "ingress",
+      "gateway-api",
+      "http-routing",
+      "project-whole-cafe"
+    ]
+  },
+  {
+    "id": "security",
+    "title": "Security",
+    "blurb": "Who may do what in the cluster, what Pods may do, and which Pods may talk to which.",
+    "order": 14,
+    "track": "production",
+    "lessons": [
+      "authentication-and-kubeconfig",
+      "rbac",
+      "pod-security",
+      "network-policies",
+      "admission-control"
+    ]
+  },
+  {
+    "id": "scheduling",
+    "title": "Scheduling",
+    "blurb": "Which node a Pod lands on, keeping copies apart, and taking nodes out for maintenance.",
+    "order": 15,
+    "track": "production",
+    "lessons": [
+      "node-selection",
+      "spreading-pods",
+      "node-maintenance"
+    ]
+  },
+  {
+    "id": "scaling",
+    "title": "Autoscaling",
+    "blurb": "More Pods and more nodes for the lunch rush, and fewer afterwards.",
+    "order": 16,
+    "track": "production",
+    "lessons": [
+      "horizontal-pod-autoscaler",
+      "vertical-and-cluster-autoscaling"
+    ]
+  },
+  {
+    "id": "packaging-and-delivery",
+    "title": "Packaging and delivery",
+    "blurb": "One set of manifests for every environment, charts, and Git as the source of truth.",
+    "order": 17,
+    "track": "production",
+    "lessons": [
+      "kustomize",
+      "helm",
+      "helm-charts",
+      "gitops"
+    ]
+  },
+  {
+    "id": "cluster-observability",
+    "title": "Observability",
+    "blurb": "Seeing what the café's Pods and the cluster are doing, and finding out why something broke.",
+    "order": 18,
+    "track": "production",
+    "lessons": [
+      "logs-and-events",
+      "metrics",
+      "debugging"
+    ]
+  },
+  {
+    "id": "extending-kubernetes",
+    "title": "Extending Kubernetes",
+    "blurb": "New kinds of objects, and controllers that run complex apps for you.",
+    "order": 19,
+    "track": "production",
+    "lessons": [
+      "custom-resources",
+      "operators"
+    ]
+  },
+  {
+    "id": "cluster-operations",
+    "title": "Cluster operations",
+    "blurb": "Clusters someone else runs for you, and keeping any cluster up to date.",
+    "order": 20,
+    "track": "production",
+    "lessons": [
+      "managed-kubernetes",
+      "versions-and-upgrades"
+    ]
+  },
+  {
+    "id": "final-project",
+    "title": "Final project",
+    "blurb": "Everything together: the café, secured, scaled and shipped.",
+    "order": 21,
+    "track": "production",
+    "lessons": [
+      "production-capstone"
+    ]
+  }
+]

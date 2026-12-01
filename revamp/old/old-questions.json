@@ -1,0 +1,3645 @@
+[
+ {
+  "id": "quiz-lesson-01",
+  "lessonId": "lesson-01",
+  "title": "What Is Kubernetes?",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "Which statement best describes Kubernetes?",
+    "options": [
+     {
+      "id": "a",
+      "text": "An open-source system for automating the deployment, scaling, and management of containerized applications"
+     },
+     {
+      "id": "b",
+      "text": "A tool that builds container images from source code"
+     },
+     {
+      "id": "c",
+      "text": "A programming language for writing web servers"
+     },
+     {
+      "id": "d",
+      "text": "A cloud provider that rents you virtual machines"
+     }
+    ],
+    "answer": "a",
+    "explanation": "That is the official definition. Kubernetes runs and manages containers; it does not build images (Lesson 2) and is not a language or a cloud provider."
+   },
+   {
+    "id": "q2",
+    "type": "fill-blank",
+    "prompt": "The continuous process where controllers compare desired state to actual state and act to close the gap is called ____.",
+    "answer": [
+     "reconciliation",
+     "the reconciliation loop",
+     "reconciliation loop",
+     "the control loop",
+     "control loop"
+    ],
+    "explanation": "Reconciliation (the control loop) is what makes Kubernetes self-healing: controllers keep driving actual state toward the desired state you declared."
+   },
+   {
+    "id": "q3",
+    "type": "multiple-choice",
+    "prompt": "Which of these does Kubernetes NOT do for you? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Build your container images from source"
+     },
+     {
+      "id": "b",
+      "text": "Redesign a poorly architected application so it scales"
+     },
+     {
+      "id": "c",
+      "text": "Restart a container that has crashed"
+     },
+     {
+      "id": "d",
+      "text": "Schedule containers onto healthy nodes"
+     }
+    ],
+    "answer": [
+     "a",
+     "b"
+    ],
+    "explanation": "Kubernetes runs pre-built images and cannot fix a bad app design. Restarting crashed containers and scheduling onto healthy nodes are exactly what it DOES do."
+   },
+   {
+    "id": "q4",
+    "type": "ordering",
+    "prompt": "Put the desired-state control loop in order, starting from what you do.",
+    "items": [
+     {
+      "id": "submit",
+      "text": "You submit the desired state (e.g. 3 replicas)"
+     },
+     {
+      "id": "observe",
+      "text": "Kubernetes observes the actual state"
+     },
+     {
+      "id": "compare",
+      "text": "It compares actual state to desired state"
+     },
+     {
+      "id": "act",
+      "text": "It acts to close any gap"
+     }
+    ],
+    "answer": [
+     "submit",
+     "observe",
+     "compare",
+     "act"
+    ],
+    "explanation": "You declare intent once; the cluster then loops forever: observe actual state, compare to desired, and act to close the gap."
+   },
+   {
+    "id": "q5",
+    "type": "match-pair",
+    "prompt": "Match each part of Kubernetes to what it is.",
+    "pairs": [
+     {
+      "left": "Control plane",
+      "right": "Makes global decisions and stores the desired state"
+     },
+     {
+      "left": "Worker node",
+      "right": "Runs your application containers"
+     },
+     {
+      "left": "Controller",
+      "right": "Reconciles actual state toward desired state"
+     },
+     {
+      "left": "CNCF",
+      "right": "Vendor-neutral foundation that hosts Kubernetes"
+     }
+    ],
+    "explanation": "The control plane is the brain; worker nodes run the workloads; controllers run the reconciliation loops; the CNCF is Kubernetes' open-source home."
+   },
+   {
+    "id": "q6",
+    "type": "single-choice",
+    "prompt": "A single container crashes and you take no action. What happens, and why?",
+    "options": [
+     {
+      "id": "a",
+      "text": "A controller notices actual state (fewer copies) differs from desired state and starts a replacement"
+     },
+     {
+      "id": "b",
+      "text": "Nothing — Kubernetes only acts when you run a command"
+     },
+     {
+      "id": "c",
+      "text": "The whole cluster restarts to recover"
+     },
+     {
+      "id": "d",
+      "text": "Kubernetes rewrites your application code to prevent the crash"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Self-healing comes from the control loop: the gap between desired and actual state is detected automatically and closed by starting a replacement."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-02",
+  "lessonId": "lesson-02",
+  "title": "Containers and Images",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What is the key difference between a container and a virtual machine?",
+    "options": [
+     {
+      "id": "a",
+      "text": "A container shares the host OS kernel; a VM runs a full guest operating system on virtualized hardware"
+     },
+     {
+      "id": "b",
+      "text": "A container is always larger and slower than a VM"
+     },
+     {
+      "id": "c",
+      "text": "A VM shares the host kernel; a container includes its own kernel"
+     },
+     {
+      "id": "d",
+      "text": "There is no difference; the terms are interchangeable"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Containers virtualize the OS and share the host kernel (lightweight, fast); VMs virtualize hardware and each run a full guest OS (heavier, more isolated)."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "What is the relationship between an image and a container?",
+    "options": [
+     {
+      "id": "a",
+      "text": "An image is a read-only template; a container is a running instance started from it"
+     },
+     {
+      "id": "b",
+      "text": "A container is a template; an image is a running instance of it"
+     },
+     {
+      "id": "c",
+      "text": "They are two words for exactly the same thing"
+     },
+     {
+      "id": "d",
+      "text": "An image can only ever start one container"
+     }
+    ],
+    "answer": "a",
+    "explanation": "The image is the read-only template; a container is a running instance. One image can start many identical containers."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "The immutable content hash that pins an image to exact bytes (written @sha256:...) is called the image ____.",
+    "answer": [
+     "digest",
+     "digest (sha256)",
+     "sha256 digest"
+    ],
+    "explanation": "A digest is a content hash and is immutable; a tag (like 1.4.2 or latest) is a mutable label that can be re-pointed."
+   },
+   {
+    "id": "q4",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Kubernetes and container runtimes are TRUE? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Kubernetes uses a container runtime (like containerd or CRI-O) through the CRI to pull and run containers"
+     },
+     {
+      "id": "b",
+      "text": "Kubernetes builds your container images from a Dockerfile"
+     },
+     {
+      "id": "c",
+      "text": "Removing dockershim broke all Docker-built images"
+     },
+     {
+      "id": "d",
+      "text": "Docker-built images are OCI images and still run on CRI runtimes"
+     }
+    ],
+    "answer": [
+     "a",
+     "d"
+    ],
+    "explanation": "Kubernetes runs images via a CRI runtime and never builds them. Removing dockershim did not break images, because Docker builds OCI-standard images that run on containerd/CRI-O."
+   },
+   {
+    "id": "q5",
+    "type": "match-pair",
+    "prompt": "Match each image concept to its meaning.",
+    "pairs": [
+     {
+      "left": "Registry",
+      "right": "Server that stores and serves images"
+     },
+     {
+      "left": "Tag",
+      "right": "Mutable human label for a version"
+     },
+     {
+      "left": "Digest",
+      "right": "Immutable content hash of the image"
+     },
+     {
+      "left": "Layer",
+      "right": "Cached, stacked piece of an image filesystem"
+     }
+    ],
+    "explanation": "Images (built in layers) live in a registry and are referenced by a mutable tag or an immutable digest."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order the journey of an image from source to a running container in a cluster.",
+    "items": [
+     {
+      "id": "build",
+      "text": "Build the image from a Dockerfile"
+     },
+     {
+      "id": "push",
+      "text": "Push the image to a registry"
+     },
+     {
+      "id": "ref",
+      "text": "Reference the image in a Kubernetes object"
+     },
+     {
+      "id": "pull",
+      "text": "The kubelet asks the runtime to pull the image"
+     },
+     {
+      "id": "run",
+      "text": "The runtime starts a container from the image"
+     }
+    ],
+    "answer": [
+     "build",
+     "push",
+     "ref",
+     "pull",
+     "run"
+    ],
+    "explanation": "You build and push (steps 1-2); Kubernetes references, pulls, and runs (steps 3-5). Kubernetes only ever pulls and runs — it never builds."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-03",
+  "lessonId": "lesson-03",
+  "title": "Kubernetes Architecture",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "Which component is the hub that every other component communicates through, and the only one that writes to etcd?",
+    "options": [
+     {
+      "id": "a",
+      "text": "kube-apiserver"
+     },
+     {
+      "id": "b",
+      "text": "kube-scheduler"
+     },
+     {
+      "id": "c",
+      "text": "kubelet"
+     },
+     {
+      "id": "d",
+      "text": "kube-proxy"
+     }
+    ],
+    "answer": "a",
+    "explanation": "The kube-apiserver is the front door of the control plane; kubectl, controllers, the scheduler, and kubelets all talk through it, and it is the only component that reads/writes etcd."
+   },
+   {
+    "id": "q2",
+    "type": "fill-blank",
+    "prompt": "The consistent key-value store that holds all cluster state and is the cluster's source of truth is called ____.",
+    "answer": [
+     "etcd"
+    ],
+    "explanation": "etcd stores every object (desired state and status). Losing it without a backup loses the cluster's memory, even if worker nodes survive."
+   },
+   {
+    "id": "q3",
+    "type": "match-pair",
+    "prompt": "Match each component to its job.",
+    "pairs": [
+     {
+      "left": "kube-scheduler",
+      "right": "Assigns Pods to nodes"
+     },
+     {
+      "left": "kubelet",
+      "right": "Runs and monitors Pods on a node"
+     },
+     {
+      "left": "kube-controller-manager",
+      "right": "Runs the reconciliation controllers"
+     },
+     {
+      "left": "kube-proxy",
+      "right": "Maintains node network rules for Services"
+     }
+    ],
+    "explanation": "The scheduler decides where; the kubelet runs the work; the controller-manager runs the control loops; kube-proxy handles Service networking on the node."
+   },
+   {
+    "id": "q4",
+    "type": "multiple-choice",
+    "prompt": "Which components run on every worker node? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "kubelet"
+     },
+     {
+      "id": "b",
+      "text": "kube-proxy"
+     },
+     {
+      "id": "c",
+      "text": "a container runtime"
+     },
+     {
+      "id": "d",
+      "text": "etcd"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "Each node runs the kubelet, kube-proxy, and a container runtime. etcd is a control-plane component, not a per-node one."
+   },
+   {
+    "id": "q5",
+    "type": "ordering",
+    "prompt": "Order what happens after you run `kubectl apply` for a new workload.",
+    "items": [
+     {
+      "id": "api",
+      "text": "kubectl sends the request to the kube-apiserver"
+     },
+     {
+      "id": "etcd",
+      "text": "The apiserver validates it and writes desired state to etcd"
+     },
+     {
+      "id": "ctrl",
+      "text": "A controller creates the Pod objects to match desired state"
+     },
+     {
+      "id": "sched",
+      "text": "The scheduler assigns each Pod to a node"
+     },
+     {
+      "id": "kubelet",
+      "text": "The kubelet on each node tells the runtime to run the container"
+     }
+    ],
+    "answer": [
+     "api",
+     "etcd",
+     "ctrl",
+     "sched",
+     "kubelet"
+    ],
+    "explanation": "Request → apiserver → etcd → controller creates Pods → scheduler places them → kubelet runs them. Everything that touches state goes through the API server."
+   },
+   {
+    "id": "q6",
+    "type": "single-choice",
+    "prompt": "A Pod has been created but is stuck in the Pending state. Which component is most directly involved?",
+    "options": [
+     {
+      "id": "a",
+      "text": "The kube-scheduler — it has not been able to assign the Pod to a node"
+     },
+     {
+      "id": "b",
+      "text": "kube-proxy — Service routing is broken"
+     },
+     {
+      "id": "c",
+      "text": "CoreDNS — name resolution failed"
+     },
+     {
+      "id": "d",
+      "text": "etcd — the data store is offline"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Pending means the Pod has no node assigned yet, which is the scheduler's job — often no node has enough free resources to satisfy the Pod's requests."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-04",
+  "lessonId": "lesson-04",
+  "title": "Pods: The Smallest Deployable Unit",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What is a Pod?",
+    "options": [
+     {
+      "id": "a",
+      "text": "The smallest deployable unit: a group of one or more co-located, co-scheduled containers that share network and storage"
+     },
+     {
+      "id": "b",
+      "text": "Exactly one container, with no ability to hold more"
+     },
+     {
+      "id": "c",
+      "text": "A worker machine in the cluster"
+     },
+     {
+      "id": "d",
+      "text": "A stable network address for a set of containers"
+     }
+    ],
+    "answer": "a",
+    "explanation": "A Pod wraps one or more tightly-coupled containers that share a network identity and storage. A machine is a node; a stable address is a Service."
+   },
+   {
+    "id": "q2",
+    "type": "multiple-choice",
+    "prompt": "What do containers in the SAME Pod share? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A single IP address / network namespace (they reach each other on localhost)"
+     },
+     {
+      "id": "b",
+      "text": "Storage volumes defined on the Pod"
+     },
+     {
+      "id": "c",
+      "text": "The same port (two containers can both bind port 8080)"
+     },
+     {
+      "id": "d",
+      "text": "The same shared port space, so they cannot both bind the same port"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "d"
+    ],
+    "explanation": "Containers in a Pod share one IP and the port space (so they cannot both use port 8080) and can share volumes. Option C is false precisely because the port space is shared."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "A helper container that runs alongside the main container in the same Pod to extend it (e.g. shipping logs) is called a ____ container.",
+    "answer": [
+     "sidecar"
+    ],
+    "explanation": "A sidecar shares the Pod's network and volumes with the main container, which is why they live in the same Pod."
+   },
+   {
+    "id": "q4",
+    "type": "single-choice",
+    "prompt": "You create a bare Pod (not managed by a controller). Its node reboots and the Pod is lost. What happens?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Nothing recreates it — a bare Pod does not self-heal"
+     },
+     {
+      "id": "b",
+      "text": "Kubernetes moves the exact same Pod, with the same name and IP, to another node"
+     },
+     {
+      "id": "c",
+      "text": "The Pod automatically restarts on a new node within seconds"
+     },
+     {
+      "id": "d",
+      "text": "The whole cluster restarts to recover the Pod"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Pods are ephemeral and never resurrected. Self-healing comes from controllers (like Deployments), not from bare Pods; a replacement would be a new Pod with a new identity."
+   },
+   {
+    "id": "q5",
+    "type": "match-pair",
+    "prompt": "Match each Pod phase to what it means.",
+    "pairs": [
+     {
+      "left": "Pending",
+      "right": "Accepted but not yet running (e.g. waiting to schedule or pull)"
+     },
+     {
+      "left": "Running",
+      "right": "Bound to a node with at least one container running"
+     },
+     {
+      "left": "Succeeded",
+      "right": "All containers finished successfully and will not restart"
+     },
+     {
+      "left": "Failed",
+      "right": "All containers terminated and at least one failed"
+     }
+    ],
+    "explanation": "These are the Pod lifecycle phases. Whether a stopped container restarts in place is governed separately by the Pod's restartPolicy."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order these from smallest to largest scope in Kubernetes.",
+    "items": [
+     {
+      "id": "container",
+      "text": "Container"
+     },
+     {
+      "id": "pod",
+      "text": "Pod"
+     },
+     {
+      "id": "node",
+      "text": "Node"
+     },
+     {
+      "id": "cluster",
+      "text": "Cluster"
+     }
+    ],
+    "answer": [
+     "container",
+     "pod",
+     "node",
+     "cluster"
+    ],
+    "explanation": "A container runs inside a Pod; Pods run on nodes; nodes make up the cluster. The Pod is the smallest unit you deploy."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-05",
+  "lessonId": "lesson-05",
+  "title": "kubectl and Your First Cluster",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "How does kubectl affect the cluster?",
+    "options": [
+     {
+      "id": "a",
+      "text": "It sends requests to the kube-apiserver, which validates them and reads/writes state"
+     },
+     {
+      "id": "b",
+      "text": "It connects directly to each container over SSH"
+     },
+     {
+      "id": "c",
+      "text": "It edits etcd directly, bypassing the API server"
+     },
+     {
+      "id": "d",
+      "text": "It runs controllers locally on your laptop"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Every kubectl command becomes an HTTPS request to the API server; kubectl never talks to nodes, containers, or etcd directly."
+   },
+   {
+    "id": "q2",
+    "type": "fill-blank",
+    "prompt": "The kubectl subcommand that shows an object's detailed state and recent Events (ideal for debugging why something won't start) is `kubectl ____`.",
+    "answer": [
+     "describe",
+     "describe pod",
+     "kubectl describe"
+    ],
+    "explanation": "kubectl describe surfaces scheduling, image-pull, and restart events that explain most failures — complementary to kubectl logs."
+   },
+   {
+    "id": "q3",
+    "type": "ordering",
+    "prompt": "Order these commands from the broadest first look at a failing Pod to poking inside it.",
+    "items": [
+     {
+      "id": "get",
+      "text": "kubectl get pods (see status)"
+     },
+     {
+      "id": "describe",
+      "text": "kubectl describe pod (events and state)"
+     },
+     {
+      "id": "logs",
+      "text": "kubectl logs (the app's output)"
+     },
+     {
+      "id": "exec",
+      "text": "kubectl exec (a shell inside the container)"
+     }
+    ],
+    "answer": [
+     "get",
+     "describe",
+     "logs",
+     "exec"
+    ],
+    "explanation": "The everyday debug flow goes broad to specific: list Pods, describe to see events, read logs, then exec inside if you still need to look around."
+   },
+   {
+    "id": "q4",
+    "type": "multiple-choice",
+    "prompt": "Which of these are DECLARATIVE ways to manage the cluster? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "kubectl apply -f app.yaml"
+     },
+     {
+      "id": "b",
+      "text": "Writing a manifest and keeping it in version control"
+     },
+     {
+      "id": "c",
+      "text": "kubectl run web --image=nginx"
+     },
+     {
+      "id": "d",
+      "text": "kubectl scale deployment web --replicas=5"
+     }
+    ],
+    "answer": [
+     "a",
+     "b"
+    ],
+    "explanation": "apply -f a manifest (kept in version control) is declarative and idempotent. `run` and `scale` are imperative actions performed immediately with no saved file."
+   },
+   {
+    "id": "q5",
+    "type": "match-pair",
+    "prompt": "Match each kubectl command to what it does.",
+    "pairs": [
+     {
+      "left": "kubectl get",
+      "right": "List objects and their status"
+     },
+     {
+      "left": "kubectl logs",
+      "right": "Show a container's log output"
+     },
+     {
+      "left": "kubectl exec",
+      "right": "Run a command/shell inside a container"
+     },
+     {
+      "left": "kubectl explain",
+      "right": "Document an object's fields from the CLI"
+     }
+    ],
+    "explanation": "get lists, logs reads output, exec gets you inside a running container, and explain teaches you field names so you never have to guess."
+   },
+   {
+    "id": "q6",
+    "type": "single-choice",
+    "prompt": "Why is it important to check `kubectl config current-context` before running a destructive command?",
+    "options": [
+     {
+      "id": "a",
+      "text": "kubectl acts on the current context, so the wrong context runs the command against the wrong cluster"
+     },
+     {
+      "id": "b",
+      "text": "The command will fail unless you check first"
+     },
+     {
+      "id": "c",
+      "text": "It refreshes the cluster's certificates"
+     },
+     {
+      "id": "d",
+      "text": "It is required to authenticate to the API server"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Commands target the current context. Without checking, a delete meant for a test cluster can hit production — a classic and costly mistake."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-06",
+  "lessonId": "lesson-06",
+  "title": "YAML and Manifests",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "multiple-choice",
+    "prompt": "Which fields do you WRITE in a Kubernetes manifest? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "apiVersion"
+     },
+     {
+      "id": "b",
+      "text": "kind"
+     },
+     {
+      "id": "c",
+      "text": "spec"
+     },
+     {
+      "id": "d",
+      "text": "status"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "You write apiVersion, kind, metadata, and spec (the desired state). status is written by the system to report the observed state — you never set it."
+   },
+   {
+    "id": "q2",
+    "type": "ordering",
+    "prompt": "Order the steps to safely roll out a manifest change.",
+    "items": [
+     {
+      "id": "edit",
+      "text": "Edit the manifest file (the source of truth)"
+     },
+     {
+      "id": "validate",
+      "text": "Validate with kubectl apply --dry-run=server"
+     },
+     {
+      "id": "apply",
+      "text": "kubectl apply -f to make the change"
+     },
+     {
+      "id": "read",
+      "text": "Read it back with kubectl get -o yaml to confirm"
+     }
+    ],
+    "answer": [
+     "edit",
+     "validate",
+     "apply",
+     "read"
+    ],
+    "explanation": "You change the cluster by editing the manifest, validating it before committing, applying it, then reading it back — keeping the file as the source of truth."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "In a manifest file, you separate multiple objects with a line containing ____ (three characters).",
+    "answer": [
+     "---",
+     "three dashes"
+    ],
+    "explanation": "A line of three dashes (---) is the YAML document separator, letting you keep several objects (like a Deployment and a Service) in one file."
+   },
+   {
+    "id": "q4",
+    "type": "single-choice",
+    "prompt": "Why should YAML be indented with spaces and never tabs?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Tabs are invalid in YAML and cause parse errors"
+     },
+     {
+      "id": "b",
+      "text": "Tabs make the file larger on disk"
+     },
+     {
+      "id": "c",
+      "text": "Kubernetes converts tabs to Pods automatically"
+     },
+     {
+      "id": "d",
+      "text": "Tabs are allowed only in the spec section"
+     }
+    ],
+    "answer": "a",
+    "explanation": "YAML forbids tabs for indentation; a single tab makes the document invalid. Use two spaces per nesting level."
+   },
+   {
+    "id": "q5",
+    "type": "match-pair",
+    "prompt": "Match each object to its correct apiVersion (as of writing).",
+    "pairs": [
+     {
+      "left": "Pod",
+      "right": "v1"
+     },
+     {
+      "left": "Deployment",
+      "right": "apps/v1"
+     },
+     {
+      "left": "CronJob",
+      "right": "batch/v1"
+     },
+     {
+      "left": "Ingress",
+      "right": "networking.k8s.io/v1"
+     }
+    ],
+    "explanation": "Core objects like Pod/Service/ConfigMap are v1; workloads like Deployment are apps/v1; Jobs/CronJobs are batch/v1; Ingress and NetworkPolicy are networking.k8s.io/v1."
+   },
+   {
+    "id": "q6",
+    "type": "single-choice",
+    "prompt": "A manifest sets `version: 1.10` (unquoted) and behaves oddly. What is the likely cause and fix?",
+    "options": [
+     {
+      "id": "a",
+      "text": "YAML read 1.10 as the number 1.1; quote it as \"1.10\" to keep it a string"
+     },
+     {
+      "id": "b",
+      "text": "The field must always be a number; remove the quotes everywhere"
+     },
+     {
+      "id": "c",
+      "text": "1.10 is a reserved Kubernetes keyword"
+     },
+     {
+      "id": "d",
+      "text": "The file needs a tab before the value"
+     }
+    ],
+    "answer": "a",
+    "explanation": "YAML infers types from bare values, so 1.10 becomes the number 1.1. Quoting it (\"1.10\") keeps it the string Kubernetes expects."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-07",
+  "lessonId": "lesson-07",
+  "title": "Deployments and ReplicaSets",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "ordering",
+    "prompt": "Order these objects from the one you create down to the one that runs your container.",
+    "items": [
+     {
+      "id": "deploy",
+      "text": "Deployment"
+     },
+     {
+      "id": "rs",
+      "text": "ReplicaSet"
+     },
+     {
+      "id": "pod",
+      "text": "Pod"
+     },
+     {
+      "id": "container",
+      "text": "Container"
+     }
+    ],
+    "answer": [
+     "deploy",
+     "rs",
+     "pod",
+     "container"
+    ],
+    "explanation": "You create a Deployment; it manages a ReplicaSet; the ReplicaSet keeps Pods running; each Pod runs your container(s)."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "What is a ReplicaSet's job?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Keep a specified number of identical Pods running, adding or deleting Pods to match"
+     },
+     {
+      "id": "b",
+      "text": "Provide a stable network address for Pods"
+     },
+     {
+      "id": "c",
+      "text": "Store the cluster's configuration data"
+     },
+     {
+      "id": "d",
+      "text": "Build container images for the Deployment"
+     }
+    ],
+    "answer": "a",
+    "explanation": "A ReplicaSet ensures the desired number of identical Pods exist. A stable address is a Service (Lesson 8)."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "The field in a Deployment spec that sets how many identical Pods you want is called ____.",
+    "answer": [
+     "replicas",
+     "spec.replicas"
+    ],
+    "explanation": "Changing replicas is how you scale; the ReplicaSet drives the actual Pod count toward this desired number."
+   },
+   {
+    "id": "q4",
+    "type": "multiple-choice",
+    "prompt": "Which statements about the Deployment spec are TRUE? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The selector.matchLabels must match the Pod template's labels"
+     },
+     {
+      "id": "b",
+      "text": "The template is the Pod blueprint each Pod is created from"
+     },
+     {
+      "id": "c",
+      "text": "You should edit Pods directly instead of the Deployment"
+     },
+     {
+      "id": "d",
+      "text": "You write a status section describing the desired state"
+     }
+    ],
+    "answer": [
+     "a",
+     "b"
+    ],
+    "explanation": "The selector must match the template labels, and the template stamps out Pods. You edit the Deployment (not Pods), and status is written by the system, not you."
+   },
+   {
+    "id": "q5",
+    "type": "single-choice",
+    "prompt": "You hand-edit a live Pod owned by a Deployment to add an env var. Why is the change likely to disappear?",
+    "options": [
+     {
+      "id": "a",
+      "text": "The Deployment's template is the source of truth; when the Pod is recreated it is stamped from the template, without your edit"
+     },
+     {
+      "id": "b",
+      "text": "Pods cannot have environment variables"
+     },
+     {
+      "id": "c",
+      "text": "Editing a Pod deletes the Deployment"
+     },
+     {
+      "id": "d",
+      "text": "The change is saved permanently and never disappears"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Direct Pod edits are not recorded in the Deployment's template, so they are lost when the Pod is replaced. Change the Deployment instead."
+   },
+   {
+    "id": "q6",
+    "type": "match-pair",
+    "prompt": "Match each action to the command that performs it.",
+    "pairs": [
+     {
+      "left": "Scale to 5 Pods",
+      "right": "kubectl scale deployment web --replicas=5"
+     },
+     {
+      "left": "Trigger a new image rollout",
+      "right": "kubectl set image deployment/web web=nginx:1.28"
+     },
+     {
+      "left": "Watch a rollout progress",
+      "right": "kubectl rollout status deployment/web"
+     },
+     {
+      "left": "Roll back to the previous version",
+      "right": "kubectl rollout undo deployment/web"
+     }
+    ],
+    "explanation": "Deployments expose scaling, rolling updates, and rollbacks through kubectl scale, set image, and rollout status/undo."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-08",
+  "lessonId": "lesson-08",
+  "title": "Services: Stable Networking for Pods",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "Why is a Service needed rather than connecting to a Pod's IP directly?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Pod IPs are ephemeral and change when Pods are replaced; a Service gives a stable IP and DNS name"
+     },
+     {
+      "id": "b",
+      "text": "Pods have no IP addresses at all"
+     },
+     {
+      "id": "c",
+      "text": "Services make Pods run faster"
+     },
+     {
+      "id": "d",
+      "text": "A Service is required to build the Pod's image"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Pods are ephemeral and get new IPs when replaced. A Service provides a stable virtual IP and DNS name in front of the changing set of Pods."
+   },
+   {
+    "id": "q2",
+    "type": "fill-blank",
+    "prompt": "The default Service type, a virtual IP reachable only inside the cluster, is called ____.",
+    "answer": [
+     "ClusterIP",
+     "clusterip"
+    ],
+    "explanation": "ClusterIP is the default and is reachable only within the cluster — used for Pod-to-Pod and service-to-service traffic."
+   },
+   {
+    "id": "q3",
+    "type": "multiple-choice",
+    "prompt": "Which statements about how a Service works are TRUE? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "It targets Pods by a label selector"
+     },
+     {
+      "id": "b",
+      "text": "It load-balances traffic across the current healthy matching Pods"
+     },
+     {
+      "id": "c",
+      "text": "port is the Service's own port; targetPort is the Pod's port it forwards to"
+     },
+     {
+      "id": "d",
+      "text": "You maintain the list of backing Pod IPs by hand"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "A Service selects Pods by label, load-balances across healthy ones, and distinguishes port (its own) from targetPort (the Pod's). Kubernetes maintains the Pod-IP list (EndpointSlices) automatically — you never do it by hand."
+   },
+   {
+    "id": "q4",
+    "type": "match-pair",
+    "prompt": "Match each Service type (or object) to its use.",
+    "pairs": [
+     {
+      "left": "ClusterIP",
+      "right": "In-cluster traffic only (default)"
+     },
+     {
+      "left": "NodePort",
+      "right": "Opens a port on every node for external access"
+     },
+     {
+      "left": "LoadBalancer",
+      "right": "Provisions a cloud external load balancer"
+     },
+     {
+      "left": "Ingress",
+      "right": "HTTP host/path routing to several Services"
+     }
+    ],
+    "explanation": "ClusterIP is internal; NodePort and LoadBalancer expose a Service externally; Ingress (a separate object) does HTTP routing to Services."
+   },
+   {
+    "id": "q5",
+    "type": "ordering",
+    "prompt": "A Pod behind a Service is deleted. Order what happens so the client is unaffected.",
+    "items": [
+     {
+      "id": "recreate",
+      "text": "The ReplicaSet creates a replacement Pod"
+     },
+     {
+      "id": "newip",
+      "text": "The new Pod comes up with a new IP"
+     },
+     {
+      "id": "endpoints",
+      "text": "The Service's endpoints update automatically"
+     },
+     {
+      "id": "client",
+      "text": "A client using the Service name keeps working"
+     }
+    ],
+    "answer": [
+     "recreate",
+     "newip",
+     "endpoints",
+     "client"
+    ],
+    "explanation": "The controller recreates the Pod (new IP), the Service tracks it by label and refreshes its endpoints, and the client — using the stable Service name — never notices."
+   },
+   {
+    "id": "q6",
+    "type": "single-choice",
+    "prompt": "A Service's selector is `app: web` but the Pods are labelled `app: webapp`. What is the result?",
+    "options": [
+     {
+      "id": "a",
+      "text": "The Service has no endpoints, so connections hang or are refused"
+     },
+     {
+      "id": "b",
+      "text": "The Service automatically fixes the label mismatch"
+     },
+     {
+      "id": "c",
+      "text": "The Pods are deleted"
+     },
+     {
+      "id": "d",
+      "text": "Traffic is sent to a random namespace"
+     }
+    ],
+    "answer": "a",
+    "explanation": "A Service targets Pods purely by matching labels. A mismatch means it selects an empty set (no endpoints), so traffic fails even though the Pods are healthy."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-09",
+  "lessonId": "lesson-09",
+  "title": "Labels, Selectors, and Namespaces",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What is the main purpose of a label?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Identifying metadata (key/value) that you can select and group objects by"
+     },
+     {
+      "id": "b",
+      "text": "A large blob of tool configuration you never filter on"
+     },
+     {
+      "id": "c",
+      "text": "The stable IP address of a Pod"
+     },
+     {
+      "id": "d",
+      "text": "A per-namespace resource cap"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Labels are small, selectable key/value tags used to identify and group objects. Non-selectable info belongs in annotations."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "Is a namespace a security or network boundary by default?",
+    "options": [
+     {
+      "id": "a",
+      "text": "No — it only scopes names; Pods in different namespaces can still reach each other unless a NetworkPolicy stops them"
+     },
+     {
+      "id": "b",
+      "text": "Yes — Pods in different namespaces are fully isolated automatically"
+     },
+     {
+      "id": "c",
+      "text": "Yes — a namespace encrypts all traffic between its Pods"
+     },
+     {
+      "id": "d",
+      "text": "No — namespaces do not exist in Kubernetes"
+     }
+    ],
+    "answer": "a",
+    "explanation": "A namespace partitions names, not traffic or permissions. Real isolation needs NetworkPolicies, and access control needs RBAC."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "Metadata you attach to an object but never select on (like a commit hash or a note) belongs in an ____, not a label.",
+    "answer": [
+     "annotation",
+     "annotations"
+    ],
+    "explanation": "Annotations hold non-identifying metadata. Labels are for things you filter or select on."
+   },
+   {
+    "id": "q4",
+    "type": "multiple-choice",
+    "prompt": "Which objects are cluster-scoped (belong to no namespace)? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Node"
+     },
+     {
+      "id": "b",
+      "text": "PersistentVolume"
+     },
+     {
+      "id": "c",
+      "text": "Pod"
+     },
+     {
+      "id": "d",
+      "text": "Deployment"
+     }
+    ],
+    "answer": [
+     "a",
+     "b"
+    ],
+    "explanation": "Nodes and PersistentVolumes (and Namespaces, ClusterRoles) are cluster-scoped. Pods and Deployments are namespaced."
+   },
+   {
+    "id": "q5",
+    "type": "match-pair",
+    "prompt": "Match each command to what it shows.",
+    "pairs": [
+     {
+      "left": "kubectl get pods -l app=web",
+      "right": "Pods whose label app equals web"
+     },
+     {
+      "left": "kubectl get pods -n shop",
+      "right": "Pods in the shop namespace"
+     },
+     {
+      "left": "kubectl get pods -A",
+      "right": "Pods across all namespaces"
+     },
+     {
+      "left": "kubectl get pods -l 'env in (staging,production)'",
+      "right": "Pods matching a set-based selector"
+     }
+    ],
+    "explanation": "-l selects by label (equality or set-based), -n picks a namespace, and -A spans all namespaces."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order these steps to isolate a sensitive service that currently sits in its own namespace.",
+    "items": [
+     {
+      "id": "realize",
+      "text": "Recognise the namespace alone does not block traffic"
+     },
+     {
+      "id": "netpol",
+      "text": "Add a NetworkPolicy to restrict which Pods may connect"
+     },
+     {
+      "id": "rbac",
+      "text": "Add RBAC roles to restrict who may access the objects"
+     },
+     {
+      "id": "verify",
+      "text": "Verify other namespaces can no longer reach it"
+     }
+    ],
+    "answer": [
+     "realize",
+     "netpol",
+     "rbac",
+     "verify"
+    ],
+    "explanation": "Namespaces scope names only. Real isolation comes from NetworkPolicies (traffic) and RBAC (access), then verification."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-10",
+  "lessonId": "lesson-10",
+  "title": "ConfigMaps and Secrets",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "How are the values in a default Kubernetes Secret protected?",
+    "options": [
+     {
+      "id": "a",
+      "text": "They are only base64-encoded (reversible), not encrypted — and stored unencrypted at rest by default"
+     },
+     {
+      "id": "b",
+      "text": "They are strongly encrypted with a per-cluster key automatically"
+     },
+     {
+      "id": "c",
+      "text": "They are hashed so they can never be recovered"
+     },
+     {
+      "id": "d",
+      "text": "They are stored only in the app's memory and never persisted"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Secret values are base64-encoded, which is trivially reversible, and are unencrypted at rest by default. You must add encryption at rest and RBAC to protect them."
+   },
+   {
+    "id": "q2",
+    "type": "multiple-choice",
+    "prompt": "Which steps actually help protect Secrets? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Enable encryption at rest for Secrets in etcd"
+     },
+     {
+      "id": "b",
+      "text": "Restrict who can read Secrets with RBAC"
+     },
+     {
+      "id": "c",
+      "text": "Commit the Secret manifest to Git because base64 hides it"
+     },
+     {
+      "id": "d",
+      "text": "Use an external secret manager (e.g. Vault, cloud KMS, External Secrets)"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "d"
+    ],
+    "explanation": "Encryption at rest, tight RBAC, and external secret managers genuinely help. Committing base64 Secrets to Git does not protect them — the values decode in one command."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "A Secret's values are stored using ____ encoding, which is reversible and therefore not a form of encryption.",
+    "answer": [
+     "base64",
+     "base-64",
+     "base 64"
+    ],
+    "explanation": "base64 is an encoding, not a cipher; `base64 -d` decodes it instantly. Real protection requires encryption at rest and RBAC."
+   },
+   {
+    "id": "q4",
+    "type": "single-choice",
+    "prompt": "You change a value in a ConfigMap, but a running Pod that reads it as an environment variable does not see the change. Why?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Environment variables are read once at container start and do not update; the Pod must restart"
+     },
+     {
+      "id": "b",
+      "text": "ConfigMaps cannot be changed after creation"
+     },
+     {
+      "id": "c",
+      "text": "The change was rejected because base64 was required"
+     },
+     {
+      "id": "d",
+      "text": "Env vars update instantly, so nothing is wrong"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Env vars are fixed at container start. Mounted files, by contrast, are refreshed in the volume over time, so file-based config can update without a restart."
+   },
+   {
+    "id": "q5",
+    "type": "match-pair",
+    "prompt": "Match each object or concept to what it is for.",
+    "pairs": [
+     {
+      "left": "ConfigMap",
+      "right": "Non-confidential configuration (log level, URLs)"
+     },
+     {
+      "left": "Secret",
+      "right": "Sensitive data (passwords, tokens, TLS)"
+     },
+     {
+      "left": "Encryption at rest",
+      "right": "Encrypts Secret data stored in etcd"
+     },
+     {
+      "left": "RBAC",
+      "right": "Controls who may read the Secret"
+     }
+    ],
+    "explanation": "ConfigMaps hold non-secret config; Secrets hold sensitive data; encryption at rest and RBAC are what actually protect Secrets."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order the steps to externalise and protect a database password.",
+    "items": [
+     {
+      "id": "create",
+      "text": "Create a Secret with the password (out of Git)"
+     },
+     {
+      "id": "consume",
+      "text": "Reference it in the Pod (env var or mounted file)"
+     },
+     {
+      "id": "encrypt",
+      "text": "Enable encryption at rest for Secrets in etcd"
+     },
+     {
+      "id": "rbac",
+      "text": "Restrict read access with RBAC"
+     }
+    ],
+    "answer": [
+     "create",
+     "consume",
+     "encrypt",
+     "rbac"
+    ],
+    "explanation": "Store the credential in a Secret (not the image or Git), consume it in the Pod, then harden with encryption at rest and RBAC."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-11",
+  "lessonId": "lesson-11",
+  "title": "Volumes and Persistent Storage",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What happens to data written to a container's own filesystem when the container restarts?",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is lost — the writable layer is reset from the image"
+     },
+     {
+      "id": "b",
+      "text": "It is automatically backed up to a PersistentVolume"
+     },
+     {
+      "id": "c",
+      "text": "It is preserved forever, even across reschedules"
+     },
+     {
+      "id": "d",
+      "text": "It is copied to every other container in the cluster"
+     }
+    ],
+    "answer": "a",
+    "explanation": "The container filesystem is ephemeral; a restart resets the writable layer, and a reschedule loses it entirely. Durable data needs a Volume backed by a PVC/PV."
+   },
+   {
+    "id": "q2",
+    "type": "match-pair",
+    "prompt": "Match each storage object to what it is.",
+    "pairs": [
+     {
+      "left": "PersistentVolume (PV)",
+      "right": "Actual storage in the cluster, independent of Pods"
+     },
+     {
+      "left": "PersistentVolumeClaim (PVC)",
+      "right": "A namespaced request for storage that binds to a PV"
+     },
+     {
+      "left": "StorageClass",
+      "right": "A storage type that dynamically provisions PVs"
+     },
+     {
+      "left": "emptyDir",
+      "right": "Ephemeral scratch space deleted with the Pod"
+     }
+    ],
+    "explanation": "A PVC (request) binds to a PV (real storage), usually created on demand by a StorageClass. emptyDir is ephemeral, not persistent."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "The access mode that lets a volume be mounted read/write by a single node at a time (the most common one) is Read____Once.",
+    "answer": [
+     "ReadWriteOnce",
+     "Write",
+     "readwriteonce",
+     "RWO"
+    ],
+    "explanation": "ReadWriteOnce (RWO) allows one node to mount read/write. ReadWriteMany (RWX) allows many nodes but needs a shared filesystem."
+   },
+   {
+    "id": "q4",
+    "type": "single-choice",
+    "prompt": "Which volume type would you use for scratch space shared between two containers in the same Pod, that can safely disappear when the Pod is deleted?",
+    "options": [
+     {
+      "id": "a",
+      "text": "emptyDir"
+     },
+     {
+      "id": "b",
+      "text": "A PVC bound to a Retain PV"
+     },
+     {
+      "id": "c",
+      "text": "A ReadWriteMany NFS PersistentVolume"
+     },
+     {
+      "id": "d",
+      "text": "A Secret volume"
+     }
+    ],
+    "answer": "a",
+    "explanation": "emptyDir is Pod-scoped shared scratch space, created with the Pod and deleted with it — ideal for temporary data passed between containers."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which statements about persistent storage are TRUE? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A PVC is namespaced; a PV is cluster-scoped"
+     },
+     {
+      "id": "b",
+      "text": "A StorageClass can create PVs dynamically when a PVC needs one"
+     },
+     {
+      "id": "c",
+      "text": "A reclaim policy of Delete can delete the underlying storage when the PVC is removed"
+     },
+     {
+      "id": "d",
+      "text": "emptyDir data survives when the Pod is deleted"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "PVCs are namespaced, PVs cluster-scoped; StorageClasses dynamically provision; Delete reclaim can remove the storage. emptyDir data does NOT survive Pod deletion."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order what happens when a Pod requests dynamic persistent storage.",
+    "items": [
+     {
+      "id": "pvc",
+      "text": "You create a PVC referencing a StorageClass"
+     },
+     {
+      "id": "provision",
+      "text": "The StorageClass's provisioner creates a matching PV"
+     },
+     {
+      "id": "bind",
+      "text": "The PVC binds to the new PV"
+     },
+     {
+      "id": "mount",
+      "text": "The Pod mounts the PVC and reads/writes durable data"
+     }
+    ],
+    "answer": [
+     "pvc",
+     "provision",
+     "bind",
+     "mount"
+    ],
+    "explanation": "PVC → dynamic provisioning creates a PV → bind → the Pod mounts it. The data then survives Pod restarts and reschedules."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-12",
+  "lessonId": "lesson-12",
+  "title": "Health Checks: Liveness, Readiness, and Startup Probes",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What does the kubelet do when a container's LIVENESS probe fails?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Restarts the container"
+     },
+     {
+      "id": "b",
+      "text": "Removes the Pod from its Service's endpoints but leaves it running"
+     },
+     {
+      "id": "c",
+      "text": "Deletes the Deployment"
+     },
+     {
+      "id": "d",
+      "text": "Scales the app to zero replicas"
+     }
+    ],
+    "answer": "a",
+    "explanation": "A failing liveness probe means the container is considered broken, so the kubelet restarts it. Readiness (not liveness) is what removes a Pod from Service traffic."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "What happens when a READINESS probe fails?",
+    "options": [
+     {
+      "id": "a",
+      "text": "The Pod is removed from its Service's endpoints (stops receiving traffic) but is NOT restarted"
+     },
+     {
+      "id": "b",
+      "text": "The container is immediately restarted"
+     },
+     {
+      "id": "c",
+      "text": "The node is drained"
+     },
+     {
+      "id": "d",
+      "text": "Nothing — readiness probes have no effect"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Readiness controls traffic: a failing readiness probe takes the Pod out of the load balancer without restarting it, so it can recover and rejoin."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "The probe that holds off liveness and readiness checks until a slow app has finished booting is the ____ probe.",
+    "answer": [
+     "startup",
+     "startup probe"
+    ],
+    "explanation": "A startup probe protects slow starters; until it succeeds, liveness and readiness are disabled, so a long boot is not killed."
+   },
+   {
+    "id": "q4",
+    "type": "match-pair",
+    "prompt": "Match each probe mechanism to what it does.",
+    "pairs": [
+     {
+      "left": "httpGet",
+      "right": "Sends an HTTP GET; 2xx/3xx is healthy"
+     },
+     {
+      "left": "tcpSocket",
+      "right": "Checks whether a TCP port accepts a connection"
+     },
+     {
+      "left": "exec",
+      "right": "Runs a command; exit code 0 is healthy"
+     },
+     {
+      "left": "grpc",
+      "right": "Performs a gRPC health check"
+     }
+    ],
+    "explanation": "Probes can check via HTTP, a TCP connection, an executed command, or a gRPC health check — pick what matches the app."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which are good probe practices? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Put dependency checks (e.g. database up?) in the readiness probe, not liveness"
+     },
+     {
+      "id": "b",
+      "text": "Keep liveness simple and un-aggressive to avoid restart loops"
+     },
+     {
+      "id": "c",
+      "text": "Use a startup probe for slow-booting apps"
+     },
+     {
+      "id": "d",
+      "text": "Make liveness fail whenever any downstream dependency is unavailable"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "Dependency health belongs in readiness (stop traffic), liveness should be simple and self-contained, and startup probes handle slow boots. Failing liveness on a dependency blip causes mass restarts."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order what happens for a slow app when its database briefly goes down (probes configured correctly).",
+    "items": [
+     {
+      "id": "startup",
+      "text": "Startup probe succeeds; liveness and readiness activate"
+     },
+     {
+      "id": "serving",
+      "text": "Readiness passes; the Pod joins the Service and serves traffic"
+     },
+     {
+      "id": "dbdown",
+      "text": "Database drops; readiness fails; the Pod leaves the endpoints (no restart)"
+     },
+     {
+      "id": "recover",
+      "text": "Database recovers; readiness passes; the Pod serves again"
+     }
+    ],
+    "answer": [
+     "startup",
+     "serving",
+     "dbdown",
+     "recover"
+    ],
+    "explanation": "With the dependency check in readiness, the Pod stops taking traffic during the outage and rejoins on recovery — liveness stays green, so no restart occurs."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-13",
+  "lessonId": "lesson-13",
+  "title": "Resource Requests, Limits, and QoS",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What is a resource REQUEST used for?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Scheduling — the scheduler finds a node whose unreserved capacity fits the Pod's requests"
+     },
+     {
+      "id": "b",
+      "text": "The hard maximum a container may ever use"
+     },
+     {
+      "id": "c",
+      "text": "Building the container image"
+     },
+     {
+      "id": "d",
+      "text": "Deciding the Pod's IP address"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Requests are a reservation the scheduler uses to place the Pod. Limits (not requests) are the runtime maximum."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "A container exceeds its MEMORY limit. What happens?",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is OOMKilled (killed) and then restarted"
+     },
+     {
+      "id": "b",
+      "text": "It is throttled but keeps running"
+     },
+     {
+      "id": "c",
+      "text": "Nothing — memory limits are advisory"
+     },
+     {
+      "id": "d",
+      "text": "The node reboots"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Memory is incompressible, so exceeding its limit gets the container OOMKilled. Exceeding a CPU limit only throttles (slows) the container."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "When a container exceeds its CPU limit it is ____ (slowed), rather than killed.",
+    "answer": [
+     "throttled",
+     "throttle",
+     "cpu throttled",
+     "CPU throttled"
+    ],
+    "explanation": "CPU is compressible: over-limit usage is throttled, not killed. Only memory over-limit causes an OOM kill."
+   },
+   {
+    "id": "q4",
+    "type": "match-pair",
+    "prompt": "Match each QoS class to how its requests/limits are set.",
+    "pairs": [
+     {
+      "left": "Guaranteed",
+      "right": "Every container has limits equal to its requests"
+     },
+     {
+      "left": "Burstable",
+      "right": "Some requests/limits are set but not all equal"
+     },
+     {
+      "left": "BestEffort",
+      "right": "No requests or limits set at all"
+     },
+     {
+      "left": "Evicted first under memory pressure",
+      "right": "BestEffort"
+     }
+    ],
+    "explanation": "QoS is derived from requests/limits and sets eviction order: BestEffort is evicted first, Guaranteed last."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which statements are TRUE about requests, limits, and scheduling? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "The sum of requests on a node must fit its capacity"
+     },
+     {
+      "id": "b",
+      "text": "A node can be overcommitted on limits (their sum may exceed capacity)"
+     },
+     {
+      "id": "c",
+      "text": "500m CPU means half of one core's worth of time"
+     },
+     {
+      "id": "d",
+      "text": "A BestEffort Pod is the last to be evicted under memory pressure"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "Requests must fit; limits may be overcommitted; 500m is half a core. BestEffort is evicted FIRST, not last."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order what happens for a new Pod with requests 250m/256Mi and limits 500m/512Mi.",
+    "items": [
+     {
+      "id": "sched",
+      "text": "Scheduler checks the requests fit a node's free capacity"
+     },
+     {
+      "id": "place",
+      "text": "The Pod is placed on a node with room"
+     },
+     {
+      "id": "run",
+      "text": "The kubelet runs the container and enforces the limits"
+     },
+     {
+      "id": "bound",
+      "text": "Over-CPU is throttled; over-memory is OOMKilled"
+     }
+    ],
+    "answer": [
+     "sched",
+     "place",
+     "run",
+     "bound"
+    ],
+    "explanation": "Requests drive scheduling (fit and place); limits drive runtime enforcement (throttle CPU, OOMKill memory)."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-14",
+  "lessonId": "lesson-14",
+  "title": "Ingress and External Access",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "You apply a perfectly valid Ingress but nothing is reachable. What is the most likely reason?",
+    "options": [
+     {
+      "id": "a",
+      "text": "No Ingress controller is running to implement the Ingress rules"
+     },
+     {
+      "id": "b",
+      "text": "Ingress objects can only route to one Service ever"
+     },
+     {
+      "id": "c",
+      "text": "Ingress requires the Pods to be deleted first"
+     },
+     {
+      "id": "d",
+      "text": "Ingress only works without TLS"
+     }
+    ],
+    "answer": "a",
+    "explanation": "An Ingress is just rules. Without an Ingress controller (ingress-nginx, Traefik, a cloud controller) watching and implementing it, nothing routes."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "What kind of traffic does an Ingress handle?",
+    "options": [
+     {
+      "id": "a",
+      "text": "HTTP and HTTPS (layer 7)"
+     },
+     {
+      "id": "b",
+      "text": "Any raw TCP or UDP traffic"
+     },
+     {
+      "id": "c",
+      "text": "Only internal Pod-to-Pod traffic"
+     },
+     {
+      "id": "d",
+      "text": "Only traffic to etcd"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Ingress does HTTP/HTTPS routing. For non-HTTP (raw TCP/UDP) you use a Service of type NodePort or LoadBalancer."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "The field on an Ingress that selects which controller should handle it is spec.____.",
+    "answer": [
+     "ingressClassName",
+     "ingressclassname",
+     "ingress class name"
+    ],
+    "explanation": "ingressClassName ties an Ingress to a specific controller (IngressClass), which matters when more than one controller runs."
+   },
+   {
+    "id": "q4",
+    "type": "multiple-choice",
+    "prompt": "Which are true reasons to prefer one Ingress over many LoadBalancer Services for HTTP apps? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A single external entry point instead of one per app"
+     },
+     {
+      "id": "b",
+      "text": "Host- and path-based routing to different Services"
+     },
+     {
+      "id": "c",
+      "text": "Centralised TLS termination"
+     },
+     {
+      "id": "d",
+      "text": "It can also expose raw non-HTTP TCP ports directly"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "Ingress gives one entry point, HTTP routing, and shared TLS. It does not handle raw non-HTTP traffic — that needs a Service."
+   },
+   {
+    "id": "q5",
+    "type": "match-pair",
+    "prompt": "Match each Ingress concept to its meaning.",
+    "pairs": [
+     {
+      "left": "Ingress object",
+      "right": "The routing rules (host/path to Service)"
+     },
+     {
+      "left": "Ingress controller",
+      "right": "The program that implements the rules"
+     },
+     {
+      "left": "pathType Prefix",
+      "right": "Matches a path and everything under it"
+     },
+     {
+      "left": "tls with a Secret",
+      "right": "Terminates HTTPS using a certificate"
+     }
+    ],
+    "explanation": "The object holds rules; the controller enforces them; pathType controls matching; the tls block references a certificate Secret."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order the steps to expose two Services under one HTTPS hostname via Ingress.",
+    "items": [
+     {
+      "id": "controller",
+      "text": "Install an Ingress controller (gets one external address)"
+     },
+     {
+      "id": "tls",
+      "text": "Create a TLS Secret with the certificate and key"
+     },
+     {
+      "id": "ingress",
+      "text": "Apply an Ingress with host/path rules and ingressClassName"
+     },
+     {
+      "id": "route",
+      "text": "Traffic to the hostname is terminated and routed to the right Service"
+     }
+    ],
+    "answer": [
+     "controller",
+     "tls",
+     "ingress",
+     "route"
+    ],
+    "explanation": "First a controller must exist; then a TLS Secret and the Ingress rules; only then does traffic get terminated and routed."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-15",
+  "lessonId": "lesson-15",
+  "title": "Rolling Updates and Rollbacks",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "How does a Deployment perform a rolling update?",
+    "options": [
+     {
+      "id": "a",
+      "text": "It creates a new ReplicaSet and shifts Pods from old to new gradually, keeping the app available"
+     },
+     {
+      "id": "b",
+      "text": "It deletes all Pods at once, then creates the new ones"
+     },
+     {
+      "id": "c",
+      "text": "It edits each running Pod's image in place"
+     },
+     {
+      "id": "d",
+      "text": "It requires you to manually delete old Pods"
+     }
+    ],
+    "answer": "a",
+    "explanation": "RollingUpdate (the default) scales a new ReplicaSet up and the old one down gradually, keeping enough Pods available throughout."
+   },
+   {
+    "id": "q2",
+    "type": "match-pair",
+    "prompt": "Match each rollout concept to what it controls or does.",
+    "pairs": [
+     {
+      "left": "maxSurge",
+      "right": "Extra Pods allowed above desired during an update"
+     },
+     {
+      "left": "maxUnavailable",
+      "right": "How many Pods may be unavailable during an update"
+     },
+     {
+      "left": "Recreate",
+      "right": "Kills all old Pods first (downtime, no overlap)"
+     },
+     {
+      "left": "revisionHistoryLimit",
+      "right": "How many old ReplicaSets to keep for rollback"
+     }
+    ],
+    "explanation": "maxSurge/maxUnavailable pace a RollingUpdate; Recreate avoids version overlap at the cost of downtime; revisionHistoryLimit bounds rollback history."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "To roll a Deployment back to its previous version, run `kubectl rollout ____ deployment/web`.",
+    "answer": [
+     "undo",
+     "rollout undo"
+    ],
+    "explanation": "kubectl rollout undo restores the previous ReplicaSet (or a specific revision with --to-revision), reversing the rolling mechanism."
+   },
+   {
+    "id": "q4",
+    "type": "single-choice",
+    "prompt": "Why is a readiness probe important during a rolling update?",
+    "options": [
+     {
+      "id": "a",
+      "text": "The rollout only advances as new Pods become Ready, so a bad version stalls instead of replacing the working Pods"
+     },
+     {
+      "id": "b",
+      "text": "It makes the rollout skip health checks to go faster"
+     },
+     {
+      "id": "c",
+      "text": "It deletes the old ReplicaSet immediately"
+     },
+     {
+      "id": "d",
+      "text": "It has no effect on rollouts"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Readiness gates progress: if new Pods never become Ready, the rollout stalls and the old Pods keep serving. Without it, 'started' is mistaken for 'working'."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which statements about rollouts are TRUE? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "RollingUpdate keeps the app available; Recreate causes downtime during the swap"
+     },
+     {
+      "id": "b",
+      "text": "kubectl rollout pause/resume lets you checkpoint a rollout partway"
+     },
+     {
+      "id": "c",
+      "text": "A rollback reuses the previous ReplicaSet"
+     },
+     {
+      "id": "d",
+      "text": "Canary and blue-green are built-in Deployment strategy values"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "RollingUpdate is zero-downtime, Recreate is not; pause/resume checkpoints; rollback reuses the old ReplicaSet. Canary/blue-green are patterns built with extra Deployments or tools, not strategy values."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "A new image fails its readiness probe. Order what happens with a correctly configured Deployment.",
+    "items": [
+     {
+      "id": "trigger",
+      "text": "You set the new image, starting a rolling update"
+     },
+     {
+      "id": "newrs",
+      "text": "A new ReplicaSet scales up, but its Pods never become Ready"
+     },
+     {
+      "id": "stall",
+      "text": "The rollout stalls; old Pods stay up and keep serving"
+     },
+     {
+      "id": "undo",
+      "text": "kubectl rollout undo restores the previous version"
+     }
+    ],
+    "answer": [
+     "trigger",
+     "newrs",
+     "stall",
+     "undo"
+    ],
+    "explanation": "Readiness gating stalls the rollout on a bad version so users are unaffected, and undo restores the last good state quickly."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-16",
+  "lessonId": "lesson-16",
+  "title": "StatefulSets and DaemonSets",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "multiple-choice",
+    "prompt": "Which guarantees does a StatefulSet add over a Deployment? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Stable, unique network identity (ordinal names like db-0)"
+     },
+     {
+      "id": "b",
+      "text": "Stable per-Pod storage (each Pod keeps its own PVC)"
+     },
+     {
+      "id": "c",
+      "text": "Ordered, graceful deployment and scaling"
+     },
+     {
+      "id": "d",
+      "text": "Random, interchangeable Pod names"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "StatefulSets add stable identity, per-Pod storage, and ordered operations. Random interchangeable names are what a Deployment gives — the opposite."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "What does a DaemonSet do?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Runs one Pod on every matching node; the count follows the number of nodes"
+     },
+     {
+      "id": "b",
+      "text": "Runs a fixed number of replicas you set with the replicas field"
+     },
+     {
+      "id": "c",
+      "text": "Runs a Pod once and then stops"
+     },
+     {
+      "id": "d",
+      "text": "Provides a stable DNS name for a database"
+     }
+    ],
+    "answer": "a",
+    "explanation": "A DaemonSet ensures one Pod per matching node (new nodes automatically get one). You do not set replicas — the count tracks nodes."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "A StatefulSet uses a headless Service, which is a Service with clusterIP set to ____, to give each Pod a stable DNS name.",
+    "answer": [
+     "None",
+     "none",
+     "\"None\""
+    ],
+    "explanation": "clusterIP: None makes the Service headless — it returns individual Pod addresses instead of one virtual IP, enabling per-Pod DNS like db-0.db.ns.svc.cluster.local."
+   },
+   {
+    "id": "q4",
+    "type": "match-pair",
+    "prompt": "Match each workload to the right controller.",
+    "pairs": [
+     {
+      "left": "Stateless REST API",
+      "right": "Deployment"
+     },
+     {
+      "left": "Clustered database needing stable identity",
+      "right": "StatefulSet"
+     },
+     {
+      "left": "Log/metrics agent on every node",
+      "right": "DaemonSet"
+     },
+     {
+      "left": "Run-to-completion task",
+      "right": "Job / CronJob"
+     }
+    ],
+    "explanation": "Deployment for stateless, StatefulSet for stateful identity/storage, DaemonSet for per-node agents, Job/CronJob for run-to-completion work."
+   },
+   {
+    "id": "q5",
+    "type": "single-choice",
+    "prompt": "Why is running a clustered database as a Deployment with a shared volume a mistake?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Deployment Pods are interchangeable with no stable identity or per-Pod storage, so members clash over one volume and can corrupt data"
+     },
+     {
+      "id": "b",
+      "text": "Deployments cannot run databases at all"
+     },
+     {
+      "id": "c",
+      "text": "Deployments always use more memory than StatefulSets"
+     },
+     {
+      "id": "d",
+      "text": "Deployments cannot have more than one replica"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Stateful clustered apps need stable identity and per-Pod storage — a StatefulSet. A Deployment's interchangeable Pods sharing one volume can corrupt data."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "A StatefulSet Pod db-1 (with PVC data-db-1) is on a node that dies. Order what happens.",
+    "items": [
+     {
+      "id": "die",
+      "text": "The node dies and db-1 is lost"
+     },
+     {
+      "id": "recreate",
+      "text": "The StatefulSet recreates a Pod with the SAME name, db-1"
+     },
+     {
+      "id": "reattach",
+      "text": "Its own PVC data-db-1 re-attaches to db-1"
+     },
+     {
+      "id": "dns",
+      "text": "db-1 is reachable again at its stable DNS name"
+     }
+    ],
+    "answer": [
+     "die",
+     "recreate",
+     "reattach",
+     "dns"
+    ],
+    "explanation": "The replacement keeps the ordinal identity db-1, re-attaches db-1's PVC (its own data), and is reachable at the same stable DNS name."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-17",
+  "lessonId": "lesson-17",
+  "title": "RBAC and Cluster Security",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What is the difference between authentication and authorization?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Authentication verifies who you are; authorization decides what you may do"
+     },
+     {
+      "id": "b",
+      "text": "Authentication decides what you may do; authorization verifies who you are"
+     },
+     {
+      "id": "c",
+      "text": "They are two names for the same check"
+     },
+     {
+      "id": "d",
+      "text": "Authentication applies to Pods; authorization applies to nodes"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Authentication establishes identity; authorization (RBAC is the main authorizer) decides whether that identity may perform an action."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "Are RBAC rules allow-based or deny-based?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Allow-only and additive — there is no deny rule"
+     },
+     {
+      "id": "b",
+      "text": "Deny-only — you list what is forbidden"
+     },
+     {
+      "id": "c",
+      "text": "Both allow and deny rules, with deny winning"
+     },
+     {
+      "id": "d",
+      "text": "Neither — RBAC does not restrict anything"
+     }
+    ],
+    "answer": "a",
+    "explanation": "RBAC grants are allow-only and additive; a subject can act if any binding permits it. You restrict access by granting fewer permissions, not by writing denials."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "The identity a Pod uses to authenticate to the API server is a ____.",
+    "answer": [
+     "ServiceAccount",
+     "service account",
+     "serviceaccount"
+    ],
+    "explanation": "Every Pod runs as a ServiceAccount (the namespace default unless specified). Give apps dedicated, minimal ServiceAccounts."
+   },
+   {
+    "id": "q4",
+    "type": "match-pair",
+    "prompt": "Match each RBAC object to what it is.",
+    "pairs": [
+     {
+      "left": "Role",
+      "right": "Permissions within one namespace"
+     },
+     {
+      "left": "ClusterRole",
+      "right": "Cluster-wide permissions (or cluster-scoped resources)"
+     },
+     {
+      "left": "RoleBinding",
+      "right": "Grants a role to subjects in a namespace"
+     },
+     {
+      "left": "ClusterRoleBinding",
+      "right": "Grants a ClusterRole across the whole cluster"
+     }
+    ],
+    "explanation": "Roles/ClusterRoles define permissions; RoleBindings/ClusterRoleBindings attach them to subjects at namespace or cluster scope."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which are good least-privilege practices? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Give each app a dedicated ServiceAccount with a minimal Role"
+     },
+     {
+      "id": "b",
+      "text": "Prefer namespaced Roles over ClusterRoles when possible"
+     },
+     {
+      "id": "c",
+      "text": "Bind cluster-admin to the default ServiceAccount to avoid trouble"
+     },
+     {
+      "id": "d",
+      "text": "Reuse one ClusterRole via per-namespace RoleBindings instead of a cluster-wide binding"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "d"
+    ],
+    "explanation": "Dedicated minimal ServiceAccounts, namespaced Roles, and per-namespace RoleBindings all follow least privilege. Binding cluster-admin to the default SA is the opposite — it lets any Pod control the cluster."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order the steps to give an app read-only access to Pods in its namespace.",
+    "items": [
+     {
+      "id": "sa",
+      "text": "Create a dedicated ServiceAccount for the app"
+     },
+     {
+      "id": "role",
+      "text": "Create a Role allowing get/list/watch on pods"
+     },
+     {
+      "id": "bind",
+      "text": "Create a RoleBinding tying the ServiceAccount to the Role"
+     },
+     {
+      "id": "use",
+      "text": "Set the Pod's serviceAccountName to that ServiceAccount"
+     }
+    ],
+    "answer": [
+     "sa",
+     "role",
+     "bind",
+     "use"
+    ],
+    "explanation": "Create the identity, define the minimal permissions, bind them together, and run the Pod as that ServiceAccount — least privilege end to end."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-18",
+  "lessonId": "lesson-18",
+  "title": "Autoscaling: HPA, VPA, and Cluster Autoscaler",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match-pair",
+    "prompt": "Match each autoscaler to what it changes.",
+    "pairs": [
+     {
+      "left": "HorizontalPodAutoscaler",
+      "right": "The number of Pod replicas"
+     },
+     {
+      "left": "VerticalPodAutoscaler",
+      "right": "Each Pod's requests/limits"
+     },
+     {
+      "left": "Cluster Autoscaler",
+      "right": "The number of nodes"
+     },
+     {
+      "left": "metrics-server",
+      "right": "The source of CPU/memory metrics"
+     }
+    ],
+    "explanation": "HPA scales replicas, VPA right-sizes Pods, the Cluster Autoscaler scales nodes, and metrics-server feeds CPU/memory data to the HPA and kubectl top."
+   },
+   {
+    "id": "q2",
+    "type": "multiple-choice",
+    "prompt": "What does a CPU-based HorizontalPodAutoscaler require to work? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "A metrics source such as metrics-server"
+     },
+     {
+      "id": "b",
+      "text": "CPU resource requests set on the container"
+     },
+     {
+      "id": "c",
+      "text": "The VPA running on the same CPU metric"
+     },
+     {
+      "id": "d",
+      "text": "A min and max replica range"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "d"
+    ],
+    "explanation": "The HPA needs metrics and a CPU request (utilization is a percent of the request) and a min/max range. Running the VPA on the same metric conflicts with the HPA."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "When Pods cannot be scheduled because nodes are full, the ____ Autoscaler adds more nodes.",
+    "answer": [
+     "Cluster",
+     "cluster",
+     "Cluster Autoscaler"
+    ],
+    "explanation": "The Cluster Autoscaler adds nodes when Pods are Pending for lack of room, and removes underused nodes — complementing the HPA which scales Pods."
+   },
+   {
+    "id": "q4",
+    "type": "single-choice",
+    "prompt": "Why should you avoid running the HPA and VPA on the same metric (e.g. both on CPU)?",
+    "options": [
+     {
+      "id": "a",
+      "text": "They conflict — the HPA adds replicas to lower per-Pod usage while the VPA raises the per-Pod request, so they oscillate"
+     },
+     {
+      "id": "b",
+      "text": "The VPA is faster and always wins"
+     },
+     {
+      "id": "c",
+      "text": "It is not allowed by the API and will be rejected"
+     },
+     {
+      "id": "d",
+      "text": "It doubles the number of nodes automatically"
+     }
+    ],
+    "answer": "a",
+    "explanation": "On the same signal the two policies fight: HPA scales out to reduce per-Pod CPU, VPA increases the CPU request, and they oscillate. Keep them on different concerns."
+   },
+   {
+    "id": "q5",
+    "type": "single-choice",
+    "prompt": "currentReplicas = 4, current average CPU = 80%, target = 50%. Roughly how many replicas will the HPA want?",
+    "options": [
+     {
+      "id": "a",
+      "text": "7 — ceil(4 × 80 / 50) = ceil(6.4)"
+     },
+     {
+      "id": "b",
+      "text": "2 — it halves the replicas"
+     },
+     {
+      "id": "c",
+      "text": "4 — it never changes the count"
+     },
+     {
+      "id": "d",
+      "text": "10 — it always jumps to the maximum"
+     }
+    ],
+    "answer": "a",
+    "explanation": "desiredReplicas = ceil(currentReplicas × currentMetric / targetMetric) = ceil(4 × 80 / 50) = ceil(6.4) = 7."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order what happens when load spikes on an app with an HPA and Cluster Autoscaler.",
+    "items": [
+     {
+      "id": "cpu",
+      "text": "Average CPU rises above the HPA target"
+     },
+     {
+      "id": "hpa",
+      "text": "The HPA adds Pod replicas"
+     },
+     {
+      "id": "pending",
+      "text": "Some new Pods are Pending because nodes are full"
+     },
+     {
+      "id": "ca",
+      "text": "The Cluster Autoscaler adds a node so they schedule"
+     }
+    ],
+    "answer": [
+     "cpu",
+     "hpa",
+     "pending",
+     "ca"
+    ],
+    "explanation": "The HPA reacts to the metric by adding Pods; if there is no room, the Cluster Autoscaler adds nodes so the Pods can run. Both reverse when load falls."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-19",
+  "lessonId": "lesson-19",
+  "title": "Jobs and CronJobs",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "How does a Job differ from a Deployment?",
+    "options": [
+     {
+      "id": "a",
+      "text": "A Job runs Pods to successful completion and then finishes; a Deployment keeps Pods running forever"
+     },
+     {
+      "id": "b",
+      "text": "A Job can only ever run one Pod; a Deployment runs many"
+     },
+     {
+      "id": "c",
+      "text": "A Job provides a stable network identity; a Deployment does not"
+     },
+     {
+      "id": "d",
+      "text": "There is no difference"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Jobs are run-to-completion (migrations, batch work); Deployments are for always-on servers. Using a Deployment for a finishing task restarts it forever."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "Which restartPolicy values are valid for a Job's Pods?",
+    "options": [
+     {
+      "id": "a",
+      "text": "OnFailure or Never"
+     },
+     {
+      "id": "b",
+      "text": "Always or OnFailure"
+     },
+     {
+      "id": "c",
+      "text": "Always only"
+     },
+     {
+      "id": "d",
+      "text": "Any value works"
+     }
+    ],
+    "answer": "a",
+    "explanation": "A Job's Pods must be able to finish, so restartPolicy must be OnFailure or Never. Always (run forever) contradicts run-to-completion and is rejected."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "A CronJob creates a ____ on each scheduled tick, which then runs the Pods.",
+    "answer": [
+     "Job",
+     "job"
+    ],
+    "explanation": "A CronJob is a Job factory on a timer: it creates a Job on each schedule tick, and that Job runs the Pods."
+   },
+   {
+    "id": "q4",
+    "type": "match-pair",
+    "prompt": "Match each Job/CronJob field to what it controls.",
+    "pairs": [
+     {
+      "left": "completions",
+      "right": "How many Pods must succeed"
+     },
+     {
+      "left": "parallelism",
+      "right": "How many Pods run at once"
+     },
+     {
+      "left": "backoffLimit",
+      "right": "Retries before the Job is marked Failed"
+     },
+     {
+      "left": "concurrencyPolicy",
+      "right": "What happens when scheduled runs overlap"
+     }
+    ],
+    "explanation": "completions/parallelism/backoffLimit shape a Job; concurrencyPolicy (Allow/Forbid/Replace) governs overlapping CronJob runs."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which are valid concurrencyPolicy values for a CronJob? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Allow"
+     },
+     {
+      "id": "b",
+      "text": "Forbid"
+     },
+     {
+      "id": "c",
+      "text": "Replace"
+     },
+     {
+      "id": "d",
+      "text": "Restart"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "Allow (run concurrently), Forbid (skip the new run), and Replace (cancel the old, start the new) are the three policies. Restart is not one of them."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order what happens for a CronJob backup at 02:00 with concurrencyPolicy Forbid.",
+    "items": [
+     {
+      "id": "tick",
+      "text": "The schedule reaches 02:00"
+     },
+     {
+      "id": "check",
+      "text": "The controller checks whether the previous run is still going"
+     },
+     {
+      "id": "create",
+      "text": "If none is running, it creates a new Job"
+     },
+     {
+      "id": "run",
+      "text": "The Job runs the backup Pod to completion"
+     }
+    ],
+    "answer": [
+     "tick",
+     "check",
+     "create",
+     "run"
+    ],
+    "explanation": "On the tick, Forbid makes the controller skip if the prior run is still active; otherwise it creates a Job that runs the Pod to completion."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-20",
+  "lessonId": "lesson-20",
+  "title": "Helm: Packaging and Releasing Apps",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What is Helm?",
+    "options": [
+     {
+      "id": "a",
+      "text": "The package manager for Kubernetes — it packages, installs, upgrades, and rolls back apps as a unit"
+     },
+     {
+      "id": "b",
+      "text": "A container runtime that replaces containerd"
+     },
+     {
+      "id": "c",
+      "text": "A type of Service that exposes Pods externally"
+     },
+     {
+      "id": "d",
+      "text": "A monitoring dashboard for clusters"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Helm is Kubernetes' package manager (like apt/npm), used to package, configure, install, upgrade, and roll back applications."
+   },
+   {
+    "id": "q2",
+    "type": "match-pair",
+    "prompt": "Match each Helm concept to what it is.",
+    "pairs": [
+     {
+      "left": "Chart",
+      "right": "The package: templates + values.yaml + Chart.yaml"
+     },
+     {
+      "left": "Values",
+      "right": "Configuration filled into the templates"
+     },
+     {
+      "left": "Release",
+      "right": "A named installed instance of a chart"
+     },
+     {
+      "left": "Repository",
+      "right": "A source of charts"
+     }
+    ],
+    "explanation": "A chart is the package, values configure it, a release is one installation, and repositories distribute charts."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "A named installed instance of a chart in a cluster is called a ____.",
+    "answer": [
+     "release",
+     "helm release"
+    ],
+    "explanation": "The same chart can be installed multiple times as different releases, each with its own values and revision history."
+   },
+   {
+    "id": "q4",
+    "type": "single-choice",
+    "prompt": "How does one chart deploy differently to dev and production?",
+    "options": [
+     {
+      "id": "a",
+      "text": "By overriding values (values.yaml defaults, plus -f file or --set) — templates are unchanged"
+     },
+     {
+      "id": "b",
+      "text": "By maintaining two separate copies of every manifest"
+     },
+     {
+      "id": "c",
+      "text": "By editing the rendered resources with kubectl after install"
+     },
+     {
+      "id": "d",
+      "text": "Charts cannot vary between environments"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Values parameterise the chart, so overriding them per environment (e.g. replicaCount, image tag) deploys the same chart differently without editing templates."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Helm are TRUE? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "On install, Helm renders templates + values into manifests and applies them"
+     },
+     {
+      "id": "b",
+      "text": "helm rollback reverts an entire release to a previous revision"
+     },
+     {
+      "id": "c",
+      "text": "You should hand-edit Helm-managed resources instead of changing values"
+     },
+     {
+      "id": "d",
+      "text": "The same chart can be installed as several independent releases"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "d"
+    ],
+    "explanation": "Helm renders and applies manifests, can roll back a whole release, and supports multiple releases of one chart. Hand-editing managed resources is wrong — the next upgrade overwrites the change."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order the lifecycle of a Helm-managed application.",
+    "items": [
+     {
+      "id": "install",
+      "text": "helm install creates release revision 1"
+     },
+     {
+      "id": "upgrade",
+      "text": "helm upgrade applies a change as revision 2"
+     },
+     {
+      "id": "bad",
+      "text": "The new revision turns out to be broken"
+     },
+     {
+      "id": "rollback",
+      "text": "helm rollback returns the release to revision 1"
+     }
+    ],
+    "answer": [
+     "install",
+     "upgrade",
+     "bad",
+     "rollback"
+    ],
+    "explanation": "Install creates the release; upgrade bumps the revision; if it is bad, rollback restores an earlier revision — Helm tracks the release's history."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-21",
+  "lessonId": "lesson-21",
+  "title": "Observability: Logs, Metrics, and Events",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match-pair",
+    "prompt": "Match each observability signal to the question it answers.",
+    "pairs": [
+     {
+      "left": "Logs",
+      "right": "What did the app write (messages, stack traces)?"
+     },
+     {
+      "left": "Metrics",
+      "right": "How is performance trending over time?"
+     },
+     {
+      "left": "Events",
+      "right": "What did the control plane do to this object?"
+     },
+     {
+      "left": "kubectl top",
+      "right": "What is a Pod's/node's current CPU and memory?"
+     }
+    ],
+    "explanation": "Logs are app output, metrics are numbers over time, events are cluster actions, and kubectl top (metrics-server) shows current usage."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "Why might `kubectl logs` show nothing from an incident that happened yesterday?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Container logs are ephemeral — lost when the Pod is deleted or the node is replaced; you need log aggregation"
+     },
+     {
+      "id": "b",
+      "text": "kubectl logs only works on Tuesdays"
+     },
+     {
+      "id": "c",
+      "text": "Logs are always encrypted and cannot be read later"
+     },
+     {
+      "id": "d",
+      "text": "Logs are stored forever, so this cannot happen"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Logs live on the node and disappear with the Pod/node. Central log aggregation to a durable backend is needed for retention and later investigation."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "To read the logs of a container that already crashed and restarted, add the `--____` flag to kubectl logs.",
+    "answer": [
+     "previous",
+     "--previous"
+    ],
+    "explanation": "kubectl logs <pod> --previous returns the previous (terminated) container's logs, where the crash was recorded."
+   },
+   {
+    "id": "q4",
+    "type": "single-choice",
+    "prompt": "How does metrics-server differ from Prometheus?",
+    "options": [
+     {
+      "id": "a",
+      "text": "metrics-server provides current CPU/memory (for kubectl top and HPA); Prometheus stores time-series metrics for trends and alerts"
+     },
+     {
+      "id": "b",
+      "text": "They are the same product with two names"
+     },
+     {
+      "id": "c",
+      "text": "metrics-server keeps years of history; Prometheus only shows the current second"
+     },
+     {
+      "id": "d",
+      "text": "Prometheus is required for kubectl top to work"
+     }
+    ],
+    "answer": "a",
+    "explanation": "metrics-server is for current utilization (kubectl top, HPA); Prometheus scrapes and stores time series so you can chart history and alert."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which are good observability practices? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Have apps log to stdout/stderr"
+     },
+     {
+      "id": "b",
+      "text": "Aggregate logs, metrics, and events into durable systems"
+     },
+     {
+      "id": "c",
+      "text": "Use kubectl describe (Events) to diagnose scheduling/restart problems"
+     },
+     {
+      "id": "d",
+      "text": "Rely on kubectl get events for post-mortems days later"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "Log to stdout/stderr, aggregate for retention, and use events for cluster-action issues. Events are ephemeral (~1 hour), so you cannot rely on them days later without exporting."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order the kubectl steps to diagnose a Pod in CrashLoopBackOff.",
+    "items": [
+     {
+      "id": "get",
+      "text": "kubectl get pods (see the status and restart count)"
+     },
+     {
+      "id": "describe",
+      "text": "kubectl describe pod (read the Events)"
+     },
+     {
+      "id": "logs",
+      "text": "kubectl logs --previous (the crashed container's output)"
+     },
+     {
+      "id": "top",
+      "text": "kubectl top pod (check current resource usage)"
+     }
+    ],
+    "answer": [
+     "get",
+     "describe",
+     "logs",
+     "top"
+    ],
+    "explanation": "Status first, then events for what the cluster did, then previous logs for the app's error, then metrics for resource trends — each signal adds a piece."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-22",
+  "lessonId": "lesson-22",
+  "title": "Network Policies and Pod Security",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What is the default network behaviour between Pods in a cluster?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Allow-all — any Pod can reach any other Pod until a NetworkPolicy restricts it"
+     },
+     {
+      "id": "b",
+      "text": "Deny-all — Pods cannot talk until you allow them"
+     },
+     {
+      "id": "c",
+      "text": "Only Pods in the same namespace can talk, others are blocked"
+     },
+     {
+      "id": "d",
+      "text": "All traffic is encrypted and isolated automatically"
+     }
+    ],
+    "answer": "a",
+    "explanation": "By default the network is flat and permissive; any Pod can reach any other (even across namespaces). You add NetworkPolicies for isolation."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "You write a correct NetworkPolicy but traffic still flows freely. What is the most likely reason?",
+    "options": [
+     {
+      "id": "a",
+      "text": "The CNI network plugin does not enforce NetworkPolicy, so it is silently ignored"
+     },
+     {
+      "id": "b",
+      "text": "NetworkPolicies only work on Deployments, not Pods"
+     },
+     {
+      "id": "c",
+      "text": "You must restart the whole cluster first"
+     },
+     {
+      "id": "d",
+      "text": "NetworkPolicies are deny-only and cannot allow anything"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Like an Ingress needing a controller, a NetworkPolicy needs a CNI that enforces it (Calico, Cilium, ...). Without one, policies exist in the API but do nothing."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "The built-in controller that enforces the Pod Security Standards per namespace (and replaced PodSecurityPolicy) is Pod Security ____.",
+    "answer": [
+     "Admission",
+     "admission",
+     "Pod Security Admission",
+     "PSA"
+    ],
+    "explanation": "Pod Security Admission (PSA) enforces Privileged/Baseline/Restricted per namespace via labels; it replaced the removed PodSecurityPolicy."
+   },
+   {
+    "id": "q4",
+    "type": "match-pair",
+    "prompt": "Match each Pod Security Standard or setting to its meaning.",
+    "pairs": [
+     {
+      "left": "Privileged",
+      "right": "Unrestricted (trusted system workloads)"
+     },
+     {
+      "left": "Baseline",
+      "right": "Blocks known privilege escalations (sensible minimum)"
+     },
+     {
+      "left": "Restricted",
+      "right": "Heavily hardened best practices (non-root, etc.)"
+     },
+     {
+      "left": "runAsNonRoot",
+      "right": "Refuse to run the container as root"
+     }
+    ],
+    "explanation": "The three standards range from unrestricted to heavily hardened; securityContext settings like runAsNonRoot implement the hardening."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which securityContext settings harden a container? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "runAsNonRoot: true"
+     },
+     {
+      "id": "b",
+      "text": "allowPrivilegeEscalation: false"
+     },
+     {
+      "id": "c",
+      "text": "capabilities: drop: [\"ALL\"]"
+     },
+     {
+      "id": "d",
+      "text": "privileged: true"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "Running non-root, forbidding privilege escalation, and dropping capabilities all harden a container. privileged: true does the opposite — it grants broad host access."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order the steps to lock a service down to least privilege.",
+    "items": [
+     {
+      "id": "deny",
+      "text": "Apply a default-deny-ingress policy to the namespace"
+     },
+     {
+      "id": "allow",
+      "text": "Add a narrow policy allowing only the required flow (web to api)"
+     },
+     {
+      "id": "psa",
+      "text": "Enforce a Pod Security Standard (e.g. Restricted) on the namespace"
+     },
+     {
+      "id": "ctx",
+      "text": "Give the container a hardened securityContext (non-root, drop caps)"
+     }
+    ],
+    "answer": [
+     "deny",
+     "allow",
+     "psa",
+     "ctx"
+    ],
+    "explanation": "Deny by default, allow only what is needed (network least privilege), then enforce a Pod Security level and harden the container (workload least privilege)."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-23",
+  "lessonId": "lesson-23",
+  "title": "Custom Resources and Operators",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "single-choice",
+    "prompt": "What does a CustomResourceDefinition (CRD) do?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Teaches the Kubernetes API a new kind of object, which kubectl and RBAC then treat like a built-in"
+     },
+     {
+      "id": "b",
+      "text": "Runs a controller that manages your application"
+     },
+     {
+      "id": "c",
+      "text": "Builds a container image for a custom app"
+     },
+     {
+      "id": "d",
+      "text": "Provisions a new worker node"
+     }
+    ],
+    "answer": "a",
+    "explanation": "A CRD registers a new kind with the API server. Custom Resources of that kind are then stored, validated, and served like any built-in object."
+   },
+   {
+    "id": "q2",
+    "type": "single-choice",
+    "prompt": "You apply a Custom Resource and nothing happens. Why?",
+    "options": [
+     {
+      "id": "a",
+      "text": "A CR is just data; it does nothing until a controller watches that kind and acts on it"
+     },
+     {
+      "id": "b",
+      "text": "Custom Resources are not allowed in Kubernetes"
+     },
+     {
+      "id": "c",
+      "text": "You must restart the API server after every CR"
+     },
+     {
+      "id": "d",
+      "text": "CRs only work in the kube-system namespace"
+     }
+    ],
+    "answer": "a",
+    "explanation": "The CRD adds the noun (a data type); a controller supplies the verb. Without a controller reconciling the CR, it just sits in etcd."
+   },
+   {
+    "id": "q3",
+    "type": "fill-blank",
+    "prompt": "A custom controller plus its CRDs that encodes an app's operational knowledge is called an ____.",
+    "answer": [
+     "Operator",
+     "operator"
+    ],
+    "explanation": "An Operator automates day-2 operations (provisioning, upgrades, backups, failover) by reconciling its Custom Resources, using the same control loop as built-in controllers."
+   },
+   {
+    "id": "q4",
+    "type": "match-pair",
+    "prompt": "Match each term to its meaning.",
+    "pairs": [
+     {
+      "left": "CRD",
+      "right": "Defines a new kind of object"
+     },
+     {
+      "left": "Custom Resource",
+      "right": "An instance of that new kind"
+     },
+     {
+      "left": "Controller",
+      "right": "Watches a kind and reconciles it"
+     },
+     {
+      "left": "Operator",
+      "right": "A controller plus CRDs automating an app's operations"
+     }
+    ],
+    "explanation": "The CRD defines the type, a CR is an instance, a controller supplies behaviour, and an Operator bundles both to automate a specific application."
+   },
+   {
+    "id": "q5",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Operators are TRUE? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "An Operator uses the same reconcile loop (watch, compare, act) as built-in controllers"
+     },
+     {
+      "id": "b",
+      "text": "An Operator can automate day-2 tasks like backups, upgrades, and failover"
+     },
+     {
+      "id": "c",
+      "text": "cert-manager is an example that manages TLS certificates via a Certificate CRD"
+     },
+     {
+      "id": "d",
+      "text": "You must always build your own Operator; community ones cannot be used"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "Operators reconcile Custom Resources to automate operations; cert-manager is a real example. Most teams adopt mature community Operators rather than build their own."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order what happens when you use a database Operator.",
+    "items": [
+     {
+      "id": "install",
+      "text": "Install the Operator (its CRDs and controller)"
+     },
+     {
+      "id": "apply",
+      "text": "Apply a Custom Resource describing the desired cluster"
+     },
+     {
+      "id": "reconcile",
+      "text": "The controller reconciles: creates StatefulSet, Services, Secrets, backups"
+     },
+     {
+      "id": "operate",
+      "text": "The Operator handles ongoing failover, scaling, and upgrades"
+     }
+    ],
+    "answer": [
+     "install",
+     "apply",
+     "reconcile",
+     "operate"
+    ],
+    "explanation": "Install the Operator, declare desired state as a CR, and its controller builds and then continuously operates the real infrastructure."
+   }
+  ]
+ },
+ {
+  "id": "quiz-lesson-24",
+  "lessonId": "lesson-24",
+  "title": "Capstone: Deploying a Production-Ready Application",
+  "passingScore": 60,
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match-pair",
+    "prompt": "Match each part of a web/api/database app to the right Kubernetes object.",
+    "pairs": [
+     {
+      "left": "Stateless web/api tier",
+      "right": "Deployment + ClusterIP Service"
+     },
+     {
+      "left": "Database",
+      "right": "StatefulSet + PVCs + headless Service"
+     },
+     {
+      "left": "External HTTPS access",
+      "right": "Ingress with TLS"
+     },
+     {
+      "left": "Automatic scaling",
+      "right": "HorizontalPodAutoscaler"
+     }
+    ],
+    "explanation": "Stateless tiers use Deployments/Services with an HPA; the database needs a StatefulSet with per-Pod storage; one Ingress terminates TLS at the edge."
+   },
+   {
+    "id": "q2",
+    "type": "multiple-choice",
+    "prompt": "Which practices belong on a production-readiness checklist? Select all that apply.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Pin images to a tag or digest (not latest)"
+     },
+     {
+      "id": "b",
+      "text": "Set resource requests and limits, and add readiness/liveness probes"
+     },
+     {
+      "id": "c",
+      "text": "Default-deny NetworkPolicies plus explicit allows, and enforced Pod security"
+     },
+     {
+      "id": "d",
+      "text": "Commit Secrets to Git since base64 protects them"
+     }
+    ],
+    "answer": [
+     "a",
+     "b",
+     "c"
+    ],
+    "explanation": "Pinned images, requests/limits + probes, and least-privilege networking/Pod security are all essential. Committing base64 Secrets to Git protects nothing — a key mistake."
+   },
+   {
+    "id": "q3",
+    "type": "single-choice",
+    "prompt": "Why should the database tier be a StatefulSet rather than a Deployment?",
+    "options": [
+     {
+      "id": "a",
+      "text": "It needs stable identity and per-Pod durable storage, which a StatefulSet provides"
+     },
+     {
+      "id": "b",
+      "text": "Deployments cannot run more than one replica"
+     },
+     {
+      "id": "c",
+      "text": "StatefulSets are always faster than Deployments"
+     },
+     {
+      "id": "d",
+      "text": "Databases must never have storage"
+     }
+    ],
+    "answer": "a",
+    "explanation": "A database needs stable per-member identity and its own persistent storage — exactly the StatefulSet's guarantees. A Deployment's interchangeable Pods sharing one volume can corrupt data."
+   },
+   {
+    "id": "q4",
+    "type": "fill-blank",
+    "prompt": "For network least privilege, you start each namespace with a default-____ policy and then add explicit allow rules.",
+    "answer": [
+     "deny",
+     "default-deny"
+    ],
+    "explanation": "Default-deny then allow is the safe baseline: select all Pods with no allow rules, then permit only required flows like web to api and api to db."
+   },
+   {
+    "id": "q5",
+    "type": "single-choice",
+    "prompt": "The team ships everything correctly but forgets resource requests. What is a likely consequence?",
+    "options": [
+     {
+      "id": "a",
+      "text": "The CPU-based HPA cannot compute utilization and never scales, and Pods become BestEffort (evicted first)"
+     },
+     {
+      "id": "b",
+      "text": "Nothing — requests are optional and never matter"
+     },
+     {
+      "id": "c",
+      "text": "The Ingress stops terminating TLS"
+     },
+     {
+      "id": "d",
+      "text": "The database loses its PersistentVolume"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Requests underpin both HPA utilization math and QoS. Without them, autoscaling breaks and Pods are first to be evicted — production readiness is a chain."
+   },
+   {
+    "id": "q6",
+    "type": "ordering",
+    "prompt": "Order how a request flows through the production stack.",
+    "items": [
+     {
+      "id": "ingress",
+      "text": "HTTPS hits the Ingress (TLS terminated)"
+     },
+     {
+      "id": "web",
+      "text": "Routed to Service web, then a web Pod"
+     },
+     {
+      "id": "api",
+      "text": "web calls Service api, then an api Pod"
+     },
+     {
+      "id": "db",
+      "text": "api reads/writes the database via its headless Service"
+     }
+    ],
+    "answer": [
+     "ingress",
+     "web",
+     "api",
+     "db"
+    ],
+    "explanation": "Traffic enters at the Ingress, reaches the web tier, which calls the api tier, which talks to the database — with NetworkPolicies allowing only those hops."
+   }
+  ]
+ }
+]

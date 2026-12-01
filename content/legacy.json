@@ -1,0 +1,222 @@
+[
+  {
+    "id": "lesson-01",
+    "slug": "what-is-kubernetes",
+    "title": "What Is Kubernetes?",
+    "lessons": [
+      "container-orchestration",
+      "kubernetes"
+    ]
+  },
+  {
+    "id": "lesson-02",
+    "slug": "containers-and-images",
+    "title": "Containers and Images",
+    "lessons": [
+      "containers-and-images"
+    ]
+  },
+  {
+    "id": "lesson-03",
+    "slug": "kubernetes-architecture",
+    "title": "Kubernetes Architecture",
+    "lessons": [
+      "control-plane",
+      "nodes"
+    ]
+  },
+  {
+    "id": "lesson-04",
+    "slug": "pods",
+    "title": "Pods: The Smallest Deployable Unit",
+    "lessons": [
+      "pods",
+      "pod-lifecycle",
+      "pod-wont-start",
+      "init-and-sidecar-containers"
+    ]
+  },
+  {
+    "id": "lesson-05",
+    "slug": "kubectl-and-clusters",
+    "title": "kubectl and Your First Cluster",
+    "lessons": [
+      "local-clusters",
+      "kubectl",
+      "authentication-and-kubeconfig"
+    ]
+  },
+  {
+    "id": "lesson-06",
+    "slug": "yaml-and-manifests",
+    "title": "YAML and Manifests",
+    "lessons": [
+      "yaml-for-kubernetes",
+      "manifests"
+    ]
+  },
+  {
+    "id": "lesson-07",
+    "slug": "deployments-and-replicasets",
+    "title": "Deployments and ReplicaSets",
+    "lessons": [
+      "deployments-and-replicasets"
+    ]
+  },
+  {
+    "id": "lesson-08",
+    "slug": "services-and-networking",
+    "title": "Services: Stable Networking for Pods",
+    "lessons": [
+      "services",
+      "service-discovery",
+      "service-types",
+      "service-no-endpoints"
+    ]
+  },
+  {
+    "id": "lesson-09",
+    "slug": "labels-selectors-namespaces",
+    "title": "Labels, Selectors, and Namespaces",
+    "lessons": [
+      "labels-and-selectors",
+      "namespaces"
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "slug": "configmaps-and-secrets",
+    "title": "ConfigMaps and Secrets",
+    "lessons": [
+      "configmaps",
+      "secrets"
+    ]
+  },
+  {
+    "id": "lesson-11",
+    "slug": "volumes-and-persistent-storage",
+    "title": "Volumes and Persistent Storage",
+    "lessons": [
+      "volumes",
+      "persistent-volumes"
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "slug": "health-checks-and-probes",
+    "title": "Health Checks: Liveness, Readiness, and Startup Probes",
+    "lessons": [
+      "probes",
+      "probe-design"
+    ]
+  },
+  {
+    "id": "lesson-13",
+    "slug": "resource-management",
+    "title": "Resource Requests, Limits, and QoS",
+    "lessons": [
+      "requests-and-limits",
+      "qos-and-eviction",
+      "quotas-and-defaults"
+    ]
+  },
+  {
+    "id": "lesson-14",
+    "slug": "ingress-and-external-access",
+    "title": "Ingress and External Access",
+    "lessons": [
+      "ingress",
+      "gateway-api",
+      "http-routing"
+    ]
+  },
+  {
+    "id": "lesson-15",
+    "slug": "rolling-updates-and-rollbacks",
+    "title": "Rolling Updates and Rollbacks",
+    "lessons": [
+      "rolling-updates-and-rollbacks"
+    ]
+  },
+  {
+    "id": "lesson-16",
+    "slug": "statefulsets-and-daemonsets",
+    "title": "StatefulSets and DaemonSets",
+    "lessons": [
+      "statefulsets",
+      "daemonsets"
+    ]
+  },
+  {
+    "id": "lesson-17",
+    "slug": "rbac-and-security",
+    "title": "RBAC and Cluster Security",
+    "lessons": [
+      "rbac",
+      "authentication-and-kubeconfig"
+    ]
+  },
+  {
+    "id": "lesson-18",
+    "slug": "autoscaling",
+    "title": "Autoscaling: HPA, VPA, and Cluster Autoscaler",
+    "lessons": [
+      "horizontal-pod-autoscaler",
+      "vertical-and-cluster-autoscaling"
+    ]
+  },
+  {
+    "id": "lesson-19",
+    "slug": "jobs-and-cronjobs",
+    "title": "Jobs and CronJobs",
+    "lessons": [
+      "jobs",
+      "cronjobs"
+    ]
+  },
+  {
+    "id": "lesson-20",
+    "slug": "helm-and-packaging",
+    "title": "Helm: Packaging and Releasing Apps",
+    "lessons": [
+      "helm",
+      "helm-charts"
+    ]
+  },
+  {
+    "id": "lesson-21",
+    "slug": "observability",
+    "title": "Observability: Logs, Metrics, and Events",
+    "lessons": [
+      "logs-and-events",
+      "metrics",
+      "debugging"
+    ]
+  },
+  {
+    "id": "lesson-22",
+    "slug": "network-policies-and-pod-security",
+    "title": "Network Policies and Pod Security",
+    "lessons": [
+      "network-policies",
+      "pod-security"
+    ]
+  },
+  {
+    "id": "lesson-23",
+    "slug": "custom-resources-and-operators",
+    "title": "Custom Resources and Operators",
+    "lessons": [
+      "custom-resources",
+      "operators"
+    ]
+  },
+  {
+    "id": "lesson-24",
+    "slug": "production-capstone",
+    "title": "Capstone: Deploying a Production-Ready Application",
+    "lessons": [
+      "production-capstone"
+    ]
+  }
+]
