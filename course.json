@@ -50,7 +50,7 @@
       "tone": "blue"
     }
   ],
-  "description": "Learn Kubernetes step by step: Pods, Deployments and Services on your own cluster, then configuration, health checks, storage and traffic routing, and running Kubernetes in production, with one running example, quizzes and progress tracking.",
+  "description": "Learn Kubernetes step by step on your own cluster: Pods, Deployments and Services, then configuration, health checks, storage and traffic routing, and finally security, scaling, packaging and operations, with one running example, quizzes and progress tracking.",
   "brand": {
     "color": "#326ce5",
     "scale": {
@@ -87,23 +87,23 @@
     ],
     "searchExamples": [
       "Pod",
-      "Service",
-      "Rolling update"
+      "Rolling update",
+      "NetworkPolicy"
     ],
     "featuredLesson": "deployments-and-replicasets",
     "featuredCode": {
       "lang": "yaml",
-      "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: cafe-api\nspec:\n  replicas: 3\n  selector:\n    matchLabels: {app: cafe-api}"
+      "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: cafe-api\n  namespace: cafe\nspec:\n  replicas: 3\n  selector: { matchLabels: { app: cafe-api } }"
     },
     "quizPreview": {
-      "topic": "Pods",
-      "prompt": "You delete a Pod that you created on its own, without a Deployment. What happens?",
+      "topic": "Health checks",
+      "prompt": "The café's database goes down. With the course's probes, what happens to the API Pods?",
       "options": [
-        "It is gone for good",
-        "Kubernetes starts a new copy",
-        "It restarts on the same node"
+        "They are restarted again and again",
+        "They become not ready, so the Service stops sending them orders",
+        "They are deleted"
       ],
-      "selected": 0
+      "selected": 1
     }
   },
   "codeLanguages": [
