@@ -1,0 +1,72 @@
+[
+ {
+  "term": "kind",
+  "aliases": [],
+  "definition": "A tool that runs a Kubernetes cluster on one computer, using a Docker container for each node.",
+  "definedIn": "kubernetes"
+ },
+ {
+  "term": "minikube",
+  "aliases": [],
+  "definition": "A tool that runs a local Kubernetes cluster in a VM or container, with one or more nodes.",
+  "definedIn": "local-clusters"
+ },
+ {
+  "term": "kubectl",
+  "aliases": [],
+  "definition": "Kubernetes's command-line tool. It sends requests to the API server.",
+  "definedIn": "local-clusters"
+ },
+ {
+  "term": "kubectl context",
+  "aliases": [
+   "context",
+   "contexts"
+  ],
+  "definition": "A saved choice of cluster and user in kubectl's settings, such as kind-cafe.",
+  "definedIn": "local-clusters"
+ },
+ {
+  "term": "version skew",
+  "aliases": [],
+  "definition": "How far apart component versions may be. kubectl is supported within one minor version of the API server.",
+  "definedIn": "local-clusters"
+ },
+ {
+  "term": "event",
+  "aliases": [
+   "events"
+  ],
+  "definition": "A short message from Kubernetes about something that happened to an object, shown by kubectl describe.",
+  "definedIn": "kubectl"
+ },
+ {
+  "term": "JSONPath",
+  "aliases": [
+   "jsonpath"
+  ],
+  "definition": "A way to pick fields out of an object, used with kubectl -o jsonpath.",
+  "definedIn": "kubectl"
+ },
+ {
+  "term": "kube-system",
+  "aliases": [],
+  "definition": "The namespace for Kubernetes's own components, such as the control plane, kube-proxy and DNS.",
+  "definedIn": "kubectl"
+ },
+ {
+  "term": "image pull policy",
+  "aliases": [
+   "imagePullPolicy",
+   "pull policy"
+  ],
+  "definition": "When the kubelet pulls an image: IfNotPresent, Always or Never. The default depends on the tag.",
+  "definedIn": "cafe-images"
+ },
+ {
+  "term": "crictl",
+  "aliases": [],
+  "definition": "A command-line tool for CRI container runtimes; on a kind node it lists the node's images.",
+  "definedIn": "cafe-images"
+ }
+]

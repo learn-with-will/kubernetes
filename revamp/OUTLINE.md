@@ -31,9 +31,9 @@ _A local three-node cluster, the kubectl tool, and the café's images inside the
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 3.1 | **Local clusters** | `local-clusters` | How-to | kind, minikube, Docker Desktop, k3d compared; install kubectl (version skew) and kind; a cluster config with one control-plane node and two workers; kubectl get nodes; deleting a cluster. | L5 `kubectl-and-clusters` | ⬜ |
-| 3.2 | **kubectl** | `kubectl` | How-to | Command shape; get, describe, explain, api-resources; -o wide, -o yaml, JSONPath; the control-plane parts in kube-system. | L5 `kubectl-and-clusters` | ⬜ |
-| 3.3 | **The café's images** | `cafe-images` | How-to | The API and website files from the Docker course; docker build; kind load docker-image; the cluster's own image store; why not :latest (pull policy). | *(new)* | ⬜ |
+| 3.1 | **Local clusters** | `local-clusters` | How-to | kind, minikube, Docker Desktop, k3d compared; install kubectl (version skew) and kind; a cluster config with one control-plane node and two workers; kubectl get nodes; deleting a cluster. | L5 `kubectl-and-clusters` | ✅ |
+| 3.2 | **kubectl** | `kubectl` | How-to | Command shape; get, describe, explain, api-resources; -o wide, -o yaml, JSONPath; the control-plane parts in kube-system. | L5 `kubectl-and-clusters` | ✅ |
+| 3.3 | **The café's images** | `cafe-images` | How-to | The API and website files from the Docker course; docker build; kind load docker-image; the cluster's own image store; why not :latest (pull policy). | *(new)* | ✅ |
 
 ### 4. Pods
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 6 written.
+**64 lessons**, 9 written.

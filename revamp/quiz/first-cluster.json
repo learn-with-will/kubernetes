@@ -1,0 +1,279 @@
+[
+ {
+  "id": "fc-01",
+  "topic": "first-cluster",
+  "lesson": "local-clusters",
+  "type": "single-choice",
+  "prompt": "How does kind build a cluster's nodes?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each node is a virtual machine"
+   },
+   {
+    "id": "b",
+    "text": "Each node is a Docker container"
+   },
+   {
+    "id": "c",
+    "text": "It uses your computer as the only node"
+   },
+   {
+    "id": "d",
+    "text": "It rents machines from a cloud"
+   }
+  ],
+  "answer": "b",
+  "explanation": "kind means Kubernetes in Docker: each node is a container."
+ },
+ {
+  "id": "fc-02",
+  "topic": "first-cluster",
+  "lesson": "local-clusters",
+  "type": "single-choice",
+  "prompt": "Your cluster runs Kubernetes 1.37. Which kubectl versions are supported?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only 1.37"
+   },
+   {
+    "id": "b",
+    "text": "1.36, 1.37 or 1.38"
+   },
+   {
+    "id": "c",
+    "text": "Any version"
+   },
+   {
+    "id": "d",
+    "text": "1.30 or newer"
+   }
+  ],
+  "answer": "b",
+  "explanation": "kubectl is supported within one minor version, older or newer, of the API server."
+ },
+ {
+  "id": "fc-03",
+  "topic": "first-cluster",
+  "lesson": "local-clusters",
+  "type": "single-choice",
+  "prompt": "You ran kind create cluster --name cafe. What is the kubectl context called?",
+  "options": [
+   {
+    "id": "a",
+    "text": "cafe"
+   },
+   {
+    "id": "b",
+    "text": "kind"
+   },
+   {
+    "id": "c",
+    "text": "kind-cafe"
+   },
+   {
+    "id": "d",
+    "text": "default"
+   }
+  ],
+  "answer": "c",
+  "explanation": "kind adds the context kind-<name> and switches kubectl to it."
+ },
+ {
+  "id": "fc-04",
+  "topic": "first-cluster",
+  "lesson": "local-clusters",
+  "type": "fill-blank",
+  "prompt": "In kubectl get nodes, a worker node shows ___ under ROLES.",
+  "answer": [
+   "<none>",
+   "none"
+  ],
+  "explanation": "<none> means the node has no special role; it is an ordinary worker."
+ },
+ {
+  "id": "fc-05",
+  "topic": "first-cluster",
+  "lesson": "kubectl",
+  "type": "single-choice",
+  "prompt": "Which command shows one object's details together with its recent events?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl get"
+   },
+   {
+    "id": "b",
+    "text": "kubectl describe"
+   },
+   {
+    "id": "c",
+    "text": "kubectl api-resources"
+   },
+   {
+    "id": "d",
+    "text": "kubectl explain"
+   }
+  ],
+  "answer": "b",
+  "explanation": "describe tells the story of one object; events are at the end."
+ },
+ {
+  "id": "fc-06",
+  "topic": "first-cluster",
+  "lesson": "kubectl",
+  "type": "single-choice",
+  "prompt": "Where does kubectl explain get its text?",
+  "options": [
+   {
+    "id": "a",
+    "text": "From a file downloaded with kubectl"
+   },
+   {
+    "id": "b",
+    "text": "From the documentation built into the API server"
+   },
+   {
+    "id": "c",
+    "text": "From kubernetes.io over the internet"
+   },
+   {
+    "id": "d",
+    "text": "From the kubelet"
+   }
+  ],
+  "answer": "b",
+  "explanation": "It reads the API server's own documentation, so it matches your cluster's version."
+ },
+ {
+  "id": "fc-07",
+  "topic": "first-cluster",
+  "lesson": "kubectl",
+  "type": "match-pair",
+  "prompt": "Match each output flag to what it prints.",
+  "pairs": [
+   {
+    "left": "-o wide",
+    "right": "The table plus extra columns"
+   },
+   {
+    "left": "-o yaml",
+    "right": "The complete object"
+   },
+   {
+    "left": "-o name",
+    "right": "Just type/name"
+   }
+  ],
+  "explanation": "-o jsonpath picks individual fields."
+ },
+ {
+  "id": "fc-08",
+  "topic": "first-cluster",
+  "lesson": "kubectl",
+  "type": "single-choice",
+  "prompt": "Where do the control-plane components of a kind cluster run?",
+  "options": [
+   {
+    "id": "a",
+    "text": "As Pods in the kube-system namespace"
+   },
+   {
+    "id": "b",
+    "text": "As programs on your laptop"
+   },
+   {
+    "id": "c",
+    "text": "Inside kubectl"
+   },
+   {
+    "id": "d",
+    "text": "In the default namespace"
+   }
+  ],
+  "answer": "a",
+  "explanation": "kubectl get pods -n kube-system lists kube-apiserver, etcd, the scheduler and the controller manager."
+ },
+ {
+  "id": "fc-09",
+  "topic": "first-cluster",
+  "lesson": "cafe-images",
+  "type": "single-choice",
+  "prompt": "You built cafe-api:1.0 with Docker. Why can't the kind cluster run it yet?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The tag is wrong"
+   },
+   {
+    "id": "b",
+    "text": "The nodes have their own image store and don't see Docker's"
+   },
+   {
+    "id": "c",
+    "text": "kind only runs official images"
+   },
+   {
+    "id": "d",
+    "text": "The image needs a digest"
+   }
+  ],
+  "answer": "b",
+  "explanation": "kind load docker-image copies the image into the nodes."
+ },
+ {
+  "id": "fc-10",
+  "topic": "first-cluster",
+  "lesson": "cafe-images",
+  "type": "single-choice",
+  "prompt": "A Pod uses cafe-api:latest and you loaded that image into kind. What does the kubelet do by default?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Uses the loaded image"
+   },
+   {
+    "id": "b",
+    "text": "Tries to pull from the registry every time"
+   },
+   {
+    "id": "c",
+    "text": "Refuses to start the Pod"
+   },
+   {
+    "id": "d",
+    "text": "Builds the image"
+   }
+  ],
+  "answer": "b",
+  "explanation": "For :latest or no tag the default pull policy is Always, so it asks Docker Hub, where the image doesn't exist."
+ },
+ {
+  "id": "fc-11",
+  "topic": "first-cluster",
+  "lesson": "cafe-images",
+  "type": "single-choice",
+  "prompt": "kind load docker-image fails with ctr: content digest ... not found. What does kind suggest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Delete the cluster"
+   },
+   {
+    "id": "b",
+    "text": "Save one platform with docker image save --platform and use kind load image-archive"
+   },
+   {
+    "id": "c",
+    "text": "Use the latest tag"
+   },
+   {
+    "id": "d",
+    "text": "Restart kubectl"
+   }
+  ],
+  "answer": "b",
+  "explanation": "That error is a known issue when Docker uses the containerd image store."
+ }
+]

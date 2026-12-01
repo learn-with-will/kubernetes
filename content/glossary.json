@@ -97,6 +97,12 @@
     "definedIn": "control-plane"
   },
   {
+    "term": "crictl",
+    "aliases": [],
+    "definition": "A command-line tool for CRI container runtimes; on a kind node it lists the node's images.",
+    "definedIn": "cafe-images"
+  },
+  {
     "term": "current state",
     "aliases": [],
     "definition": "What is actually running in the cluster right now. Controllers move it towards the desired state.",
@@ -129,6 +135,14 @@
     "definedIn": "control-plane"
   },
   {
+    "term": "event",
+    "aliases": [
+      "events"
+    ],
+    "definition": "A short message from Kubernetes about something that happened to an object, shown by kubectl describe.",
+    "definedIn": "kubectl"
+  },
+  {
     "term": "heartbeat",
     "aliases": [
       "heartbeats"
@@ -145,6 +159,15 @@
     "definedIn": "containers-and-images"
   },
   {
+    "term": "image pull policy",
+    "aliases": [
+      "imagePullPolicy",
+      "pull policy"
+    ],
+    "definition": "When the kubelet pulls an image: IfNotPresent, Always or Never. The default depends on the tag.",
+    "definedIn": "cafe-images"
+  },
+  {
     "term": "image tag",
     "aliases": [
       "tag"
@@ -153,10 +176,45 @@
     "definedIn": "containers-and-images"
   },
   {
+    "term": "JSONPath",
+    "aliases": [
+      "jsonpath"
+    ],
+    "definition": "A way to pick fields out of an object, used with kubectl -o jsonpath.",
+    "definedIn": "kubectl"
+  },
+  {
+    "term": "kind",
+    "aliases": [],
+    "definition": "A tool that runs a Kubernetes cluster on one computer, using a Docker container for each node.",
+    "definedIn": "kubernetes"
+  },
+  {
     "term": "kube-proxy",
     "aliases": [],
     "definition": "The component on each node that keeps network rules so Services reach their Pods. Optional when the network plugin does this.",
     "definedIn": "nodes"
+  },
+  {
+    "term": "kube-system",
+    "aliases": [],
+    "definition": "The namespace for Kubernetes's own components, such as the control plane, kube-proxy and DNS.",
+    "definedIn": "kubectl"
+  },
+  {
+    "term": "kubectl",
+    "aliases": [],
+    "definition": "Kubernetes's command-line tool. It sends requests to the API server.",
+    "definedIn": "local-clusters"
+  },
+  {
+    "term": "kubectl context",
+    "aliases": [
+      "context",
+      "contexts"
+    ],
+    "definition": "A saved choice of cluster and user in kubectl's settings, such as kind-cafe.",
+    "definedIn": "local-clusters"
   },
   {
     "term": "kubelet",
@@ -171,6 +229,12 @@
     ],
     "definition": "An open-source platform for managing containerized workloads and services, built on declarative configuration and automation.",
     "definedIn": "kubernetes"
+  },
+  {
+    "term": "minikube",
+    "aliases": [],
+    "definition": "A tool that runs a local Kubernetes cluster in a VM or container, with one or more nodes.",
+    "definedIn": "local-clusters"
   },
   {
     "term": "network plugin",
@@ -230,5 +294,11 @@
     ],
     "definition": "The control-plane component that picks a node for each new Pod and records its choice.",
     "definedIn": "control-plane"
+  },
+  {
+    "term": "version skew",
+    "aliases": [],
+    "definition": "How far apart component versions may be. kubectl is supported within one minor version of the API server.",
+    "definedIn": "local-clusters"
   }
 ]
