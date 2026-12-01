@@ -4660,5 +4660,297 @@
       "daemonsets"
     ],
     "explanation": "DaemonSet Pods stay; their controller would just recreate them."
+  },
+  {
+    "id": "as-01",
+    "topic": "scaling",
+    "lesson": "horizontal-pod-autoscaler",
+    "type": "single-choice",
+    "prompt": "kubectl get hpa shows cpu: <unknown>/70% for minutes. What is the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The API is idle"
+      },
+      {
+        "id": "b",
+        "text": "No metrics are available, e.g. metrics-server isn't installed or working"
+      },
+      {
+        "id": "c",
+        "text": "maxReplicas is too low"
+      },
+      {
+        "id": "d",
+        "text": "The HPA is paused"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CPU and memory come from the resource metrics API, usually metrics-server."
+  },
+  {
+    "id": "as-02",
+    "topic": "scaling",
+    "lesson": "horizontal-pod-autoscaler",
+    "type": "single-choice",
+    "prompt": "An HPA targets 70% CPU utilization. 70% of what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Of the node's CPU"
+      },
+      {
+        "id": "b",
+        "text": "Of the Pods' CPU requests"
+      },
+      {
+        "id": "c",
+        "text": "Of the CPU limit"
+      },
+      {
+        "id": "d",
+        "text": "Of one core"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without a CPU request, utilization isn't defined and the HPA does nothing."
+  },
+  {
+    "id": "as-03",
+    "topic": "scaling",
+    "lesson": "horizontal-pod-autoscaler",
+    "type": "single-choice",
+    "prompt": "Three Pods average 140% against a 70% target. How many replicas does the HPA want?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "answer": "c",
+    "explanation": "ceil(3 x 140 / 70) = 6."
+  },
+  {
+    "id": "as-04",
+    "topic": "scaling",
+    "lesson": "horizontal-pod-autoscaler",
+    "type": "single-choice",
+    "prompt": "Load drops suddenly. When are replicas removed by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Immediately"
+      },
+      {
+        "id": "b",
+        "text": "After the 5-minute scale-down stabilization window"
+      },
+      {
+        "id": "c",
+        "text": "After an hour"
+      },
+      {
+        "id": "d",
+        "text": "Never"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The HPA uses the highest recommendation within the window."
+  },
+  {
+    "id": "as-05",
+    "topic": "scaling",
+    "lesson": "horizontal-pod-autoscaler",
+    "type": "single-choice",
+    "prompt": "Why remove replicas from the Deployment's file once an HPA manages it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The API server requires it"
+      },
+      {
+        "id": "b",
+        "text": "Otherwise every kubectl apply resets the count the HPA chose"
+      },
+      {
+        "id": "c",
+        "text": "HPAs ignore Deployments with replicas"
+      },
+      {
+        "id": "d",
+        "text": "To save memory"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Keep one owner for the replica count."
+  },
+  {
+    "id": "as-06",
+    "topic": "scaling",
+    "lesson": "horizontal-pod-autoscaler",
+    "type": "single-choice",
+    "prompt": "Why does metrics-server on kind need --kubelet-insecure-tls?",
+    "options": [
+      {
+        "id": "a",
+        "text": "kind has no TLS"
+      },
+      {
+        "id": "b",
+        "text": "The kubelets' certificates aren't signed in a way metrics-server can verify; the flag skips that check, for testing only"
+      },
+      {
+        "id": "c",
+        "text": "It speeds up metrics"
+      },
+      {
+        "id": "d",
+        "text": "It's required everywhere"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The README says: for testing purposes only."
+  },
+  {
+    "id": "as-07",
+    "topic": "scaling",
+    "lesson": "vertical-and-cluster-autoscaling",
+    "type": "match-pair",
+    "prompt": "Match each autoscaler to what it changes.",
+    "pairs": [
+      {
+        "left": "HorizontalPodAutoscaler",
+        "right": "The number of Pods"
+      },
+      {
+        "left": "VerticalPodAutoscaler",
+        "right": "Each Pod's requests and limits"
+      },
+      {
+        "left": "Cluster Autoscaler / Karpenter",
+        "right": "The number of nodes"
+      }
+    ],
+    "explanation": "Only the HPA is built into Kubernetes."
+  },
+  {
+    "id": "as-08",
+    "topic": "scaling",
+    "lesson": "vertical-and-cluster-autoscaling",
+    "type": "single-choice",
+    "prompt": "Which VPA update mode only records recommendations without changing Pods?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Recreate"
+      },
+      {
+        "id": "b",
+        "text": "Off"
+      },
+      {
+        "id": "c",
+        "text": "InPlaceOrRecreate"
+      },
+      {
+        "id": "d",
+        "text": "Initial"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A safe way to learn what an app really needs."
+  },
+  {
+    "id": "as-09",
+    "topic": "scaling",
+    "lesson": "vertical-and-cluster-autoscaling",
+    "type": "single-choice",
+    "prompt": "What triggers a node autoscaler to add a node?",
+    "options": [
+      {
+        "id": "a",
+        "text": "High node CPU"
+      },
+      {
+        "id": "b",
+        "text": "Pods that can't be scheduled on existing nodes"
+      },
+      {
+        "id": "c",
+        "text": "A new Deployment"
+      },
+      {
+        "id": "d",
+        "text": "Every 5 minutes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "It provisions nodes for Pending Pods and consolidates underused ones."
+  },
+  {
+    "id": "as-10",
+    "topic": "scaling",
+    "lesson": "vertical-and-cluster-autoscaling",
+    "type": "single-choice",
+    "prompt": "What do node autoscalers base consolidation on?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Real CPU usage"
+      },
+      {
+        "id": "b",
+        "text": "Pod resource requests"
+      },
+      {
+        "id": "c",
+        "text": "Number of Services"
+      },
+      {
+        "id": "d",
+        "text": "Image sizes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Wrong requests mean wrong scaling decisions."
+  },
+  {
+    "id": "as-11",
+    "topic": "scaling",
+    "lesson": "vertical-and-cluster-autoscaling",
+    "type": "single-choice",
+    "prompt": "Why is running HPA and VPA on the same CPU metric a problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's not allowed by the API"
+      },
+      {
+        "id": "b",
+        "text": "They work against each other: changing requests changes the utilization the HPA sees"
+      },
+      {
+        "id": "c",
+        "text": "It doubles the cost"
+      },
+      {
+        "id": "d",
+        "text": "It disables metrics-server"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Let the VPA recommend (Off) and the HPA scale."
   }
 ]

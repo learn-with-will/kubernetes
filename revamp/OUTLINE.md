@@ -175,8 +175,8 @@ _More Pods and more nodes for the lunch rush, and fewer afterwards._
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 16.1 | **Horizontal Pod Autoscaler** | `horizontal-pod-autoscaler` | How-to | metrics-server on kind; an autoscaling/v2 HPA for the API; a lunch-rush load; kubectl get hpa --watch; scale-down stabilization; why requests must be set. | L18 `autoscaling` | ⬜ |
-| 16.2 | **Vertical and cluster autoscaling** | `vertical-and-cluster-autoscaling` | Concept | VerticalPodAutoscaler and in-place resize; Cluster Autoscaler and Karpenter; how the three work together. | L18 `autoscaling` | ⬜ |
+| 16.1 | **Horizontal Pod Autoscaler** | `horizontal-pod-autoscaler` | How-to | metrics-server on kind; an autoscaling/v2 HPA for the API; a lunch-rush load; kubectl get hpa --watch; scale-down stabilization; why requests must be set. | L18 `autoscaling` | ✅ |
+| 16.2 | **Vertical and cluster autoscaling** | `vertical-and-cluster-autoscaling` | Concept | VerticalPodAutoscaler and in-place resize; Cluster Autoscaler and Karpenter; how the three work together. | L18 `autoscaling` | ✅ |
 
 ### 17. Packaging and delivery
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 50 written.
+**64 lessons**, 52 written.

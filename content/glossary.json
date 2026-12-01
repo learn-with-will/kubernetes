@@ -143,6 +143,12 @@
     "definedIn": "configmaps"
   },
   {
+    "term": "consolidation",
+    "aliases": [],
+    "definition": "A node autoscaler removing underutilized nodes and moving their Pods elsewhere.",
+    "definedIn": "vertical-and-cluster-autoscaling"
+  },
+  {
     "term": "container",
     "aliases": [
       "containers"
@@ -456,6 +462,14 @@
     "definedIn": "nodes"
   },
   {
+    "term": "HorizontalPodAutoscaler",
+    "aliases": [
+      "HPA"
+    ],
+    "definition": "An object that changes a workload's number of replicas to keep a metric, such as CPU utilization, near a target.",
+    "definedIn": "horizontal-pod-autoscaler"
+  },
+  {
     "term": "hostPath",
     "aliases": [],
     "definition": "A volume that mounts a file or folder from the node itself. A security risk; avoid it.",
@@ -712,6 +726,14 @@
     "definedIn": "rolling-updates-and-rollbacks"
   },
   {
+    "term": "metrics-server",
+    "aliases": [
+      "resource metrics API"
+    ],
+    "definition": "The add-on that provides CPU and memory usage of Pods and nodes to kubectl top and the HPA.",
+    "definedIn": "horizontal-pod-autoscaler"
+  },
+  {
     "term": "millicore",
     "aliases": [
       "millicpu",
@@ -767,6 +789,15 @@
     ],
     "definition": "Rules attracting Pods to nodes by label, required (hard) or preferred (soft).",
     "definedIn": "node-selection"
+  },
+  {
+    "term": "node autoscaling",
+    "aliases": [
+      "Cluster Autoscaler",
+      "Karpenter"
+    ],
+    "definition": "Adding nodes for Pods that can't be scheduled and removing underused ones; Cluster Autoscaler and Karpenter are two implementations.",
+    "definedIn": "vertical-and-cluster-autoscaling"
   },
   {
     "term": "node-pressure eviction",
@@ -1165,6 +1196,12 @@
     "definedIn": "manifests"
   },
   {
+    "term": "stabilization window",
+    "aliases": [],
+    "definition": "A period over which an autoscaler considers past recommendations, to avoid scaling down too quickly. 5 minutes by default for scale-down.",
+    "definedIn": "horizontal-pod-autoscaler"
+  },
+  {
     "term": "startup probe",
     "aliases": [
       "startupProbe"
@@ -1252,6 +1289,14 @@
     "aliases": [],
     "definition": "How far apart component versions may be. kubectl is supported within one minor version of the API server.",
     "definedIn": "local-clusters"
+  },
+  {
+    "term": "VerticalPodAutoscaler",
+    "aliases": [
+      "VPA"
+    ],
+    "definition": "An add-on that recommends or applies better requests and limits for a workload's Pods.",
+    "definedIn": "vertical-and-cluster-autoscaling"
   },
   {
     "term": "volumeClaimTemplates",
