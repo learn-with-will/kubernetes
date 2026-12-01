@@ -131,6 +131,14 @@
     "definedIn": "service-discovery"
   },
   {
+    "term": "cluster-level logging",
+    "aliases": [
+      "logging agent"
+    ],
+    "definition": "Collecting logs from all nodes into a backend that outlives Pods, usually with a DaemonSet agent.",
+    "definedIn": "logs-and-events"
+  },
+  {
     "term": "ClusterIP",
     "aliases": [
       "cluster IP"
@@ -180,6 +188,14 @@
     ],
     "definition": "A ready-to-run package with an app's code, runtime, libraries and default settings.",
     "definedIn": "container-orchestration"
+  },
+  {
+    "term": "container logs",
+    "aliases": [
+      "kubectl logs"
+    ],
+    "definition": "What a container writes to stdout and stderr, captured by Kubernetes and read with kubectl logs.",
+    "definedIn": "logs-and-events"
   },
   {
     "term": "container orchestration",
@@ -316,6 +332,14 @@
     "definedIn": "container-orchestration"
   },
   {
+    "term": "distroless image",
+    "aliases": [
+      "distroless"
+    ],
+    "definition": "A minimal image without a shell or package manager, which makes kubectl exec debugging impossible.",
+    "definedIn": "debugging"
+  },
+  {
     "term": "DNS search list",
     "aliases": [
       "search list"
@@ -382,6 +406,15 @@
     "aliases": [],
     "definition": "A container field that turns every key of a ConfigMap or Secret into an environment variable.",
     "definedIn": "configmaps"
+  },
+  {
+    "term": "ephemeral container",
+    "aliases": [
+      "ephemeral containers",
+      "kubectl debug"
+    ],
+    "definition": "A temporary container added to a running Pod for troubleshooting; never restarted and can't be removed.",
+    "definedIn": "debugging"
   },
   {
     "term": "etcd",
@@ -789,6 +822,12 @@
     "definedIn": "service-types"
   },
   {
+    "term": "log rotation",
+    "aliases": [],
+    "definition": "The kubelet replacing a container's log file when it gets large; defaults 10Mi and 5 files.",
+    "definedIn": "logs-and-events"
+  },
+  {
     "term": "manifest",
     "aliases": [
       "manifests"
@@ -807,6 +846,14 @@
     "aliases": [],
     "definition": "How many Pods may be unavailable during a rolling update. Default 25%, rounded down.",
     "definedIn": "rolling-updates-and-rollbacks"
+  },
+  {
+    "term": "metric",
+    "aliases": [
+      "metrics"
+    ],
+    "definition": "A number measured at regular intervals, such as requests per second or memory used.",
+    "definedIn": "metrics"
   },
   {
     "term": "metrics-server",
@@ -1061,6 +1108,12 @@
     ],
     "definition": "A check the kubelet runs periodically on a container: liveness, readiness or startup.",
     "definedIn": "probes"
+  },
+  {
+    "term": "Prometheus",
+    "aliases": [],
+    "definition": "A widely used monitoring system that scrapes /metrics endpoints and stores the values over time.",
+    "definedIn": "metrics"
   },
   {
     "term": "proxy mode",
@@ -1362,6 +1415,15 @@
     ],
     "definition": "A rule limiting how unevenly matching Pods are spread over topology domains.",
     "definedIn": "spreading-pods"
+  },
+  {
+    "term": "trace",
+    "aliases": [
+      "traces",
+      "tracing"
+    ],
+    "definition": "A record of one request's path and timing through every service it touches.",
+    "definedIn": "metrics"
   },
   {
     "term": "ttlSecondsAfterFinished",

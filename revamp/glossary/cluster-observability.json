@@ -1,0 +1,64 @@
+[
+ {
+  "term": "container logs",
+  "aliases": [
+   "kubectl logs"
+  ],
+  "definition": "What a container writes to stdout and stderr, captured by Kubernetes and read with kubectl logs.",
+  "definedIn": "logs-and-events"
+ },
+ {
+  "term": "log rotation",
+  "aliases": [],
+  "definition": "The kubelet replacing a container's log file when it gets large; defaults 10Mi and 5 files.",
+  "definedIn": "logs-and-events"
+ },
+ {
+  "term": "cluster-level logging",
+  "aliases": [
+   "logging agent"
+  ],
+  "definition": "Collecting logs from all nodes into a backend that outlives Pods, usually with a DaemonSet agent.",
+  "definedIn": "logs-and-events"
+ },
+ {
+  "term": "metric",
+  "aliases": [
+   "metrics"
+  ],
+  "definition": "A number measured at regular intervals, such as requests per second or memory used.",
+  "definedIn": "metrics"
+ },
+ {
+  "term": "Prometheus",
+  "aliases": [],
+  "definition": "A widely used monitoring system that scrapes /metrics endpoints and stores the values over time.",
+  "definedIn": "metrics"
+ },
+ {
+  "term": "trace",
+  "aliases": [
+   "traces",
+   "tracing"
+  ],
+  "definition": "A record of one request's path and timing through every service it touches.",
+  "definedIn": "metrics"
+ },
+ {
+  "term": "ephemeral container",
+  "aliases": [
+   "ephemeral containers",
+   "kubectl debug"
+  ],
+  "definition": "A temporary container added to a running Pod for troubleshooting; never restarted and can't be removed.",
+  "definedIn": "debugging"
+ },
+ {
+  "term": "distroless image",
+  "aliases": [
+   "distroless"
+  ],
+  "definition": "A minimal image without a shell or package manager, which makes kubectl exec debugging impossible.",
+  "definedIn": "debugging"
+ }
+]

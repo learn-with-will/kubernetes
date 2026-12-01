@@ -1,0 +1,336 @@
+[
+ {
+  "id": "ob-01",
+  "topic": "cluster-observability",
+  "lesson": "logs-and-events",
+  "type": "single-choice",
+  "prompt": "Where should the café's API write its logs so kubectl logs shows them?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To a file in /app/logs"
+   },
+   {
+    "id": "b",
+    "text": "To stdout and stderr"
+   },
+   {
+    "id": "c",
+    "text": "To etcd"
+   },
+   {
+    "id": "d",
+    "text": "To a ConfigMap"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Kubernetes captures each container's standard output and error."
+ },
+ {
+  "id": "ob-02",
+  "topic": "cluster-observability",
+  "lesson": "logs-and-events",
+  "type": "single-choice",
+  "prompt": "An API container restarted. Which command shows what the crashed run printed?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl logs <pod> -f"
+   },
+   {
+    "id": "b",
+    "text": "kubectl logs <pod> --previous"
+   },
+   {
+    "id": "c",
+    "text": "kubectl events"
+   },
+   {
+    "id": "d",
+    "text": "kubectl top pod"
+   }
+  ],
+  "answer": "b",
+  "explanation": "--previous reads the previous instance of the container."
+ },
+ {
+  "id": "ob-03",
+  "topic": "cluster-observability",
+  "lesson": "logs-and-events",
+  "type": "single-choice",
+  "prompt": "How long are events kept by default?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Forever"
+   },
+   {
+    "id": "b",
+    "text": "1 hour"
+   },
+   {
+    "id": "c",
+    "text": "24 hours"
+   },
+   {
+    "id": "d",
+    "text": "Until the Pod is deleted"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The API server's --event-ttl defaults to 1h0m0s."
+ },
+ {
+  "id": "ob-04",
+  "topic": "cluster-observability",
+  "lesson": "logs-and-events",
+  "type": "single-choice",
+  "prompt": "How do the docs recommend running a node-level logging agent?",
+  "options": [
+   {
+    "id": "a",
+    "text": "As a Job"
+   },
+   {
+    "id": "b",
+    "text": "As a DaemonSet"
+   },
+   {
+    "id": "c",
+    "text": "As a sidecar in every Pod"
+   },
+   {
+    "id": "d",
+    "text": "In the control plane"
+   }
+  ],
+  "answer": "b",
+  "explanation": "One agent per node, no change to the applications."
+ },
+ {
+  "id": "ob-05",
+  "topic": "cluster-observability",
+  "lesson": "logs-and-events",
+  "type": "single-choice",
+  "prompt": "A Pod writes 40 MiB of logs and the kubelet rotates at 10 MiB. What does kubectl logs return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "All 40 MiB"
+   },
+   {
+    "id": "b",
+    "text": "At most the latest file, about 10 MiB"
+   },
+   {
+    "id": "c",
+    "text": "Nothing"
+   },
+   {
+    "id": "d",
+    "text": "Only errors"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Only the latest log file is available through kubectl logs."
+ },
+ {
+  "id": "ob-06",
+  "topic": "cluster-observability",
+  "lesson": "metrics",
+  "type": "single-choice",
+  "prompt": "What is the resource metrics API (metrics-server) for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Long-term monitoring"
+   },
+   {
+    "id": "b",
+    "text": "The minimum CPU and memory metrics for autoscaling and kubectl top"
+   },
+   {
+    "id": "c",
+    "text": "Request rates and errors"
+   },
+   {
+    "id": "d",
+    "text": "Logs"
+   }
+  ],
+  "answer": "b",
+  "explanation": "For more, the docs point to a full metrics pipeline."
+ },
+ {
+  "id": "ob-07",
+  "topic": "cluster-observability",
+  "lesson": "metrics",
+  "type": "single-choice",
+  "prompt": "How does Prometheus usually get the café API's numbers?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The API pushes logs"
+   },
+   {
+    "id": "b",
+    "text": "It scrapes each Pod's /metrics endpoint and stores the values over time"
+   },
+   {
+    "id": "c",
+    "text": "It reads etcd"
+   },
+   {
+    "id": "d",
+    "text": "From kubectl top"
+   }
+  ],
+  "answer": "b",
+  "explanation": "On Kubernetes it discovers Pods and Services through the API server."
+ },
+ {
+  "id": "ob-08",
+  "topic": "cluster-observability",
+  "lesson": "metrics",
+  "type": "single-choice",
+  "prompt": "Why build alerts on Stable rather than Alpha Kubernetes metrics?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stable ones are faster"
+   },
+   {
+    "id": "b",
+    "text": "Alpha metrics have no stability guarantees and can change or disappear"
+   },
+   {
+    "id": "c",
+    "text": "Alpha metrics are secret"
+   },
+   {
+    "id": "d",
+    "text": "Stable metrics are free"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Stable metrics are guaranteed not to change."
+ },
+ {
+  "id": "ob-09",
+  "topic": "cluster-observability",
+  "lesson": "debugging",
+  "type": "ordering",
+  "prompt": "Put the debugging checklist's first steps in order, outside in.",
+  "items": [
+   {
+    "id": "a",
+    "text": "Check the Gateway and routes"
+   },
+   {
+    "id": "b",
+    "text": "Check the Service's endpoints"
+   },
+   {
+    "id": "c",
+    "text": "Check the Pods' status"
+   },
+   {
+    "id": "d",
+    "text": "Describe one Pod and read its events"
+   },
+   {
+    "id": "e",
+    "text": "Read its logs"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": "Most incidents end by the logs; shells and debug containers come last."
+ },
+ {
+  "id": "ob-10",
+  "topic": "cluster-observability",
+  "lesson": "debugging",
+  "type": "single-choice",
+  "prompt": "The API's image has no shell. How do you get a shell in its Pod?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl exec -it ... -- sh"
+   },
+   {
+    "id": "b",
+    "text": "kubectl debug -it <pod> --image=busybox:1.36 --target=api"
+   },
+   {
+    "id": "c",
+    "text": "Rebuild the image"
+   },
+   {
+    "id": "d",
+    "text": "kubectl logs"
+   }
+  ],
+  "answer": "b",
+  "explanation": "An ephemeral container brings the tools and shares the Pod's network."
+ },
+ {
+  "id": "ob-11",
+  "topic": "cluster-observability",
+  "lesson": "debugging",
+  "type": "single-choice",
+  "prompt": "A container crashes at start. How can you investigate interactively?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl exec into it"
+   },
+   {
+    "id": "b",
+    "text": "kubectl debug <pod> --copy-to=... --container=api -- sh, then run the program by hand"
+   },
+   {
+    "id": "c",
+    "text": "kubectl rollout undo"
+   },
+   {
+    "id": "d",
+    "text": "Delete the namespace"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The copy drops labels and probes by default, so it takes no traffic."
+ },
+ {
+  "id": "ob-12",
+  "topic": "cluster-observability",
+  "lesson": "debugging",
+  "type": "single-choice",
+  "prompt": "Where does kubectl debug node/cafe-worker put the node's root file system?",
+  "options": [
+   {
+    "id": "a",
+    "text": "/node"
+   },
+   {
+    "id": "b",
+    "text": "/host"
+   },
+   {
+    "id": "c",
+    "text": "/root"
+   },
+   {
+    "id": "d",
+    "text": "It doesn't"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Delete the debugging Pod afterwards."
+ }
+]

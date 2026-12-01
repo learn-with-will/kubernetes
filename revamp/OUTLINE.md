@@ -195,9 +195,9 @@ _Seeing what the café's Pods and the cluster are doing, and finding out why som
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 18.1 | **Logs and events** | `logs-and-events` | How-to | kubectl logs flags, kubectl events; logs on a node and their rotation; cluster-wide logging with a DaemonSet collector. | L21 `observability` | ⬜ |
-| 18.2 | **Metrics** | `metrics` | Concept | metrics-server and kubectl top; Prometheus scraping the API's /metrics; the control plane's metrics; traces in one paragraph. | L21 `observability` | ⬜ |
-| 18.3 | **Debugging** | `debugging` | How-to | From symptom to cause: describe, events, logs, exec, kubectl debug with an ephemeral container (stable since 1.25), debugging a node. | L21 `observability` | ⬜ |
+| 18.1 | **Logs and events** | `logs-and-events` | How-to | kubectl logs flags, kubectl events; logs on a node and their rotation; cluster-wide logging with a DaemonSet collector. | L21 `observability` | ✅ |
+| 18.2 | **Metrics** | `metrics` | Concept | metrics-server and kubectl top; Prometheus scraping the API's /metrics; the control plane's metrics; traces in one paragraph. | L21 `observability` | ✅ |
+| 18.3 | **Debugging** | `debugging` | How-to | From symptom to cause: describe, events, logs, exec, kubectl debug with an ephemeral container (stable since 1.25), debugging a node. | L21 `observability` | ✅ |
 
 ### 19. Extending Kubernetes
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 56 written.
+**64 lessons**, 59 written.
