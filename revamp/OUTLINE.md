@@ -138,10 +138,10 @@ _Getting customers' requests into the cluster by name, and the whole café on Ku
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 13.1 | **Ingress** | `ingress` | Concept | Ingress rules plus a controller; host and path routing; TLS; ingressClassName; ingress-nginx retired in March 2026; new features go to Gateway API. | L14 `ingress-and-external-access` | ⬜ |
-| 13.2 | **Gateway API** | `gateway-api` | Concept | GatewayClass, Gateway, HTTPRoute and who owns each; what it fixes compared with Ingress; implementations. | L14 `ingress-and-external-access` | ⬜ |
-| 13.3 | **HTTP routing** | `http-routing` | How-to | cloud-provider-kind's Gateway API support; a Gateway and HTTPRoutes for the café; host names; TLS from a Secret; a canary with weighted backendRefs. | L14 `ingress-and-external-access` | ⬜ |
-| 13.4 | **Project: the whole café on Kubernetes** | `project-whole-cafe` | Project | Web, API and PostgreSQL with storage and a Secret, a ConfigMap, probes, resources, a migration Job, the nightly report, a Gateway route; a rolling update with no failed orders. | *(new)* | ⬜ |
+| 13.1 | **Ingress** | `ingress` | Concept | Ingress rules plus a controller; host and path routing; TLS; ingressClassName; ingress-nginx retired in March 2026; new features go to Gateway API. | L14 `ingress-and-external-access` | ✅ |
+| 13.2 | **Gateway API** | `gateway-api` | Concept | GatewayClass, Gateway, HTTPRoute and who owns each; what it fixes compared with Ingress; implementations. | L14 `ingress-and-external-access` | ✅ |
+| 13.3 | **HTTP routing** | `http-routing` | How-to | cloud-provider-kind's Gateway API support; a Gateway and HTTPRoutes for the café; host names; TLS from a Secret; a canary with weighted backendRefs. | L14 `ingress-and-external-access` | ✅ |
+| 13.4 | **Project: the whole café on Kubernetes** | `project-whole-cafe` | Project | Web, API and PostgreSQL with storage and a Secret, a ConfigMap, probes, resources, a migration Job, the nightly report, a Gateway route; a rolling update with no failed orders. | *(new)* | ✅ |
 
 ## Track: Kubernetes in production (advanced)
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 38 written.
+**64 lessons**, 42 written.

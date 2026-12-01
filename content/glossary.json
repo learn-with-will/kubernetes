@@ -60,6 +60,14 @@
     "definedIn": "nodes"
   },
   {
+    "term": "canary release",
+    "aliases": [
+      "canary"
+    ],
+    "definition": "Sending a small share of traffic to a new version before switching everyone.",
+    "definedIn": "http-routing"
+  },
+  {
     "term": "cascading failure",
     "aliases": [],
     "definition": "One failure spreading to healthy parts, such as liveness probes restarting every API Pod during a database outage.",
@@ -359,6 +367,26 @@
     "definedIn": "probes"
   },
   {
+    "term": "Gateway",
+    "aliases": [
+      "Gateways"
+    ],
+    "definition": "An entry point into the cluster: listeners with ports, protocols, host names and certificates.",
+    "definedIn": "gateway-api"
+  },
+  {
+    "term": "Gateway API",
+    "aliases": [],
+    "definition": "The successor to Ingress: role-oriented kinds such as GatewayClass, Gateway and HTTPRoute, installed as an add-on.",
+    "definedIn": "gateway-api"
+  },
+  {
+    "term": "GatewayClass",
+    "aliases": [],
+    "definition": "A type of gateway, implemented by one controller, such as cloud-provider-kind.",
+    "definedIn": "gateway-api"
+  },
+  {
     "term": "grace period",
     "aliases": [
       "terminationGracePeriodSeconds"
@@ -385,6 +413,14 @@
     "aliases": [],
     "definition": "A volume that mounts a file or folder from the node itself. A security risk; avoid it.",
     "definedIn": "volumes"
+  },
+  {
+    "term": "HTTPRoute",
+    "aliases": [
+      "HTTPRoutes"
+    ],
+    "definition": "Rules that send HTTP traffic from a Gateway listener to Services.",
+    "definedIn": "gateway-api"
   },
   {
     "term": "idempotent",
@@ -440,6 +476,26 @@
     "aliases": [],
     "definition": "Changing a running container's CPU and memory without replacing the Pod. Stable since Kubernetes 1.35.",
     "definedIn": "requests-and-limits"
+  },
+  {
+    "term": "Ingress",
+    "aliases": [],
+    "definition": "An object with rules that route outside HTTP(S) traffic to Services by host and path. The API is frozen.",
+    "definedIn": "ingress"
+  },
+  {
+    "term": "Ingress controller",
+    "aliases": [
+      "IngressClass"
+    ],
+    "definition": "The program that carries out Ingress rules; chosen with ingressClassName.",
+    "definedIn": "ingress"
+  },
+  {
+    "term": "Ingress NGINX",
+    "aliases": [],
+    "definition": "A popular Ingress controller from the Kubernetes project, retired in 2026; no more security fixes.",
+    "definedIn": "ingress"
   },
   {
     "term": "init container",
@@ -551,6 +607,14 @@
     "aliases": [],
     "definition": "A namespace object that sets default requests and limits for containers and enforces minimums and maximums.",
     "definedIn": "quotas-and-defaults"
+  },
+  {
+    "term": "listener",
+    "aliases": [
+      "listeners"
+    ],
+    "definition": "One port, protocol and optional host name on a Gateway.",
+    "definedIn": "gateway-api"
   },
   {
     "term": "liveness probe",
@@ -670,6 +734,12 @@
     ],
     "definition": "A link in an object's metadata to the object that owns it, such as a Pod's ReplicaSet.",
     "definedIn": "deployments-and-replicasets"
+  },
+  {
+    "term": "pathType",
+    "aliases": [],
+    "definition": "How an Ingress path matches: Exact, Prefix or ImplementationSpecific. Required.",
+    "definedIn": "ingress"
   },
   {
     "term": "PersistentVolume",
@@ -965,6 +1035,14 @@
     "aliases": [],
     "definition": "The port on the Pods that a Service forwards to. Defaults to the Service's port.",
     "definedIn": "services"
+  },
+  {
+    "term": "TLS termination",
+    "aliases": [
+      "Terminate"
+    ],
+    "definition": "Decrypting HTTPS at the Gateway and passing plain HTTP to the Service.",
+    "definedIn": "http-routing"
   },
   {
     "term": "toleration",

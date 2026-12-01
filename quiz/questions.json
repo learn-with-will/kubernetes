@@ -3700,5 +3700,297 @@
     ],
     "answer": "b",
     "explanation": "The downward API passes facts about the Pod to its container."
+  },
+  {
+    "id": "tf-01",
+    "topic": "traffic-from-outside",
+    "lesson": "ingress",
+    "type": "single-choice",
+    "prompt": "You create an Ingress in a cluster with no Ingress controller. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Traffic is routed by kube-proxy"
+      },
+      {
+        "id": "b",
+        "text": "Nothing: the docs say creating an Ingress alone has no effect"
+      },
+      {
+        "id": "c",
+        "text": "The API server refuses it"
+      },
+      {
+        "id": "d",
+        "text": "A LoadBalancer is created"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A controller must watch Ingress objects and configure a proxy."
+  },
+  {
+    "id": "tf-02",
+    "topic": "traffic-from-outside",
+    "lesson": "ingress",
+    "type": "single-choice",
+    "prompt": "What is the state of Ingress and Ingress NGINX today?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both removed"
+      },
+      {
+        "id": "b",
+        "text": "The Ingress API is frozen but stays; the Ingress NGINX controller is retired"
+      },
+      {
+        "id": "c",
+        "text": "Ingress NGINX is the recommended default"
+      },
+      {
+        "id": "d",
+        "text": "Ingress is being rewritten"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Ingress NGINX maintenance ended in March 2026; the project recommends Gateway API."
+  },
+  {
+    "id": "tf-03",
+    "topic": "traffic-from-outside",
+    "lesson": "ingress",
+    "type": "single-choice",
+    "prompt": "An Ingress path has no pathType. What does the API server do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Uses Prefix"
+      },
+      {
+        "id": "b",
+        "text": "Refuses it: pathType must be specified"
+      },
+      {
+        "id": "c",
+        "text": "Uses Exact"
+      },
+      {
+        "id": "d",
+        "text": "Ignores the path"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Exact, Prefix and ImplementationSpecific are the choices."
+  },
+  {
+    "id": "tf-04",
+    "topic": "traffic-from-outside",
+    "lesson": "gateway-api",
+    "type": "match-pair",
+    "prompt": "Match each Gateway API kind to who usually owns it.",
+    "pairs": [
+      {
+        "left": "GatewayClass",
+        "right": "The infrastructure provider"
+      },
+      {
+        "left": "Gateway",
+        "right": "The cluster operator"
+      },
+      {
+        "left": "HTTPRoute",
+        "right": "The application developer"
+      }
+    ],
+    "explanation": "Gateway API is role-oriented."
+  },
+  {
+    "id": "tf-05",
+    "topic": "traffic-from-outside",
+    "lesson": "gateway-api",
+    "type": "single-choice",
+    "prompt": "How does an HTTPRoute attach to a Gateway?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By sharing a label"
+      },
+      {
+        "id": "b",
+        "text": "It names the Gateway in parentRefs, and the Gateway's listener must allow it"
+      },
+      {
+        "id": "c",
+        "text": "Through an annotation"
+      },
+      {
+        "id": "d",
+        "text": "Automatically, to every Gateway"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The docs call this a bidirectional trust model."
+  },
+  {
+    "id": "tf-06",
+    "topic": "traffic-from-outside",
+    "lesson": "gateway-api",
+    "type": "single-choice",
+    "prompt": "Which path type does an HTTPRoute use to match /api and everything below it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prefix"
+      },
+      {
+        "id": "b",
+        "text": "PathPrefix"
+      },
+      {
+        "id": "c",
+        "text": "Wildcard"
+      },
+      {
+        "id": "d",
+        "text": "ImplementationSpecific"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Prefix is Ingress's spelling and is refused in HTTPRoute."
+  },
+  {
+    "id": "tf-07",
+    "topic": "traffic-from-outside",
+    "lesson": "gateway-api",
+    "type": "single-choice",
+    "prompt": "On kind, where do the Gateway API kinds and the cloud-provider-kind GatewayClass come from?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are built into Kubernetes"
+      },
+      {
+        "id": "b",
+        "text": "cloud-provider-kind installs the definitions and creates the class"
+      },
+      {
+        "id": "c",
+        "text": "You must write them by hand"
+      },
+      {
+        "id": "d",
+        "text": "From the Ingress controller"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Gateway API is an add-on; implementations may install it."
+  },
+  {
+    "id": "tf-08",
+    "topic": "traffic-from-outside",
+    "lesson": "http-routing",
+    "type": "single-choice",
+    "prompt": "What does tls mode: Terminate on an HTTPS listener mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Gateway refuses TLS"
+      },
+      {
+        "id": "b",
+        "text": "The Gateway decrypts HTTPS and sends plain HTTP to the Service"
+      },
+      {
+        "id": "c",
+        "text": "TLS goes through to the Pod unchanged"
+      },
+      {
+        "id": "d",
+        "text": "The certificate is deleted"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The certificate comes from a kubernetes.io/tls Secret."
+  },
+  {
+    "id": "tf-09",
+    "topic": "traffic-from-outside",
+    "lesson": "http-routing",
+    "type": "single-choice",
+    "prompt": "Two backendRefs have weight 90 and 10. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The first is always used"
+      },
+      {
+        "id": "b",
+        "text": "About 90% of requests go to the first Service and 10% to the second"
+      },
+      {
+        "id": "c",
+        "text": "Both Services get every request"
+      },
+      {
+        "id": "d",
+        "text": "The route is invalid"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Weighted backends are the standard way to run a canary."
+  },
+  {
+    "id": "tf-10",
+    "topic": "traffic-from-outside",
+    "lesson": "http-routing",
+    "type": "single-choice",
+    "prompt": "Why does the café's redirect route attach with sectionName: http?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's required for every route"
+      },
+      {
+        "id": "b",
+        "text": "So it only applies to the HTTP listener; on HTTPS it would redirect forever"
+      },
+      {
+        "id": "c",
+        "text": "To select the namespace"
+      },
+      {
+        "id": "d",
+        "text": "To pick the certificate"
+      }
+    ],
+    "answer": "b",
+    "explanation": "sectionName attaches a route to one named listener."
+  },
+  {
+    "id": "tf-11",
+    "topic": "traffic-from-outside",
+    "lesson": "project-whole-cafe",
+    "type": "single-choice",
+    "prompt": "During kubectl rollout restart of the API, what keeps orders from failing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The CronJob"
+      },
+      {
+        "id": "b",
+        "text": "Readiness probes, the preStop pause and the API's SIGTERM handler together"
+      },
+      {
+        "id": "c",
+        "text": "The LimitRange"
+      },
+      {
+        "id": "d",
+        "text": "The Gateway's certificate"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each covers a different moment of the replacement."
   }
 ]
