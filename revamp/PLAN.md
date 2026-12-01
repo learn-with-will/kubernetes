@@ -74,6 +74,27 @@ checkout are untouched.
   IPs to a `localhost` port there; ipvs deprecated since 1.35; Endpoints API deprecated since 1.33;
   kubectl 1.37 delete message names the namespace. `html` added to `codeLanguages`. Waiting at step 4
   (check-in) before Track 2.
+- **Track 2 written** (2026-12-01, "Continue Track 2"): chapters 8–13, **42 lessons, 153 quiz questions,
+  144 glossary terms** in total, one commit per chapter (22931f5..235670b). `validate` passes; all 20 new
+  pages checked at 375 px (one overflowing inline command moved into a code block). Story change: the
+  database first runs as a plain Deployment in 8.2 (losing its data, which motivates chapter 11), moves
+  to a claim in 11.3 and to a StatefulSet in 11.4. Café API versions: 2.0 (Docker course's `pg` version,
+  run with local Node: `ENOTFOUND cafe-db`, `ECONNREFUSED`), 2.1 adds `/ready` (`SELECT 1`; with the
+  database down, `/health` 200 and `/ready` 500, checked with Node). Real 1.37 API-server output used:
+  immutable ConfigMap error, Secret base64/`describe` output, `successThreshold` must be 1, `400m` memory
+  warning, LimitRange defaults/QoS/max refusal, `memory: 400m` warning, kind's `standard` StorageClass
+  (from kind's source) and a `Pending` claim, claim spec immutable, ClusterIP→headless `may not change
+  once set`, Job `restartPolicy` refusal and defaults, CronJob table, `CRON_TZ` and unknown time zone
+  refusals, DaemonSet update defaults, Ingress `pathType` required, and Gateway API v1.7.0 CRDs loaded into
+  the lab (from the official release asset) to validate Gateways and HTTPRoutes (`Prefix` vs `PathPrefix`,
+  backend port required). Not checkable in the lab: ResourceQuota enforcement (needs the controller
+  manager), so quota errors are quoted from the docs' example. cloud-provider-kind (source on main,
+  v0.12.0 latest): installs the Gateway API CRDs itself (gateway-api v1.7.0), creates GatewayClass and
+  IngressClass `cloud-provider-kind`, supports weights, HTTPS listeners, RequestRedirect and header
+  filters, but not URLRewrite, so the Gateway sends everything to the website, which keeps forwarding
+  `/api/`. Facts: kind keeps the control-plane taint on multi-node clusters (kind source); Ingress API
+  frozen, Ingress NGINX retired (maintenance ended March 2026); Git Bash needs `MSYS_NO_PATHCONV=1` for
+  `openssl -subj`. Waiting before Track 3.
 
 ---
 

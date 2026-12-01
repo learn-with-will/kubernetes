@@ -128,9 +128,14 @@ namespace's events. `READY` stays below the desired count.
 
 **Step 1.** Apply `k8s/limits.yaml` and `k8s/quota.yaml` to the `cafe` namespace.
 
-**Step 2.** Run `kubectl run limits-test --image=cafe-api:2.1 -n cafe`, then
-`kubectl get pod limits-test -n cafe -o jsonpath='{.spec.containers[0].resources}'`: the defaults are
-filled in. Delete the Pod.
+**Step 2.** Start a Pod without resources and look at what it got:
+
+```bash
+kubectl run limits-test --image=cafe-api:2.1 -n cafe
+kubectl get pod limits-test -n cafe -o jsonpath='{.spec.containers[0].resources}'
+```
+
+The defaults are filled in. Delete the Pod afterwards.
 
 **Step 3.** Scale the API to 25 replicas and watch `kubectl get deployment cafe-api -n cafe`: it stops at
 the quota's limit. Find the reason with `kubectl describe deployment cafe-api -n cafe`, then scale back.
