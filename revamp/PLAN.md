@@ -95,6 +95,21 @@ checkout are untouched.
   `/api/`. Facts: kind keeps the control-plane taint on multi-node clusters (kind source); Ingress API
   frozen, Ingress NGINX retired (maintenance ended March 2026); Git Bash needs `MSYS_NO_PATHCONV=1` for
   `openssl -subj`. Waiting before Track 3.
+- **Track 3 written** (2026-12-01, "Continue Track 3"): chapters 14–21, **all 64 lessons, 240 quiz questions,
+  206 glossary terms**, one commit per chapter (12765ee..457b7d6). `validate --strict` passes; every Track 3
+  page checked at 375 px (two fixes: long affinity field names moved into a code block, a wide table turned
+  into a list). Real 1.37 output used: `kubectl auth whoami`, service account tokens, RBAC `can-i` answers and
+  Forbidden message, immutable `roleRef`, Pod Security warnings and refusals (and that enforce doesn't apply to
+  Deployments), a compliant securityContext, NetworkPolicy validation, a working ValidatingAdmissionPolicy (deny
+  `latest`/untagged), node labels/taints/cordon, PDB table, HPA `<unknown>` targets and `kubectl autoscale
+  --cpu`, metrics-server patch, Kustomize v5.8.1 builds (hash names, `commonLabels` deprecation, `-k`
+  required), Helm 4.3.1 (`helm create`/`lint`/`template`, metrics-server chart 3.14.0, quoting, selector clash),
+  a Backup CRD with schema validation, removed API versions refused. The final build: 21 objects; the API
+  passes `restricted`, nginx/PostgreSQL/report Job don't, everything passes `baseline`, so the prod namespace
+  enforces `baseline` and warns/audits `restricted` (stated in the lesson as remaining work). Facts: release
+  cadence ~3/year, ~14 months support (12 + 2 maintenance), skew rules, no skipping minor versions; Helm 4 changes
+  from its docs; VPA modes from the VPA page (the general autoscaling page still says no in-place, noted);
+  OpenGitOps principles; kubectl `debug --copy-to` drops labels/probes by default. Next: steps 6–7, then 8.
 
 ---
 

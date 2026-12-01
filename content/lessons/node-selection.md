@@ -65,10 +65,15 @@ rule: if no node has the label, the Pod stays `Pending`.
 Node affinity matches node labels too, with operators such as `In`, `NotIn` and `Exists`, and comes in two
 types, according to the docs:
 
-- **`requiredDuringSchedulingIgnoredDuringExecution`**: the scheduler can't place the Pod unless the rule
-  is met: a hard rule, "like `nodeSelector`, but with a more expressive syntax".
-- **`preferredDuringSchedulingIgnoredDuringExecution`**: the scheduler tries to find a matching node, but
-  places the Pod anyway if there's none: a soft rule with a weight.
+```text
+requiredDuringSchedulingIgnoredDuringExecution
+preferredDuringSchedulingIgnoredDuringExecution
+```
+
+- **The required type**: the scheduler can't place the Pod unless the rule is met: a hard rule, "like
+  `nodeSelector`, but with a more expressive syntax".
+- **The preferred type**: the scheduler tries to find a matching node, but places the Pod anyway if there's
+  none: a soft rule with a weight.
 
 `IgnoredDuringExecution`, the docs explain, means that if a node's labels change after the Pod was placed,
 the Pod keeps running there. For the website, a soft rule fits: prefer nodes **without** the SSD, but run

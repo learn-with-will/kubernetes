@@ -24,11 +24,9 @@ cluster; this lesson explains what they do so you can decide whether you need th
 
 ## Three directions
 
-| Autoscaler | Changes | Built in? |
-|---|---|---|
-| HorizontalPodAutoscaler | the number of Pods | yes |
-| VerticalPodAutoscaler | each Pod's requests and limits | no, an add-on |
-| Node autoscaler | the number of nodes | no, depends on the cloud |
+- **HorizontalPodAutoscaler**: changes the number of Pods. Built in.
+- **VerticalPodAutoscaler**: changes each Pod's requests and limits. An add-on.
+- **Node autoscaler**: changes the number of nodes. Depends on the cloud.
 
 ## VerticalPodAutoscaler
 
