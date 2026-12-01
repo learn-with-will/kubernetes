@@ -12,9 +12,9 @@ _Why one server stops being enough for the café, and what Kubernetes does about
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 1.1 | **Container orchestration** | `container-orchestration` | Concept | The café after the Docker course: one server and what goes wrong; orchestration; desired state and reconciliation in plain words (stepped diagram: want 3, have 2, start 1). | L1 `what-is-kubernetes` | ⬜ |
-| 1.2 | **Kubernetes** | `kubernetes` | Concept | The official definition word by word; K8s; from Borg to the CNCF; what Kubernetes does and leaves to you; a cluster = control plane + nodes; where clusters come from. | L1 `what-is-kubernetes` | ⬜ |
-| 1.3 | **Container images and runtimes** | `containers-and-images` | Concept | Image, container, registry, tag; Kubernetes runs OCI images through a container runtime (containerd, CRI-O) via the CRI; dockershim removal (1.24) doesn't break Docker-built images. | L2 `containers-and-images` | ⬜ |
+| 1.1 | **Container orchestration** | `container-orchestration` | Concept | The café after the Docker course: one server and what goes wrong; orchestration; desired state and reconciliation in plain words (stepped diagram: want 3, have 2, start 1). | L1 `what-is-kubernetes` | ✅ |
+| 1.2 | **Kubernetes** | `kubernetes` | Concept | The official definition word by word; K8s; from Borg to the CNCF; what Kubernetes does and leaves to you; a cluster = control plane + nodes; where clusters come from. | L1 `what-is-kubernetes` | ✅ |
+| 1.3 | **Container images and runtimes** | `containers-and-images` | Concept | Image, container, registry, tag; Kubernetes runs OCI images through a container runtime (containerd, CRI-O) via the CRI; dockershim removal (1.24) doesn't break Docker-built images. | L2 `containers-and-images` | ✅ |
 
 ### 2. Cluster architecture
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 2 written.
+**64 lessons**, 5 written.

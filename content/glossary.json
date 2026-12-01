@@ -1,0 +1,143 @@
+[
+  {
+    "term": "cluster",
+    "aliases": [
+      "Kubernetes cluster",
+      "clusters"
+    ],
+    "definition": "A group of machines that Kubernetes treats as one pool for running containers: a control plane plus nodes.",
+    "definedIn": "container-orchestration"
+  },
+  {
+    "term": "container",
+    "aliases": [
+      "containers"
+    ],
+    "definition": "A running instance of an image, isolated from other programs on the same machine.",
+    "definedIn": "container-orchestration"
+  },
+  {
+    "term": "container image",
+    "aliases": [
+      "image",
+      "images"
+    ],
+    "definition": "A ready-to-run package with an app's code, runtime, libraries and default settings.",
+    "definedIn": "container-orchestration"
+  },
+  {
+    "term": "container orchestration",
+    "aliases": [
+      "orchestration",
+      "orchestrator"
+    ],
+    "definition": "Running containers across a group of machines automatically: placing, restarting, replacing, scaling, connecting and updating them.",
+    "definedIn": "container-orchestration"
+  },
+  {
+    "term": "container runtime",
+    "aliases": [
+      "runtime"
+    ],
+    "definition": "The software on a node that pulls images and runs containers, such as containerd or CRI-O.",
+    "definedIn": "containers-and-images"
+  },
+  {
+    "term": "Container Runtime Interface",
+    "aliases": [
+      "CRI"
+    ],
+    "definition": "The standard interface Kubernetes uses to ask a container runtime to pull images and start or stop containers.",
+    "definedIn": "containers-and-images"
+  },
+  {
+    "term": "control plane",
+    "aliases": [],
+    "definition": "The part of a cluster that stores the desired state, makes decisions such as scheduling, and runs the controllers.",
+    "definedIn": "kubernetes"
+  },
+  {
+    "term": "controller",
+    "aliases": [
+      "controllers",
+      "control loop"
+    ],
+    "definition": "A control loop that watches one kind of object, compares desired and current state, and acts on the difference.",
+    "definedIn": "container-orchestration"
+  },
+  {
+    "term": "current state",
+    "aliases": [],
+    "definition": "What is actually running in the cluster right now. Controllers move it towards the desired state.",
+    "definedIn": "container-orchestration"
+  },
+  {
+    "term": "declarative configuration",
+    "aliases": [
+      "declarative"
+    ],
+    "definition": "Describing the result you want in files and letting the system work out the actions.",
+    "definedIn": "container-orchestration"
+  },
+  {
+    "term": "desired state",
+    "aliases": [],
+    "definition": "A description of the result you want, such as three copies of an image, rather than the steps to get there.",
+    "definedIn": "container-orchestration"
+  },
+  {
+    "term": "dockershim",
+    "aliases": [],
+    "definition": "Code that let Kubernetes use Docker Engine directly. It was removed in Kubernetes 1.24.",
+    "definedIn": "containers-and-images"
+  },
+  {
+    "term": "image digest",
+    "aliases": [
+      "digest"
+    ],
+    "definition": "A hash of an image's content, written @sha256:... It always identifies the same image.",
+    "definedIn": "containers-and-images"
+  },
+  {
+    "term": "image tag",
+    "aliases": [
+      "tag"
+    ],
+    "definition": "A label for an image version, such as 1.1. Tags can be moved to another image.",
+    "definedIn": "containers-and-images"
+  },
+  {
+    "term": "Kubernetes",
+    "aliases": [
+      "K8s"
+    ],
+    "definition": "An open-source platform for managing containerized workloads and services, built on declarative configuration and automation.",
+    "definedIn": "kubernetes"
+  },
+  {
+    "term": "OCI",
+    "aliases": [
+      "Open Container Initiative"
+    ],
+    "definition": "The Open Container Initiative, whose image format lets images built by any tool run on any compatible runtime.",
+    "definedIn": "containers-and-images"
+  },
+  {
+    "term": "reconciliation",
+    "aliases": [
+      "reconcile"
+    ],
+    "definition": "A controller's work of making the current state match the desired state, again and again.",
+    "definedIn": "container-orchestration"
+  },
+  {
+    "term": "registry",
+    "aliases": [
+      "image registry",
+      "registries"
+    ],
+    "definition": "A server that stores images, such as Docker Hub. Clusters pull images from registries.",
+    "definedIn": "containers-and-images"
+  }
+]

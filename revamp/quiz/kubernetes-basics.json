@@ -1,0 +1,286 @@
+[
+ {
+  "id": "kb-01",
+  "topic": "kubernetes-basics",
+  "lesson": "container-orchestration",
+  "type": "single-choice",
+  "prompt": "The café's only server fails during lunch. Which problem is this an example of?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Building images"
+   },
+   {
+    "id": "b",
+    "text": "Running containers reliably on many machines"
+   },
+   {
+    "id": "c",
+    "text": "Writing a Dockerfile"
+   },
+   {
+    "id": "d",
+    "text": "Choosing a base image"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Containers solve packaging; keeping them running across machines is the orchestrator's job."
+ },
+ {
+  "id": "kb-02",
+  "topic": "kubernetes-basics",
+  "lesson": "container-orchestration",
+  "type": "single-choice",
+  "prompt": "Which sentence is a desired state?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Log in to server 2 and restart the API"
+   },
+   {
+    "id": "b",
+    "text": "There should be three copies of cafe-api:1.1 running"
+   },
+   {
+    "id": "c",
+    "text": "Pull cafe-api:1.1, then stop the old container"
+   },
+   {
+    "id": "d",
+    "text": "Run docker ps every hour"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A desired state describes the result, not the steps."
+ },
+ {
+  "id": "kb-03",
+  "topic": "kubernetes-basics",
+  "lesson": "container-orchestration",
+  "type": "ordering",
+  "prompt": "Put one round of reconciliation in order.",
+  "items": [
+   {
+    "id": "a",
+    "text": "You declare: 3 copies of cafe-api"
+   },
+   {
+    "id": "b",
+    "text": "The control loop starts 3 copies"
+   },
+   {
+    "id": "c",
+    "text": "A machine fails and 2 copies are left"
+   },
+   {
+    "id": "d",
+    "text": "The loop sees 2 of 3 and starts one more"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": "Nobody tells the loop about the failure; it keeps comparing desired and current state."
+ },
+ {
+  "id": "kb-04",
+  "topic": "kubernetes-basics",
+  "lesson": "container-orchestration",
+  "type": "single-choice",
+  "prompt": "In the docs' thermostat example, what is the room's actual temperature?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The desired state"
+   },
+   {
+    "id": "b",
+    "text": "The current state"
+   },
+   {
+    "id": "c",
+    "text": "The controller"
+   },
+   {
+    "id": "d",
+    "text": "The cluster"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The setting is the desired state; the thermostat moves the current state towards it."
+ },
+ {
+  "id": "kb-05",
+  "topic": "kubernetes-basics",
+  "lesson": "kubernetes",
+  "type": "single-choice",
+  "prompt": "Which of these does Kubernetes NOT do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Restart containers that fail"
+   },
+   {
+    "id": "b",
+    "text": "Roll out new versions gradually"
+   },
+   {
+    "id": "c",
+    "text": "Build your app's image from source code"
+   },
+   {
+    "id": "d",
+    "text": "Let the website find the API by name"
+   }
+  ],
+  "answer": "c",
+  "explanation": "The docs say Kubernetes does not deploy source code and does not build your application."
+ },
+ {
+  "id": "kb-06",
+  "topic": "kubernetes-basics",
+  "lesson": "kubernetes",
+  "type": "multiple-choice",
+  "prompt": "Which are parts of a Kubernetes cluster? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "A control plane"
+   },
+   {
+    "id": "b",
+    "text": "One or more nodes"
+   },
+   {
+    "id": "c",
+    "text": "A built-in PostgreSQL database for your app"
+   },
+   {
+    "id": "d",
+    "text": "A CI pipeline that builds images"
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": "A cluster is a control plane plus nodes. Databases and CI are things you bring."
+ },
+ {
+  "id": "kb-07",
+  "topic": "kubernetes-basics",
+  "lesson": "kubernetes",
+  "type": "fill-blank",
+  "prompt": "Kubernetes is often written K___s, counting the letters between the K and the s.",
+  "answer": [
+   "8"
+  ],
+  "explanation": "K8s: eight letters sit between the K and the s."
+ },
+ {
+  "id": "kb-08",
+  "topic": "kubernetes-basics",
+  "lesson": "containers-and-images",
+  "type": "single-choice",
+  "prompt": "A manifest uses the image busybox with no registry and no tag. What does Kubernetes pull?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing; a tag is required"
+   },
+   {
+    "id": "b",
+    "text": "docker.io/library/busybox:latest"
+   },
+   {
+    "id": "c",
+    "text": "The newest busybox from every registry"
+   },
+   {
+    "id": "d",
+    "text": "busybox from the node's own disk only"
+   }
+  ],
+  "answer": "b",
+  "explanation": "No registry means Docker Hub, no tag means latest."
+ },
+ {
+  "id": "kb-09",
+  "topic": "kubernetes-basics",
+  "lesson": "containers-and-images",
+  "type": "single-choice",
+  "prompt": "What is the difference between a tag and a digest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Tags can be moved to another image; digests are fixed"
+   },
+   {
+    "id": "b",
+    "text": "Digests can be moved; tags are fixed"
+   },
+   {
+    "id": "c",
+    "text": "They are two names for the same thing"
+   },
+   {
+    "id": "d",
+    "text": "Only digests work with Kubernetes"
+   }
+  ],
+  "answer": "a",
+  "explanation": "A digest is a hash of the image's content, so it always means the same image."
+ },
+ {
+  "id": "kb-10",
+  "topic": "kubernetes-basics",
+  "lesson": "containers-and-images",
+  "type": "single-choice",
+  "prompt": "What did the dockershim removal in Kubernetes 1.24 change?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Docker-built images no longer run"
+   },
+   {
+    "id": "b",
+    "text": "Kubernetes no longer talks to Docker Engine directly; runtimes must speak the CRI"
+   },
+   {
+    "id": "c",
+    "text": "Kubernetes stopped using containers"
+   },
+   {
+    "id": "d",
+    "text": "kubectl was removed"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Images built with docker build are OCI images and still run."
+ },
+ {
+  "id": "kb-11",
+  "topic": "kubernetes-basics",
+  "lesson": "containers-and-images",
+  "type": "match-pair",
+  "prompt": "Match each term to its description.",
+  "pairs": [
+   {
+    "left": "Container image",
+    "right": "A ready-to-run package with everything the app needs"
+   },
+   {
+    "left": "Container runtime",
+    "right": "The software on a node that runs containers"
+   },
+   {
+    "left": "CRI",
+    "right": "The interface Kubernetes uses to talk to the runtime"
+   }
+  ],
+  "explanation": "containerd and CRI-O are common runtimes; both speak the CRI."
+ }
+]
