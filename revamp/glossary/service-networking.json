@@ -1,0 +1,87 @@
+[
+ {
+  "term": "Service",
+  "aliases": [
+   "Services"
+  ],
+  "definition": "An object that exposes a group of Pods under one stable IP address and name, chosen by a label selector.",
+  "definedIn": "services"
+ },
+ {
+  "term": "ClusterIP",
+  "aliases": [
+   "cluster IP"
+  ],
+  "definition": "The default Service type, and its virtual address reachable only inside the cluster.",
+  "definedIn": "services"
+ },
+ {
+  "term": "targetPort",
+  "aliases": [],
+  "definition": "The port on the Pods that a Service forwards to. Defaults to the Service's port.",
+  "definedIn": "services"
+ },
+ {
+  "term": "EndpointSlice",
+  "aliases": [
+   "EndpointSlices"
+  ],
+  "definition": "An object listing the current addresses and ports of the Pods behind a Service, kept up to date automatically.",
+  "definedIn": "services"
+ },
+ {
+  "term": "cluster DNS",
+  "aliases": [
+   "CoreDNS"
+  ],
+  "definition": "The DNS add-on that gives every Service a name such as cafe-api.cafe.svc.cluster.local.",
+  "definedIn": "service-discovery"
+ },
+ {
+  "term": "DNS search list",
+  "aliases": [
+   "search list"
+  ],
+  "definition": "The list of domains a Pod tries when looking up a short name, starting with its own namespace.",
+  "definedIn": "service-discovery"
+ },
+ {
+  "term": "proxy mode",
+  "aliases": [
+   "iptables mode",
+   "nftables mode"
+  ],
+  "definition": "How kube-proxy implements Services on a node: iptables by default in 1.37, nftables later; ipvs is deprecated.",
+  "definedIn": "service-discovery"
+ },
+ {
+  "term": "NodePort",
+  "aliases": [],
+  "definition": "A Service type that also opens a port, by default from 30000-32767, on every node.",
+  "definedIn": "service-types"
+ },
+ {
+  "term": "LoadBalancer",
+  "aliases": [],
+  "definition": "A Service type that adds an external load balancer, provided by the cloud or, on kind, by cloud-provider-kind.",
+  "definedIn": "service-types"
+ },
+ {
+  "term": "ExternalName",
+  "aliases": [],
+  "definition": "A Service type that maps a cluster name to an outside DNS name, without Pods or a cluster IP.",
+  "definedIn": "service-types"
+ },
+ {
+  "term": "headless Service",
+  "aliases": [],
+  "definition": "A Service with clusterIP: None. DNS returns the individual Pods' addresses instead of a virtual IP.",
+  "definedIn": "service-types"
+ },
+ {
+  "term": "cloud-provider-kind",
+  "aliases": [],
+  "definition": "A program run next to a kind cluster that provides LoadBalancer Services and Gateway API support.",
+  "definedIn": "service-types"
+ }
+]

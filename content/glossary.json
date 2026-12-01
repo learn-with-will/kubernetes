@@ -39,6 +39,12 @@
     "definedIn": "control-plane"
   },
   {
+    "term": "cloud-provider-kind",
+    "aliases": [],
+    "definition": "A program run next to a kind cluster that provides LoadBalancer Services and Gateway API support.",
+    "definedIn": "service-types"
+  },
+  {
     "term": "cluster",
     "aliases": [
       "Kubernetes cluster",
@@ -46,6 +52,22 @@
     ],
     "definition": "A group of machines that Kubernetes treats as one pool for running containers: a control plane plus nodes.",
     "definedIn": "container-orchestration"
+  },
+  {
+    "term": "cluster DNS",
+    "aliases": [
+      "CoreDNS"
+    ],
+    "definition": "The DNS add-on that gives every Service a name such as cafe-api.cafe.svc.cluster.local.",
+    "definedIn": "service-discovery"
+  },
+  {
+    "term": "ClusterIP",
+    "aliases": [
+      "cluster IP"
+    ],
+    "definition": "The default Service type, and its virtual address reachable only inside the cluster.",
+    "definedIn": "services"
   },
   {
     "term": "container",
@@ -161,6 +183,14 @@
     "definedIn": "container-orchestration"
   },
   {
+    "term": "DNS search list",
+    "aliases": [
+      "search list"
+    ],
+    "definition": "The list of domains a Pod tries when looking up a short name, starting with its own namespace.",
+    "definedIn": "service-discovery"
+  },
+  {
     "term": "dockershim",
     "aliases": [],
     "definition": "Code that let Kubernetes use Docker Engine directly. It was removed in Kubernetes 1.24.",
@@ -173,6 +203,14 @@
     ],
     "definition": "Building or validating an object without saving it: client-side (kubectl only) or server-side (full validation).",
     "definedIn": "manifests"
+  },
+  {
+    "term": "EndpointSlice",
+    "aliases": [
+      "EndpointSlices"
+    ],
+    "definition": "An object listing the current addresses and ports of the Pods behind a Service, kept up to date automatically.",
+    "definedIn": "services"
   },
   {
     "term": "etcd",
@@ -198,10 +236,22 @@
     "definedIn": "pod-lifecycle"
   },
   {
+    "term": "ExternalName",
+    "aliases": [],
+    "definition": "A Service type that maps a cluster name to an outside DNS name, without Pods or a cluster IP.",
+    "definedIn": "service-types"
+  },
+  {
     "term": "FailedScheduling",
     "aliases": [],
     "definition": "The event reason the scheduler uses when no node fits a Pod. Its message says why.",
     "definedIn": "pod-wont-start"
+  },
+  {
+    "term": "headless Service",
+    "aliases": [],
+    "definition": "A Service with clusterIP: None. DNS returns the individual Pods' addresses instead of a virtual IP.",
+    "definedIn": "service-types"
   },
   {
     "term": "heartbeat",
@@ -325,6 +375,12 @@
     "definedIn": "labels-and-selectors"
   },
   {
+    "term": "LoadBalancer",
+    "aliases": [],
+    "definition": "A Service type that adds an external load balancer, provided by the cloud or, on kind, by cloud-provider-kind.",
+    "definedIn": "service-types"
+  },
+  {
     "term": "manifest",
     "aliases": [
       "manifests"
@@ -376,6 +432,12 @@
     "definedIn": "kubernetes"
   },
   {
+    "term": "NodePort",
+    "aliases": [],
+    "definition": "A Service type that also opens a port, by default from 30000-32767, on every node.",
+    "definedIn": "service-types"
+  },
+  {
     "term": "OCI",
     "aliases": [
       "Open Container Initiative"
@@ -422,6 +484,15 @@
     ],
     "definition": "kubectl forwarding a port on your computer to a Pod or Service, for testing. It runs until you stop it.",
     "definedIn": "pods"
+  },
+  {
+    "term": "proxy mode",
+    "aliases": [
+      "iptables mode",
+      "nftables mode"
+    ],
+    "definition": "How kube-proxy implements Services on a node: iptables by default in 1.37, nftables later; ipvs is deprecated.",
+    "definedIn": "service-discovery"
   },
   {
     "term": "reconciliation",
@@ -498,6 +569,14 @@
     "definedIn": "control-plane"
   },
   {
+    "term": "Service",
+    "aliases": [
+      "Services"
+    ],
+    "definition": "An object that exposes a group of Pods under one stable IP address and name, chosen by a label selector.",
+    "definedIn": "services"
+  },
+  {
     "term": "spec",
     "aliases": [],
     "definition": "The part of an object that describes its desired state. You write it.",
@@ -508,6 +587,12 @@
     "aliases": [],
     "definition": "The part of an object that describes its current state. Kubernetes writes it.",
     "definedIn": "manifests"
+  },
+  {
+    "term": "targetPort",
+    "aliases": [],
+    "definition": "The port on the Pods that a Service forwards to. Defaults to the Service's port.",
+    "definedIn": "services"
   },
   {
     "term": "version skew",

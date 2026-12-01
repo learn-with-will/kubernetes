@@ -1793,5 +1793,362 @@
     ],
     "answer": "b",
     "explanation": "Recreate causes a short outage but never runs two versions at once."
+  },
+  {
+    "id": "sn-01",
+    "topic": "service-networking",
+    "lesson": "services",
+    "type": "single-choice",
+    "prompt": "Why does the website call the API through a Service instead of a Pod's IP address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pod IPs are slower"
+      },
+      {
+        "id": "b",
+        "text": "Pod addresses change when Pods are replaced; the Service keeps one stable name and address"
+      },
+      {
+        "id": "c",
+        "text": "Pods have no IP address"
+      },
+      {
+        "id": "d",
+        "text": "Services encrypt traffic"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A Service is a stable front door for a changing group of Pods."
+  },
+  {
+    "id": "sn-02",
+    "topic": "service-networking",
+    "lesson": "services",
+    "type": "single-choice",
+    "prompt": "A Service has port: 80 and targetPort: 3000. Where does the API listen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On port 80 in the Pods"
+      },
+      {
+        "id": "b",
+        "text": "On port 3000 in the Pods"
+      },
+      {
+        "id": "c",
+        "text": "On port 80 on every node"
+      },
+      {
+        "id": "d",
+        "text": "On port 3000 on every node"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Clients use the Service's port; targetPort is where the app listens in the Pod."
+  },
+  {
+    "id": "sn-03",
+    "topic": "service-networking",
+    "lesson": "services",
+    "type": "single-choice",
+    "prompt": "Which objects hold the current list of Pod addresses behind a Service?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ReplicaSets"
+      },
+      {
+        "id": "b",
+        "text": "EndpointSlices"
+      },
+      {
+        "id": "c",
+        "text": "ConfigMaps"
+      },
+      {
+        "id": "d",
+        "text": "Nodes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A control loop keeps them up to date; the older Endpoints API is deprecated since 1.33."
+  },
+  {
+    "id": "sn-04",
+    "topic": "service-networking",
+    "lesson": "services",
+    "type": "single-choice",
+    "prompt": "What does kubectl port-forward service/cafe-api 8080:80 connect you to?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All Pods, in turn"
+      },
+      {
+        "id": "b",
+        "text": "One Pod selected automatically"
+      },
+      {
+        "id": "c",
+        "text": "The node"
+      },
+      {
+        "id": "d",
+        "text": "The cluster IP from your laptop"
+      }
+    ],
+    "answer": "b",
+    "explanation": "kubectl's help: a pod is selected automatically, and forwarding ends when that pod terminates."
+  },
+  {
+    "id": "sn-05",
+    "topic": "service-networking",
+    "lesson": "service-discovery",
+    "type": "single-choice",
+    "prompt": "A Pod in the cafe-test namespace looks up cafe-api. The Service lives in cafe. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It finds the Service in cafe"
+      },
+      {
+        "id": "b",
+        "text": "It finds nothing (or a cafe-api in cafe-test); use cafe-api.cafe"
+      },
+      {
+        "id": "c",
+        "text": "It finds every cafe-api in the cluster"
+      },
+      {
+        "id": "d",
+        "text": "DNS is disabled across namespaces"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Short names are looked up in the asking Pod's own namespace."
+  },
+  {
+    "id": "sn-06",
+    "topic": "service-networking",
+    "lesson": "service-discovery",
+    "type": "fill-blank",
+    "prompt": "The full DNS name of the cafe-api Service in the cafe namespace is cafe-api.cafe.svc.___ on a default cluster.",
+    "answer": [
+      "cluster.local"
+    ],
+    "explanation": "The pattern is <service>.<namespace>.svc.cluster.local."
+  },
+  {
+    "id": "sn-07",
+    "topic": "service-networking",
+    "lesson": "service-discovery",
+    "type": "single-choice",
+    "prompt": "Which component makes a cluster IP lead to a Pod on each node?",
+    "options": [
+      {
+        "id": "a",
+        "text": "etcd"
+      },
+      {
+        "id": "b",
+        "text": "kube-proxy"
+      },
+      {
+        "id": "c",
+        "text": "The scheduler"
+      },
+      {
+        "id": "d",
+        "text": "CoreDNS"
+      }
+    ],
+    "answer": "b",
+    "explanation": "kube-proxy watches Services and EndpointSlices and configures rules on every node."
+  },
+  {
+    "id": "sn-08",
+    "topic": "service-networking",
+    "lesson": "service-discovery",
+    "type": "single-choice",
+    "prompt": "How does a Service spread traffic over its Pods?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Per HTTP request, round-robin"
+      },
+      {
+        "id": "b",
+        "text": "Per connection: a backend is chosen when the client connects"
+      },
+      {
+        "id": "c",
+        "text": "It always uses the first Pod"
+      },
+      {
+        "id": "d",
+        "text": "By Pod age"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In iptables mode the rules select a backend at random when a client connects."
+  },
+  {
+    "id": "sn-09",
+    "topic": "service-networking",
+    "lesson": "service-types",
+    "type": "match-pair",
+    "prompt": "Match each Service type to who can reach it.",
+    "pairs": [
+      {
+        "left": "ClusterIP",
+        "right": "Only Pods inside the cluster"
+      },
+      {
+        "left": "NodePort",
+        "right": "Anyone who can reach a node, on a port from 30000-32767"
+      },
+      {
+        "left": "ExternalName",
+        "right": "Nobody: it is a DNS alias for an outside name"
+      }
+    ],
+    "explanation": "LoadBalancer adds an external load balancer on top of a NodePort."
+  },
+  {
+    "id": "sn-10",
+    "topic": "service-networking",
+    "lesson": "service-types",
+    "type": "single-choice",
+    "prompt": "On a plain kind cluster, a LoadBalancer Service shows EXTERNAL-IP <pending>. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Service is broken"
+      },
+      {
+        "id": "b",
+        "text": "Nothing provides a load balancer until cloud-provider-kind runs"
+      },
+      {
+        "id": "c",
+        "text": "kind doesn't support Services"
+      },
+      {
+        "id": "d",
+        "text": "The port is wrong"
+      }
+    ],
+    "answer": "b",
+    "explanation": "On a cloud, the cloud controller manager provides it; on kind, cloud-provider-kind does."
+  },
+  {
+    "id": "sn-11",
+    "topic": "service-networking",
+    "lesson": "service-types",
+    "type": "single-choice",
+    "prompt": "What does clusterIP: None make?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Service with no Pods"
+      },
+      {
+        "id": "b",
+        "text": "A headless Service: DNS returns the Pods' addresses"
+      },
+      {
+        "id": "c",
+        "text": "A Service only reachable from outside"
+      },
+      {
+        "id": "d",
+        "text": "An invalid Service"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Headless Services get no virtual IP and no kube-proxy handling."
+  },
+  {
+    "id": "sn-12",
+    "topic": "service-networking",
+    "lesson": "service-no-endpoints",
+    "type": "single-choice",
+    "prompt": "kubectl describe service shows Endpoints: <none>. What should you check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The node's disk"
+      },
+      {
+        "id": "b",
+        "text": "Whether the Service's selector matches the Pods' labels, in the same namespace"
+      },
+      {
+        "id": "c",
+        "text": "The image tag"
+      },
+      {
+        "id": "d",
+        "text": "kubectl's version"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Run the selector yourself with kubectl get pods -l and compare with --show-labels."
+  },
+  {
+    "id": "sn-13",
+    "topic": "service-networking",
+    "lesson": "service-no-endpoints",
+    "type": "single-choice",
+    "prompt": "The EndpointSlice lists the API Pods, but requests through the Service still fail. A request straight to a Pod on port 3000 works. What is likely wrong?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The selector"
+      },
+      {
+        "id": "b",
+        "text": "The Service's targetPort"
+      },
+      {
+        "id": "c",
+        "text": "The namespace"
+      },
+      {
+        "id": "d",
+        "text": "DNS"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Endpoints exist, so the selector is fine; the Service forwards to the wrong port."
+  },
+  {
+    "id": "sn-14",
+    "topic": "service-networking",
+    "lesson": "project-cafe-on-your-cluster",
+    "type": "single-choice",
+    "prompt": "Why apply the namespace and the API's Service before the website on a fresh cluster?",
+    "options": [
+      {
+        "id": "a",
+        "text": "kubectl requires alphabetical order"
+      },
+      {
+        "id": "b",
+        "text": "Objects need their namespace to exist, and nginx looks up cafe-api when it starts"
+      },
+      {
+        "id": "c",
+        "text": "Services must always come last"
+      },
+      {
+        "id": "d",
+        "text": "The website image is larger"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Applying the whole folder at once failed for files processed before the namespace."
   }
 ]

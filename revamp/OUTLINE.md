@@ -71,11 +71,11 @@ _A stable name and address in front of changing Pods, and the first project._
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 7.1 | **Services** | `services` | How-to | Pod addresses change; a ClusterIP Service: selector, port, targetPort; EndpointSlices; a throwaway Pod and port-forward. | L8 `services-and-networking` | ⬜ |
-| 7.2 | **Service discovery** | `service-discovery` | Concept | Cluster DNS names; how a Service's virtual address reaches a Pod (kube-proxy, stepped diagram); connection-level balancing. | L8 `services-and-networking` | ⬜ |
-| 7.3 | **Service types** | `service-types` | Concept | ClusterIP, NodePort, LoadBalancer, ExternalName; headless in one line; LoadBalancer on kind with cloud-provider-kind; why web traffic enters through a Gateway. | L8 `services-and-networking`, L14 `ingress-and-external-access` | ⬜ |
-| 7.4 | **A Service with no endpoints** | `service-no-endpoints` | Fix it | Selector vs labels, wrong targetPort, Pods not ready, wrong namespace; get endpointslices, describe service, a debug Pod. | L8 `services-and-networking` | ⬜ |
-| 7.5 | **Project: the café on your cluster** | `project-cafe-on-your-cluster` | Project | Namespace cafe; Deployments and Services for api and web; one kubectl apply -f k8s/; scale, update, roll back; the site through port-forward. | *(new)* | ⬜ |
+| 7.1 | **Services** | `services` | How-to | Pod addresses change; a ClusterIP Service: selector, port, targetPort; EndpointSlices; a throwaway Pod and port-forward. | L8 `services-and-networking` | ✅ |
+| 7.2 | **Service discovery** | `service-discovery` | Concept | Cluster DNS names; how a Service's virtual address reaches a Pod (kube-proxy, stepped diagram); connection-level balancing. | L8 `services-and-networking` | ✅ |
+| 7.3 | **Service types** | `service-types` | Concept | ClusterIP, NodePort, LoadBalancer, ExternalName; headless in one line; LoadBalancer on kind with cloud-provider-kind; why web traffic enters through a Gateway. | L8 `services-and-networking`, L14 `ingress-and-external-access` | ✅ |
+| 7.4 | **A Service with no endpoints** | `service-no-endpoints` | Fix it | Selector vs labels, wrong targetPort, Pods not ready, wrong namespace; get endpointslices, describe service, a debug Pod. | L8 `services-and-networking` | ✅ |
+| 7.5 | **Project: the café on your cluster** | `project-cafe-on-your-cluster` | Project | Namespace cafe; Deployments and Services for api and web; one kubectl apply -f k8s/; scale, update, roll back; the site through port-forward. | *(new)* | ✅ |
 
 ## Track: Running real apps (intermediate)
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 17 written.
+**64 lessons**, 22 written.
