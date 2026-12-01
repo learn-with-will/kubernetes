@@ -56,6 +56,16 @@
     "definedIn": "jobs"
   },
   {
+    "term": "base and overlay",
+    "aliases": [
+      "base",
+      "overlay",
+      "overlays"
+    ],
+    "definition": "In Kustomize, the shared manifests (base) and a folder that changes them for one environment (overlay).",
+    "definedIn": "kustomize"
+  },
+  {
     "term": "base64",
     "aliases": [],
     "definition": "A way to write any data as plain text characters. It is an encoding, not encryption.",
@@ -141,6 +151,12 @@
     ],
     "definition": "An object holding non-confidential settings as key/value pairs, used by Pods as environment variables, arguments or files.",
     "definedIn": "configmaps"
+  },
+  {
+    "term": "configMapGenerator",
+    "aliases": [],
+    "definition": "A Kustomize feature that builds a ConfigMap and adds a content hash to its name.",
+    "definedIn": "kustomize"
   },
   {
     "term": "consolidation",
@@ -328,6 +344,12 @@
     "definedIn": "node-maintenance"
   },
   {
+    "term": "drift",
+    "aliases": [],
+    "definition": "A difference between the cluster's actual state and the desired state in Git.",
+    "definedIn": "gitops"
+  },
+  {
     "term": "dry run",
     "aliases": [
       "--dry-run"
@@ -440,6 +462,21 @@
     "definedIn": "gateway-api"
   },
   {
+    "term": "GitOps",
+    "aliases": [],
+    "definition": "Operating a system from desired state that is declarative, versioned, pulled automatically and continuously reconciled.",
+    "definedIn": "gitops"
+  },
+  {
+    "term": "GitOps agent",
+    "aliases": [
+      "Argo CD",
+      "Flux"
+    ],
+    "definition": "A program in the cluster, such as Argo CD or Flux, that pulls manifests from Git and applies them.",
+    "definedIn": "gitops"
+  },
+  {
     "term": "grace period",
     "aliases": [
       "terminationGracePeriodSeconds"
@@ -460,6 +497,44 @@
     ],
     "definition": "A node's regular report that it is alive: status updates and a Lease in the kube-node-lease namespace.",
     "definedIn": "nodes"
+  },
+  {
+    "term": "Helm",
+    "aliases": [],
+    "definition": "The package manager for Kubernetes: installs charts as releases with values.",
+    "definedIn": "helm"
+  },
+  {
+    "term": "Helm chart",
+    "aliases": [
+      "Helm charts"
+    ],
+    "definition": "A package of templates, default values and metadata that Helm installs.",
+    "definedIn": "helm"
+  },
+  {
+    "term": "Helm release",
+    "aliases": [
+      "Helm releases"
+    ],
+    "definition": "One installation of a chart in a cluster, with its own name and revision history.",
+    "definedIn": "helm"
+  },
+  {
+    "term": "Helm template",
+    "aliases": [
+      "Helm templates"
+    ],
+    "definition": "A manifest with placeholders such as {{ .Values.replicaCount }}, rendered by Helm.",
+    "definedIn": "helm-charts"
+  },
+  {
+    "term": "Helm values",
+    "aliases": [
+      "values.yaml"
+    ],
+    "definition": "Settings that fill a chart's templates; defaults in values.yaml, overridden with --set or -f.",
+    "definedIn": "helm"
   },
   {
     "term": "HorizontalPodAutoscaler",
@@ -655,6 +730,14 @@
     "definedIn": "services"
   },
   {
+    "term": "Kustomize",
+    "aliases": [
+      "kustomization"
+    ],
+    "definition": "A tool built into kubectl that combines a base of manifests with per-environment overlays.",
+    "definedIn": "kustomize"
+  },
+  {
     "term": "label",
     "aliases": [
       "labels"
@@ -832,6 +915,14 @@
     ],
     "definition": "The Open Container Initiative, whose image format lets images built by any tool run on any compatible runtime.",
     "definedIn": "containers-and-images"
+  },
+  {
+    "term": "OCI registry",
+    "aliases": [
+      "oci://"
+    ],
+    "definition": "An image registry that can also store Helm charts, addressed with oci:// references.",
+    "definedIn": "helm"
   },
   {
     "term": "OOM kill",

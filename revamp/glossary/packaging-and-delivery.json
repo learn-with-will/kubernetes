@@ -1,0 +1,93 @@
+[
+ {
+  "term": "Kustomize",
+  "aliases": [
+   "kustomization"
+  ],
+  "definition": "A tool built into kubectl that combines a base of manifests with per-environment overlays.",
+  "definedIn": "kustomize"
+ },
+ {
+  "term": "base and overlay",
+  "aliases": [
+   "base",
+   "overlay",
+   "overlays"
+  ],
+  "definition": "In Kustomize, the shared manifests (base) and a folder that changes them for one environment (overlay).",
+  "definedIn": "kustomize"
+ },
+ {
+  "term": "configMapGenerator",
+  "aliases": [],
+  "definition": "A Kustomize feature that builds a ConfigMap and adds a content hash to its name.",
+  "definedIn": "kustomize"
+ },
+ {
+  "term": "Helm",
+  "aliases": [],
+  "definition": "The package manager for Kubernetes: installs charts as releases with values.",
+  "definedIn": "helm"
+ },
+ {
+  "term": "Helm chart",
+  "aliases": [
+   "Helm charts"
+  ],
+  "definition": "A package of templates, default values and metadata that Helm installs.",
+  "definedIn": "helm"
+ },
+ {
+  "term": "Helm release",
+  "aliases": [
+   "Helm releases"
+  ],
+  "definition": "One installation of a chart in a cluster, with its own name and revision history.",
+  "definedIn": "helm"
+ },
+ {
+  "term": "Helm values",
+  "aliases": [
+   "values.yaml"
+  ],
+  "definition": "Settings that fill a chart's templates; defaults in values.yaml, overridden with --set or -f.",
+  "definedIn": "helm"
+ },
+ {
+  "term": "OCI registry",
+  "aliases": [
+   "oci://"
+  ],
+  "definition": "An image registry that can also store Helm charts, addressed with oci:// references.",
+  "definedIn": "helm"
+ },
+ {
+  "term": "Helm template",
+  "aliases": [
+   "Helm templates"
+  ],
+  "definition": "A manifest with placeholders such as {{ .Values.replicaCount }}, rendered by Helm.",
+  "definedIn": "helm-charts"
+ },
+ {
+  "term": "GitOps",
+  "aliases": [],
+  "definition": "Operating a system from desired state that is declarative, versioned, pulled automatically and continuously reconciled.",
+  "definedIn": "gitops"
+ },
+ {
+  "term": "GitOps agent",
+  "aliases": [
+   "Argo CD",
+   "Flux"
+  ],
+  "definition": "A program in the cluster, such as Argo CD or Flux, that pulls manifests from Git and applies them.",
+  "definedIn": "gitops"
+ },
+ {
+  "term": "drift",
+  "aliases": [],
+  "definition": "A difference between the cluster's actual state and the desired state in Git.",
+  "definedIn": "gitops"
+ }
+]

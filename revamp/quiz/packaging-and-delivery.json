@@ -1,0 +1,326 @@
+[
+ {
+  "id": "pd-01",
+  "topic": "packaging-and-delivery",
+  "lesson": "kustomize",
+  "type": "single-choice",
+  "prompt": "In Kustomize, what does an overlay contain?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A full copy of the base"
+   },
+   {
+    "id": "b",
+    "text": "A reference to the base plus only what differs for that environment"
+   },
+   {
+    "id": "c",
+    "text": "Templates with placeholders"
+   },
+   {
+    "id": "d",
+    "text": "The cluster's credentials"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A base has no knowledge of its overlays and can be reused by several."
+ },
+ {
+  "id": "pd-02",
+  "topic": "packaging-and-delivery",
+  "lesson": "kustomize",
+  "type": "single-choice",
+  "prompt": "Why does configMapGenerator add a hash suffix to the ConfigMap's name?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To make names unique across clusters"
+   },
+   {
+    "id": "b",
+    "text": "A content change gives a new name, which changes the Pod template and triggers a rollout"
+   },
+   {
+    "id": "c",
+    "text": "Kubernetes requires it"
+   },
+   {
+    "id": "d",
+    "text": "To encrypt the data"
+   }
+  ],
+  "answer": "b",
+  "explanation": "References to the ConfigMap are rewritten to the hashed name automatically."
+ },
+ {
+  "id": "pd-03",
+  "topic": "packaging-and-delivery",
+  "lesson": "kustomize",
+  "type": "single-choice",
+  "prompt": "Which command applies a Kustomize overlay?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl apply -f k8s/overlays/dev"
+   },
+   {
+    "id": "b",
+    "text": "kubectl apply -k k8s/overlays/dev"
+   },
+   {
+    "id": "c",
+    "text": "helm install dev"
+   },
+   {
+    "id": "d",
+    "text": "kustomize push"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Without -k, kubectl treats kustomization.yaml as a manifest and refuses it."
+ },
+ {
+  "id": "pd-04",
+  "topic": "packaging-and-delivery",
+  "lesson": "helm",
+  "type": "match-pair",
+  "prompt": "Match each Helm term to its meaning.",
+  "pairs": [
+   {
+    "left": "Chart",
+    "right": "A package of templates and default values"
+   },
+   {
+    "left": "Release",
+    "right": "One installation of a chart in a cluster"
+   },
+   {
+    "left": "Values",
+    "right": "Settings that fill the templates"
+   }
+  ],
+  "explanation": "Every install, upgrade or rollback creates a revision of the release."
+ },
+ {
+  "id": "pd-05",
+  "topic": "packaging-and-delivery",
+  "lesson": "helm",
+  "type": "single-choice",
+  "prompt": "Why use helm upgrade --install instead of helm install?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's faster"
+   },
+   {
+    "id": "b",
+    "text": "It installs the release if missing and upgrades it if present, so one command always works"
+   },
+   {
+    "id": "c",
+    "text": "It skips validation"
+   },
+   {
+    "id": "d",
+    "text": "It deletes the old release"
+   }
+  ],
+  "answer": "b",
+  "explanation": "helm install fails if the release name already exists."
+ },
+ {
+  "id": "pd-06",
+  "topic": "packaging-and-delivery",
+  "lesson": "helm",
+  "type": "single-choice",
+  "prompt": "What does helm rollback metrics-server 1 do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Deletes revision 1"
+   },
+   {
+    "id": "b",
+    "text": "Creates a new revision that is a copy of revision 1"
+   },
+   {
+    "id": "c",
+    "text": "Uninstalls the release"
+   },
+   {
+    "id": "d",
+    "text": "Downloads chart version 1"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Check revisions with helm history."
+ },
+ {
+  "id": "pd-07",
+  "topic": "packaging-and-delivery",
+  "lesson": "helm",
+  "type": "single-choice",
+  "prompt": "What changed for new releases in Helm 4?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Charts must be rewritten"
+   },
+   {
+    "id": "b",
+    "text": "Helm uses server-side apply by default"
+   },
+   {
+    "id": "c",
+    "text": "Helm needs a server in the cluster again"
+   },
+   {
+    "id": "d",
+    "text": "OCI registries are no longer supported"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Releases created with Helm 3 keep client-side apply."
+ },
+ {
+  "id": "pd-08",
+  "topic": "packaging-and-delivery",
+  "lesson": "helm-charts",
+  "type": "single-choice",
+  "prompt": "What is the difference between version and appVersion in Chart.yaml?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are the same"
+   },
+   {
+    "id": "b",
+    "text": "version is the chart's version; appVersion is the app inside it"
+   },
+   {
+    "id": "c",
+    "text": "appVersion is the Helm version"
+   },
+   {
+    "id": "d",
+    "text": "version is the Kubernetes version"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Raise version whenever the chart changes."
+ },
+ {
+  "id": "pd-09",
+  "topic": "packaging-and-delivery",
+  "lesson": "helm-charts",
+  "type": "single-choice",
+  "prompt": "Which command renders a chart's templates locally without installing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "helm lint"
+   },
+   {
+    "id": "b",
+    "text": "helm template"
+   },
+   {
+    "id": "c",
+    "text": "helm history"
+   },
+   {
+    "id": "d",
+    "text": "helm list"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Pipe it to kubectl apply --dry-run=server for full validation."
+ },
+ {
+  "id": "pd-10",
+  "topic": "packaging-and-delivery",
+  "lesson": "helm-charts",
+  "type": "single-choice",
+  "prompt": "When is a chart worth it rather than a Kustomize overlay?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Always"
+   },
+   {
+    "id": "b",
+    "text": "When other people or teams install the app with their own settings"
+   },
+   {
+    "id": "c",
+    "text": "Never"
+   },
+   {
+    "id": "d",
+    "text": "Only for databases"
+   }
+  ],
+  "answer": "b",
+  "explanation": "For your own few environments, Kustomize keeps plain manifests."
+ },
+ {
+  "id": "pd-11",
+  "topic": "packaging-and-delivery",
+  "lesson": "gitops",
+  "type": "ordering",
+  "prompt": "Put a GitOps release in order.",
+  "items": [
+   {
+    "id": "a",
+    "text": "CI builds, tests and pushes cafe-api:2.2"
+   },
+   {
+    "id": "b",
+    "text": "A reviewed commit changes the image tag in the repository"
+   },
+   {
+    "id": "c",
+    "text": "The agent in the cluster pulls the change"
+   },
+   {
+    "id": "d",
+    "text": "Kubernetes rolls out the new Pods"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": "Rollback is a Git revert."
+ },
+ {
+  "id": "pd-12",
+  "topic": "packaging-and-delivery",
+  "lesson": "gitops",
+  "type": "single-choice",
+  "prompt": "Someone fixes a problem with kubectl edit in production. In GitOps terms, what is that?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A release"
+   },
+   {
+    "id": "b",
+    "text": "Drift: the cluster now differs from Git"
+   },
+   {
+    "id": "c",
+    "text": "A rollback"
+   },
+   {
+    "id": "d",
+    "text": "Reconciliation"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Put the fix in Git; the agent reports or reverts drift."
+ }
+]

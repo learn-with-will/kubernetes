@@ -184,10 +184,10 @@ _One set of manifests for every environment, charts, and Git as the source of tr
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 17.1 | **Kustomize** | `kustomize` | How-to | A base and overlays for dev and prod; configMapGenerator and hashed names; kubectl apply -k, kubectl kustomize. | *(new)* | ⬜ |
-| 17.2 | **Helm** | `helm` | How-to | Charts, releases, values; installing a chart from an OCI registry; upgrade, rollback, uninstall; Helm 4 and what changed from Helm 3. | L20 `helm-and-packaging` | ⬜ |
-| 17.3 | **Helm charts** | `helm-charts` | How-to | A chart for the café: Chart.yaml, templates, values.yaml; helm template, helm lint; when Kustomize is enough. | L20 `helm-and-packaging` | ⬜ |
-| 17.4 | **GitOps** | `gitops` | Concept | Git as the source of truth; Argo CD and Flux keep the cluster equal to a repository; from image build to sync; drift. | *(new)* | ⬜ |
+| 17.1 | **Kustomize** | `kustomize` | How-to | A base and overlays for dev and prod; configMapGenerator and hashed names; kubectl apply -k, kubectl kustomize. | *(new)* | ✅ |
+| 17.2 | **Helm** | `helm` | How-to | Charts, releases, values; installing a chart from an OCI registry; upgrade, rollback, uninstall; Helm 4 and what changed from Helm 3. | L20 `helm-and-packaging` | ✅ |
+| 17.3 | **Helm charts** | `helm-charts` | How-to | A chart for the café: Chart.yaml, templates, values.yaml; helm template, helm lint; when Kustomize is enough. | L20 `helm-and-packaging` | ✅ |
+| 17.4 | **GitOps** | `gitops` | Concept | Git as the source of truth; Argo CD and Flux keep the cluster equal to a repository; from image build to sync; drift. | *(new)* | ✅ |
 
 ### 18. Observability
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 52 written.
+**64 lessons**, 56 written.
