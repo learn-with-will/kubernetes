@@ -3381,5 +3381,324 @@
     ],
     "answer": "b",
     "explanation": "The API server answers: may not change once set."
+  },
+  {
+    "id": "mw-01",
+    "topic": "more-workloads",
+    "lesson": "jobs",
+    "type": "single-choice",
+    "prompt": "Why is a Deployment the wrong tool for a one-off database migration?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deployments can't run psql"
+      },
+      {
+        "id": "b",
+        "text": "It restarts containers that exit, even successfully, so the migration would run again and again"
+      },
+      {
+        "id": "c",
+        "text": "Deployments can't use Secrets"
+      },
+      {
+        "id": "d",
+        "text": "It needs a Service"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A Job runs Pods until enough have completed successfully."
+  },
+  {
+    "id": "mw-02",
+    "topic": "more-workloads",
+    "lesson": "jobs",
+    "type": "single-choice",
+    "prompt": "Which restartPolicy values does a Job's Pod template accept?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Always only"
+      },
+      {
+        "id": "b",
+        "text": "OnFailure or Never"
+      },
+      {
+        "id": "c",
+        "text": "Any value"
+      },
+      {
+        "id": "d",
+        "text": "None; it isn't allowed"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The API server refuses Always for Jobs."
+  },
+  {
+    "id": "mw-03",
+    "topic": "more-workloads",
+    "lesson": "jobs",
+    "type": "single-choice",
+    "prompt": "What is the default backoffLimit of a Job?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0"
+      },
+      {
+        "id": "b",
+        "text": "3"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "Unlimited"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Failed Pods are retried with back-off up to 6 times by default."
+  },
+  {
+    "id": "mw-04",
+    "topic": "more-workloads",
+    "lesson": "jobs",
+    "type": "single-choice",
+    "prompt": "Both backoffLimit and activeDeadlineSeconds are set. Which wins?",
+    "options": [
+      {
+        "id": "a",
+        "text": "backoffLimit"
+      },
+      {
+        "id": "b",
+        "text": "activeDeadlineSeconds: when it is reached, the Job fails even if retries remain"
+      },
+      {
+        "id": "c",
+        "text": "Whichever is smaller"
+      },
+      {
+        "id": "d",
+        "text": "Neither; they are ignored"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The docs say activeDeadlineSeconds takes precedence."
+  },
+  {
+    "id": "mw-05",
+    "topic": "more-workloads",
+    "lesson": "jobs",
+    "type": "single-choice",
+    "prompt": "Why must the migration be safe to run twice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "kubectl always runs Jobs twice"
+      },
+      {
+        "id": "b",
+        "text": "The docs warn the same program may sometimes be started twice, even with completions: 1"
+      },
+      {
+        "id": "c",
+        "text": "PostgreSQL requires it"
+      },
+      {
+        "id": "d",
+        "text": "For speed"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The migration uses ON CONFLICT DO NOTHING for this."
+  },
+  {
+    "id": "mw-06",
+    "topic": "more-workloads",
+    "lesson": "cronjobs",
+    "type": "single-choice",
+    "prompt": "What does the schedule 30 22 * * * mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every 30 minutes"
+      },
+      {
+        "id": "b",
+        "text": "Every day at 22:30"
+      },
+      {
+        "id": "c",
+        "text": "On the 22nd of every month at 00:30"
+      },
+      {
+        "id": "d",
+        "text": "Every 22 hours"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Fields: minute, hour, day of month, month, day of week."
+  },
+  {
+    "id": "mw-07",
+    "topic": "more-workloads",
+    "lesson": "cronjobs",
+    "type": "single-choice",
+    "prompt": "How do you make a CronJob run in the café's time zone?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Write CRON_TZ= in the schedule"
+      },
+      {
+        "id": "b",
+        "text": "Set the timeZone field, e.g. Europe/London"
+      },
+      {
+        "id": "c",
+        "text": "Set TZ in the container"
+      },
+      {
+        "id": "d",
+        "text": "It always uses UTC"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CRON_TZ or TZ in the schedule is refused by the API server."
+  },
+  {
+    "id": "mw-08",
+    "topic": "more-workloads",
+    "lesson": "cronjobs",
+    "type": "match-pair",
+    "prompt": "Match each concurrencyPolicy to what happens when a run is due while the previous one is still running.",
+    "pairs": [
+      {
+        "left": "Allow",
+        "right": "Both run at the same time"
+      },
+      {
+        "left": "Forbid",
+        "right": "The new run is skipped"
+      },
+      {
+        "left": "Replace",
+        "right": "The running Job is replaced by the new one"
+      }
+    ],
+    "explanation": "Allow is the default."
+  },
+  {
+    "id": "mw-09",
+    "topic": "more-workloads",
+    "lesson": "cronjobs",
+    "type": "single-choice",
+    "prompt": "How do you run the nightly report now, without waiting for 22:30?",
+    "options": [
+      {
+        "id": "a",
+        "text": "kubectl run report"
+      },
+      {
+        "id": "b",
+        "text": "kubectl create job report-now --from=cronjob/cafe-nightly-report"
+      },
+      {
+        "id": "c",
+        "text": "kubectl scale cronjob"
+      },
+      {
+        "id": "d",
+        "text": "kubectl rollout restart cronjob"
+      }
+    ],
+    "answer": "b",
+    "explanation": "It creates a Job from the CronJob's template."
+  },
+  {
+    "id": "mw-10",
+    "topic": "more-workloads",
+    "lesson": "daemonsets",
+    "type": "single-choice",
+    "prompt": "How many Pods does a DaemonSet run?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As many as replicas says"
+      },
+      {
+        "id": "b",
+        "text": "One on every node its Pods are allowed on"
+      },
+      {
+        "id": "c",
+        "text": "Three"
+      },
+      {
+        "id": "d",
+        "text": "One in the whole cluster"
+      }
+    ],
+    "answer": "b",
+    "explanation": "It follows nodes as they are added and removed."
+  },
+  {
+    "id": "mw-11",
+    "topic": "more-workloads",
+    "lesson": "daemonsets",
+    "type": "single-choice",
+    "prompt": "On the café's three-node kind cluster, the node agent runs on two nodes. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The control-plane node has a NoSchedule taint the Pods don't tolerate"
+      },
+      {
+        "id": "b",
+        "text": "kind limits DaemonSets to two"
+      },
+      {
+        "id": "c",
+        "text": "The image is missing there"
+      },
+      {
+        "id": "d",
+        "text": "The hostPath doesn't exist there"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Add a toleration for node-role.kubernetes.io/control-plane to run there too."
+  },
+  {
+    "id": "mw-12",
+    "topic": "more-workloads",
+    "lesson": "daemonsets",
+    "type": "single-choice",
+    "prompt": "What does fieldRef: spec.nodeName in an env entry do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Selects a node"
+      },
+      {
+        "id": "b",
+        "text": "Puts the name of the Pod's node into an environment variable (downward API)"
+      },
+      {
+        "id": "c",
+        "text": "Pins the Pod to one node"
+      },
+      {
+        "id": "d",
+        "text": "Reads the node's labels"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The downward API passes facts about the Pod to its container."
   }
 ]

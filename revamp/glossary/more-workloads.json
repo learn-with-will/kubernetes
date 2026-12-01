@@ -1,0 +1,88 @@
+[
+ {
+  "term": "Kubernetes Job",
+  "aliases": [
+   "Kubernetes Jobs"
+  ],
+  "definition": "A workload that runs Pods to completion and retries failed ones within limits.",
+  "definedIn": "jobs"
+ },
+ {
+  "term": "backoffLimit",
+  "aliases": [],
+  "definition": "How many times a Job retries before it is marked failed. Default 6.",
+  "definedIn": "jobs"
+ },
+ {
+  "term": "activeDeadlineSeconds",
+  "aliases": [],
+  "definition": "A time limit for a whole Job. When reached, its Pods are stopped and the Job fails.",
+  "definedIn": "jobs"
+ },
+ {
+  "term": "ttlSecondsAfterFinished",
+  "aliases": [],
+  "definition": "Deletes a finished Job and its Pods after this many seconds.",
+  "definedIn": "jobs"
+ },
+ {
+  "term": "idempotent",
+  "aliases": [
+   "idempotency"
+  ],
+  "definition": "Safe to run more than once with the same result. Job and CronJob work should be.",
+  "definedIn": "jobs"
+ },
+ {
+  "term": "CronJob",
+  "aliases": [
+   "CronJobs"
+  ],
+  "definition": "A workload that creates Jobs on a cron schedule.",
+  "definedIn": "cronjobs"
+ },
+ {
+  "term": "cron schedule",
+  "aliases": [
+   "cron syntax"
+  ],
+  "definition": "Five fields, minute, hour, day of month, month, day of week, saying when a CronJob runs.",
+  "definedIn": "cronjobs"
+ },
+ {
+  "term": "concurrencyPolicy",
+  "aliases": [],
+  "definition": "What a CronJob does when a run is due while the last one is still running: Allow, Forbid or Replace.",
+  "definedIn": "cronjobs"
+ },
+ {
+  "term": "DaemonSet",
+  "aliases": [
+   "DaemonSets"
+  ],
+  "definition": "A workload that runs one copy of a Pod on every eligible node.",
+  "definedIn": "daemonsets"
+ },
+ {
+  "term": "taint",
+  "aliases": [
+   "taints"
+  ],
+  "definition": "A mark on a node that repels Pods that don't tolerate it, such as the control-plane taint.",
+  "definedIn": "daemonsets"
+ },
+ {
+  "term": "toleration",
+  "aliases": [
+   "tolerations"
+  ],
+  "definition": "A Pod setting that allows it onto nodes with a matching taint.",
+  "definedIn": "daemonsets"
+ },
+ {
+  "term": "downward API",
+  "aliases": [],
+  "definition": "A way to pass facts about a Pod, such as its node's name, to its containers as variables or files.",
+  "definedIn": "daemonsets"
+ }
+]

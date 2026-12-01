@@ -1,8 +1,8 @@
 [
  {
-  "term": "Service",
+  "term": "Kubernetes Service",
   "aliases": [
-   "Services"
+   "Kubernetes Services"
   ],
   "definition": "An object that exposes a group of Pods under one stable IP address and name, chosen by a label selector.",
   "definedIn": "services"

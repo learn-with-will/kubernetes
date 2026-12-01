@@ -11,6 +11,12 @@
     "definedIn": "persistent-volumes"
   },
   {
+    "term": "activeDeadlineSeconds",
+    "aliases": [],
+    "definition": "A time limit for a whole Job. When reached, its Pods are stopped and the Job fails.",
+    "definedIn": "jobs"
+  },
+  {
     "term": "annotation",
     "aliases": [
       "annotations"
@@ -34,6 +40,12 @@
     ],
     "definition": "The control-plane component that exposes the Kubernetes API. Every component and every kubectl command goes through it.",
     "definedIn": "control-plane"
+  },
+  {
+    "term": "backoffLimit",
+    "aliases": [],
+    "definition": "How many times a Job retries before it is marked failed. Default 6.",
+    "definedIn": "jobs"
   },
   {
     "term": "base64",
@@ -91,6 +103,12 @@
     ],
     "definition": "The default Service type, and its virtual address reachable only inside the cluster.",
     "definedIn": "services"
+  },
+  {
+    "term": "concurrencyPolicy",
+    "aliases": [],
+    "definition": "What a CronJob does when a run is due while the last one is still running: Allow, Forbid or Replace.",
+    "definedIn": "cronjobs"
   },
   {
     "term": "ConfigMap",
@@ -186,10 +204,34 @@
     "definedIn": "cafe-images"
   },
   {
+    "term": "cron schedule",
+    "aliases": [
+      "cron syntax"
+    ],
+    "definition": "Five fields, minute, hour, day of month, month, day of week, saying when a CronJob runs.",
+    "definedIn": "cronjobs"
+  },
+  {
+    "term": "CronJob",
+    "aliases": [
+      "CronJobs"
+    ],
+    "definition": "A workload that creates Jobs on a cron schedule.",
+    "definedIn": "cronjobs"
+  },
+  {
     "term": "current state",
     "aliases": [],
     "definition": "What is actually running in the cluster right now. Controllers move it towards the desired state.",
     "definedIn": "container-orchestration"
+  },
+  {
+    "term": "DaemonSet",
+    "aliases": [
+      "DaemonSets"
+    ],
+    "definition": "A workload that runs one copy of a Pod on every eligible node.",
+    "definedIn": "daemonsets"
   },
   {
     "term": "declarative configuration",
@@ -226,6 +268,12 @@
     "aliases": [],
     "definition": "Code that let Kubernetes use Docker Engine directly. It was removed in Kubernetes 1.24.",
     "definedIn": "containers-and-images"
+  },
+  {
+    "term": "downward API",
+    "aliases": [],
+    "definition": "A way to pass facts about a Pod, such as its node's name, to its containers as variables or files.",
+    "definedIn": "daemonsets"
   },
   {
     "term": "dry run",
@@ -339,6 +387,14 @@
     "definedIn": "volumes"
   },
   {
+    "term": "idempotent",
+    "aliases": [
+      "idempotency"
+    ],
+    "definition": "Safe to run more than once with the same result. Job and CronJob work should be.",
+    "definedIn": "jobs"
+  },
+  {
     "term": "image digest",
     "aliases": [
       "digest"
@@ -450,12 +506,28 @@
     "definedIn": "kubernetes"
   },
   {
+    "term": "Kubernetes Job",
+    "aliases": [
+      "Kubernetes Jobs"
+    ],
+    "definition": "A workload that runs Pods to completion and retries failed ones within limits.",
+    "definedIn": "jobs"
+  },
+  {
     "term": "Kubernetes object",
     "aliases": [
       "Kubernetes objects"
     ],
     "definition": "A record of intent stored by the API server, such as a Pod or a Deployment. Kubernetes works to make it true.",
     "definedIn": "manifests"
+  },
+  {
+    "term": "Kubernetes Service",
+    "aliases": [
+      "Kubernetes Services"
+    ],
+    "definition": "An object that exposes a group of Pods under one stable IP address and name, chosen by a label selector.",
+    "definedIn": "services"
   },
   {
     "term": "label",
@@ -567,6 +639,14 @@
     "definedIn": "service-types"
   },
   {
+    "term": "object status",
+    "aliases": [
+      "status section"
+    ],
+    "definition": "The part of an object that describes its current state. Kubernetes writes it.",
+    "definedIn": "manifests"
+  },
+  {
     "term": "OCI",
     "aliases": [
       "Open Container Initiative"
@@ -625,6 +705,14 @@
     ],
     "definition": "A one-word summary of a Pod's life: Pending, Running, Succeeded, Failed or Unknown.",
     "definedIn": "pod-lifecycle"
+  },
+  {
+    "term": "Pod volume",
+    "aliases": [
+      "Pod volumes"
+    ],
+    "definition": "A folder Kubernetes provides to a Pod's containers. Its type decides where it comes from and how long it lasts.",
+    "definedIn": "volumes"
   },
   {
     "term": "pod-template-hash",
@@ -814,14 +902,6 @@
     "definedIn": "secrets"
   },
   {
-    "term": "Service",
-    "aliases": [
-      "Services"
-    ],
-    "definition": "An object that exposes a group of Pods under one stable IP address and name, chosen by a label selector.",
-    "definedIn": "services"
-  },
-  {
     "term": "sidecar container",
     "aliases": [
       "sidecar",
@@ -865,12 +945,6 @@
     "definedIn": "statefulsets"
   },
   {
-    "term": "status",
-    "aliases": [],
-    "definition": "The part of an object that describes its current state. Kubernetes writes it.",
-    "definedIn": "manifests"
-  },
-  {
     "term": "StorageClass",
     "aliases": [
       "storage class"
@@ -879,24 +953,38 @@
     "definedIn": "persistent-volumes"
   },
   {
+    "term": "taint",
+    "aliases": [
+      "taints"
+    ],
+    "definition": "A mark on a node that repels Pods that don't tolerate it, such as the control-plane taint.",
+    "definedIn": "daemonsets"
+  },
+  {
     "term": "targetPort",
     "aliases": [],
     "definition": "The port on the Pods that a Service forwards to. Defaults to the Service's port.",
     "definedIn": "services"
   },
   {
+    "term": "toleration",
+    "aliases": [
+      "tolerations"
+    ],
+    "definition": "A Pod setting that allows it onto nodes with a matching taint.",
+    "definedIn": "daemonsets"
+  },
+  {
+    "term": "ttlSecondsAfterFinished",
+    "aliases": [],
+    "definition": "Deletes a finished Job and its Pods after this many seconds.",
+    "definedIn": "jobs"
+  },
+  {
     "term": "version skew",
     "aliases": [],
     "definition": "How far apart component versions may be. kubectl is supported within one minor version of the API server.",
     "definedIn": "local-clusters"
-  },
-  {
-    "term": "volume",
-    "aliases": [
-      "volumes"
-    ],
-    "definition": "A folder Kubernetes provides to a Pod's containers. Its type decides where it comes from and how long it lasts.",
-    "definedIn": "volumes"
   },
   {
     "term": "volumeClaimTemplates",

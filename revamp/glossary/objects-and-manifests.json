@@ -20,8 +20,10 @@
   "definedIn": "manifests"
  },
  {
-  "term": "status",
-  "aliases": [],
+  "term": "object status",
+  "aliases": [
+   "status section"
+  ],
   "definition": "The part of an object that describes its current state. Kubernetes writes it.",
   "definedIn": "manifests"
  },

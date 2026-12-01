@@ -128,9 +128,9 @@ _Work that runs to completion, on a schedule, or once on every node._
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 12.1 | **Jobs** | `jobs` | How-to | The database migration as a Job; completions, parallelism, backoffLimit, activeDeadlineSeconds, ttlSecondsAfterFinished; kubectl wait. | L19 `jobs-and-cronjobs` | ⬜ |
-| 12.2 | **CronJobs** | `cronjobs` | How-to | The nightly sales report; schedule syntax, timeZone (stable since 1.27), concurrencyPolicy, history limits, missed runs; kubectl create job --from. | L19 `jobs-and-cronjobs` | ⬜ |
-| 12.3 | **DaemonSets** | `daemonsets` | How-to | One Pod per node (a log collector); the control-plane taint; update strategy. | L16 `statefulsets-and-daemonsets` | ⬜ |
+| 12.1 | **Jobs** | `jobs` | How-to | The database migration as a Job; completions, parallelism, backoffLimit, activeDeadlineSeconds, ttlSecondsAfterFinished; kubectl wait. | L19 `jobs-and-cronjobs` | ✅ |
+| 12.2 | **CronJobs** | `cronjobs` | How-to | The nightly sales report; schedule syntax, timeZone (stable since 1.27), concurrencyPolicy, history limits, missed runs; kubectl create job --from. | L19 `jobs-and-cronjobs` | ✅ |
+| 12.3 | **DaemonSets** | `daemonsets` | How-to | One Pod per node (a log collector); the control-plane taint; update strategy. | L16 `statefulsets-and-daemonsets` | ✅ |
 
 ### 13. Traffic from outside
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 35 written.
+**64 lessons**, 38 written.

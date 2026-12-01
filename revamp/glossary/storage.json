@@ -1,8 +1,8 @@
 [
  {
-  "term": "volume",
+  "term": "Pod volume",
   "aliases": [
-   "volumes"
+   "Pod volumes"
   ],
   "definition": "A folder Kubernetes provides to a Pod's containers. Its type decides where it comes from and how long it lasts.",
   "definedIn": "volumes"
