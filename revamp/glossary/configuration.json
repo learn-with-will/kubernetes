@@ -1,0 +1,58 @@
+[
+ {
+  "term": "ConfigMap",
+  "aliases": [
+   "ConfigMaps"
+  ],
+  "definition": "An object holding non-confidential settings as key/value pairs, used by Pods as environment variables, arguments or files.",
+  "definedIn": "configmaps"
+ },
+ {
+  "term": "envFrom",
+  "aliases": [],
+  "definition": "A container field that turns every key of a ConfigMap or Secret into an environment variable.",
+  "definedIn": "configmaps"
+ },
+ {
+  "term": "immutable ConfigMap",
+  "aliases": [
+   "immutable"
+  ],
+  "definition": "A ConfigMap or Secret with immutable: true. Its data can't change; you create a new one instead.",
+  "definedIn": "configmaps"
+ },
+ {
+  "term": "rollout restart",
+  "aliases": [
+   "kubectl rollout restart"
+  ],
+  "definition": "A command that replaces a Deployment's Pods with a normal rolling update, for example after a ConfigMap change.",
+  "definedIn": "configmaps"
+ },
+ {
+  "term": "Secret",
+  "aliases": [
+   "Secrets"
+  ],
+  "definition": "An object for a small amount of confidential data, such as a password, used by Pods as variables or files.",
+  "definedIn": "secrets"
+ },
+ {
+  "term": "base64",
+  "aliases": [],
+  "definition": "A way to write any data as plain text characters. It is an encoding, not encryption.",
+  "definedIn": "secrets"
+ },
+ {
+  "term": "encryption at rest",
+  "aliases": [],
+  "definition": "Encrypting data where it is stored; for Secrets, an API server setting so etcd holds them encrypted.",
+  "definedIn": "secrets"
+ },
+ {
+  "term": "secretKeyRef",
+  "aliases": [],
+  "definition": "A field that takes one key from a Secret and sets it as one environment variable.",
+  "definedIn": "secrets"
+ }
+]

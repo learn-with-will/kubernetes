@@ -87,8 +87,8 @@ _Settings and passwords that live outside the image._
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 8.1 | **ConfigMaps** | `configmaps` | How-to | Settings as environment variables and files; what happens when one changes; subPath; immutable ConfigMaps. | L10 `configmaps-and-secrets` | ⬜ |
-| 8.2 | **Secrets** | `secrets` | How-to | The database password; kubectl create secret generic; base64 is not encryption; who can read Secrets; encryption at rest; keeping them out of Git. | L10 `configmaps-and-secrets` | ⬜ |
+| 8.1 | **ConfigMaps** | `configmaps` | How-to | Settings as environment variables and files; what happens when one changes; subPath; immutable ConfigMaps. | L10 `configmaps-and-secrets` | ✅ |
+| 8.2 | **Secrets** | `secrets` | How-to | The database password; kubectl create secret generic; base64 is not encryption; who can read Secrets; encryption at rest; keeping them out of Git. | L10 `configmaps-and-secrets` | ✅ |
 
 ### 9. Health checks
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 22 written.
+**64 lessons**, 24 written.

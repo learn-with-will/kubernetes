@@ -1,0 +1,307 @@
+[
+ {
+  "id": "cf-01",
+  "topic": "configuration",
+  "lesson": "configmaps",
+  "type": "single-choice",
+  "prompt": "Why keep the database host in a ConfigMap instead of in the image?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Images can't contain text"
+   },
+   {
+    "id": "b",
+    "text": "The same image can run anywhere, with different settings per place"
+   },
+   {
+    "id": "c",
+    "text": "ConfigMaps are faster"
+   },
+   {
+    "id": "d",
+    "text": "Kubernetes requires it"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The docs' example: localhost on your computer, a Service name in the cluster, same image."
+ },
+ {
+  "id": "cf-02",
+  "topic": "configuration",
+  "lesson": "configmaps",
+  "type": "single-choice",
+  "prompt": "What does envFrom with a configMapRef do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Mounts the ConfigMap as files"
+   },
+   {
+    "id": "b",
+    "text": "Turns every key of the ConfigMap into an environment variable"
+   },
+   {
+    "id": "c",
+    "text": "Copies the ConfigMap into the image"
+   },
+   {
+    "id": "d",
+    "text": "Encrypts the values"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Use env with valueFrom.configMapKeyRef to take a single key under another name."
+ },
+ {
+  "id": "cf-03",
+  "topic": "configuration",
+  "lesson": "configmaps",
+  "type": "single-choice",
+  "prompt": "You change a ConfigMap that the API reads as environment variables. When do the running Pods see the new value?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Immediately"
+   },
+   {
+    "id": "b",
+    "text": "After about a minute"
+   },
+   {
+    "id": "c",
+    "text": "Never; new Pods are needed, e.g. kubectl rollout restart"
+   },
+   {
+    "id": "d",
+    "text": "After the next kubectl get"
+   }
+  ],
+  "answer": "c",
+  "explanation": "Environment variables are not updated automatically and require a Pod restart."
+ },
+ {
+  "id": "cf-04",
+  "topic": "configuration",
+  "lesson": "configmaps",
+  "type": "multiple-choice",
+  "prompt": "Which statements about ConfigMaps mounted as files are true? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every key becomes a file"
+   },
+   {
+    "id": "b",
+    "text": "Files are updated automatically after a delay"
+   },
+   {
+    "id": "c",
+    "text": "A file mounted with subPath receives updates"
+   },
+   {
+    "id": "d",
+    "text": "A ConfigMap can hold up to 1 MiB"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "subPath mounts never receive ConfigMap updates."
+ },
+ {
+  "id": "cf-05",
+  "topic": "configuration",
+  "lesson": "configmaps",
+  "type": "single-choice",
+  "prompt": "You try to change the data of a ConfigMap with immutable: true. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It works"
+   },
+   {
+    "id": "b",
+    "text": "The API server refuses: field is immutable when immutable is set"
+   },
+   {
+    "id": "c",
+    "text": "The ConfigMap is deleted"
+   },
+   {
+    "id": "d",
+    "text": "Pods restart automatically"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Create a new ConfigMap and point the Deployment at it instead."
+ },
+ {
+  "id": "cf-06",
+  "topic": "configuration",
+  "lesson": "secrets",
+  "type": "single-choice",
+  "prompt": "kubectl get secret -o yaml shows password: bHVuY2gtcnVzaC0yMDI2. What is that?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The encrypted password"
+   },
+   {
+    "id": "b",
+    "text": "The password in base64, which anyone can decode"
+   },
+   {
+    "id": "c",
+    "text": "A hash that can't be reversed"
+   },
+   {
+    "id": "d",
+    "text": "A reference to a vault"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Base64 is not an encryption method."
+ },
+ {
+  "id": "cf-07",
+  "topic": "configuration",
+  "lesson": "secrets",
+  "type": "single-choice",
+  "prompt": "By default, how are Secrets stored in etcd?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypted with a random key"
+   },
+   {
+    "id": "b",
+    "text": "Unencrypted"
+   },
+   {
+    "id": "c",
+    "text": "Hashed"
+   },
+   {
+    "id": "d",
+    "text": "They are not stored"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Encryption at rest must be configured."
+ },
+ {
+  "id": "cf-08",
+  "topic": "configuration",
+  "lesson": "secrets",
+  "type": "multiple-choice",
+  "prompt": "Who can get at a Secret's value? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Anyone with API access to read it"
+   },
+   {
+    "id": "b",
+    "text": "Anyone with access to etcd"
+   },
+   {
+    "id": "c",
+    "text": "Anyone allowed to create Pods in its namespace"
+   },
+   {
+    "id": "d",
+    "text": "Only the Pod that uses it"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "A Pod (or Deployment) can mount any Secret in its namespace, so Pod creation rights matter."
+ },
+ {
+  "id": "cf-09",
+  "topic": "configuration",
+  "lesson": "secrets",
+  "type": "single-choice",
+  "prompt": "Which field passes one key of a Secret to a container as an environment variable?",
+  "options": [
+   {
+    "id": "a",
+    "text": "secretKeyRef"
+   },
+   {
+    "id": "b",
+    "text": "configMapKeyRef"
+   },
+   {
+    "id": "c",
+    "text": "envFrom only"
+   },
+   {
+    "id": "d",
+    "text": "imagePullSecrets"
+   }
+  ],
+  "answer": "a",
+  "explanation": "valueFrom.secretKeyRef names the Secret and the key."
+ },
+ {
+  "id": "cf-10",
+  "topic": "configuration",
+  "lesson": "secrets",
+  "type": "single-choice",
+  "prompt": "Why does the café's k8s/ folder not contain the Secret's manifest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Secrets can't be written in YAML"
+   },
+   {
+    "id": "b",
+    "text": "With base64 only, the file is the password; sharing it shares the password"
+   },
+   {
+    "id": "c",
+    "text": "kubectl can't apply Secrets from files"
+   },
+   {
+    "id": "d",
+    "text": "Git refuses YAML"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The docs advise against sharing Secret manifests or checking them in."
+ },
+ {
+  "id": "cf-11",
+  "topic": "configuration",
+  "lesson": "secrets",
+  "type": "single-choice",
+  "prompt": "The database runs as a Deployment without storage. What happens to stored orders when its Pod is replaced?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They move to the new Pod"
+   },
+   {
+    "id": "b",
+    "text": "They are lost; the new Pod starts with an empty database"
+   },
+   {
+    "id": "c",
+    "text": "They are saved in the Secret"
+   },
+   {
+    "id": "d",
+    "text": "They are saved in the ConfigMap"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Chapter 11 adds storage that outlives Pods."
+ }
+]
