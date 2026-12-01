@@ -147,6 +147,14 @@
     "definedIn": "container-orchestration"
   },
   {
+    "term": "Deployment",
+    "aliases": [
+      "Deployments"
+    ],
+    "definition": "An object that keeps a chosen number of identical Pods running and changes them to a new version in a controlled way.",
+    "definedIn": "deployments-and-replicasets"
+  },
+  {
     "term": "desired state",
     "aliases": [],
     "definition": "A description of the result you want, such as three copies of an image, rather than the steps to get there.",
@@ -325,6 +333,18 @@
     "definedIn": "pods"
   },
   {
+    "term": "maxSurge",
+    "aliases": [],
+    "definition": "How many Pods a rolling update may create above the desired count. Default 25%, rounded up.",
+    "definedIn": "rolling-updates-and-rollbacks"
+  },
+  {
+    "term": "maxUnavailable",
+    "aliases": [],
+    "definition": "How many Pods may be unavailable during a rolling update. Default 25%, rounded down.",
+    "definedIn": "rolling-updates-and-rollbacks"
+  },
+  {
     "term": "minikube",
     "aliases": [],
     "definition": "A tool that runs a local Kubernetes cluster in a VM or container, with one or more nodes.",
@@ -364,6 +384,14 @@
     "definedIn": "containers-and-images"
   },
   {
+    "term": "owner reference",
+    "aliases": [
+      "ownerReferences"
+    ],
+    "definition": "A link in an object's metadata to the object that owns it, such as a Pod's ReplicaSet.",
+    "definedIn": "deployments-and-replicasets"
+  },
+  {
     "term": "Pod",
     "aliases": [
       "Pods",
@@ -379,6 +407,12 @@
     ],
     "definition": "A one-word summary of a Pod's life: Pending, Running, Succeeded, Failed or Unknown.",
     "definedIn": "pod-lifecycle"
+  },
+  {
+    "term": "pod-template-hash",
+    "aliases": [],
+    "definition": "A label the Deployment adds to each ReplicaSet and its Pods, made from a hash of the Pod template.",
+    "definedIn": "deployments-and-replicasets"
   },
   {
     "term": "port forwarding",
@@ -407,12 +441,53 @@
     "definedIn": "containers-and-images"
   },
   {
+    "term": "replicas",
+    "aliases": [
+      "replica"
+    ],
+    "definition": "The number of identical Pods a Deployment or ReplicaSet should keep running.",
+    "definedIn": "deployments-and-replicasets"
+  },
+  {
+    "term": "ReplicaSet",
+    "aliases": [
+      "ReplicaSets"
+    ],
+    "definition": "An object that keeps a set number of identical Pods running. Deployments create and manage them.",
+    "definedIn": "deployments-and-replicasets"
+  },
+  {
     "term": "restart policy",
     "aliases": [
       "restartPolicy"
     ],
     "definition": "A Pod setting, Always, OnFailure or Never, that decides when the kubelet restarts its containers.",
     "definedIn": "pod-lifecycle"
+  },
+  {
+    "term": "revision",
+    "aliases": [
+      "revisions"
+    ],
+    "definition": "One version of a Deployment's Pod template, kept in a ReplicaSet so you can roll back to it.",
+    "definedIn": "rolling-updates-and-rollbacks"
+  },
+  {
+    "term": "rollback",
+    "aliases": [
+      "rollout undo"
+    ],
+    "definition": "Returning a Deployment to an earlier revision's Pod template with kubectl rollout undo.",
+    "definedIn": "rolling-updates-and-rollbacks"
+  },
+  {
+    "term": "rolling update",
+    "aliases": [
+      "rollout",
+      "rollouts"
+    ],
+    "definition": "Replacing a Deployment's Pods with new ones gradually, by scaling a new ReplicaSet up and the old one down.",
+    "definedIn": "rolling-updates-and-rollbacks"
   },
   {
     "term": "scheduler",

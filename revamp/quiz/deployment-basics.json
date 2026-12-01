@@ -1,0 +1,283 @@
+[
+ {
+  "id": "db-01",
+  "topic": "deployment-basics",
+  "lesson": "deployments-and-replicasets",
+  "type": "single-choice",
+  "prompt": "Why does the café run its API through a Deployment rather than a bare Pod?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Pods can't run Node.js"
+   },
+   {
+    "id": "b",
+    "text": "A Deployment keeps the chosen number of Pods running and replaces lost ones"
+   },
+   {
+    "id": "c",
+    "text": "Deployments are faster"
+   },
+   {
+    "id": "d",
+    "text": "Bare Pods can't have labels"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A bare Pod has nobody to bring it back; the Deployment's ReplicaSet does."
+ },
+ {
+  "id": "db-02",
+  "topic": "deployment-basics",
+  "lesson": "deployments-and-replicasets",
+  "type": "single-choice",
+  "prompt": "A Deployment's template labels don't match its selector. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is created but runs no Pods"
+   },
+   {
+    "id": "b",
+    "text": "The API server refuses it: selector does not match template labels"
+   },
+   {
+    "id": "c",
+    "text": "Kubernetes fixes the labels"
+   },
+   {
+    "id": "d",
+    "text": "The Pods get both labels"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The API server checks that the selector matches the template's labels."
+ },
+ {
+  "id": "db-03",
+  "topic": "deployment-basics",
+  "lesson": "deployments-and-replicasets",
+  "type": "ordering",
+  "prompt": "Put the chain in order, from what you apply to what runs.",
+  "items": [
+   {
+    "id": "a",
+    "text": "Deployment"
+   },
+   {
+    "id": "b",
+    "text": "ReplicaSet"
+   },
+   {
+    "id": "c",
+    "text": "Pods"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "The Deployment manages a ReplicaSet, which creates the Pods."
+ },
+ {
+  "id": "db-04",
+  "topic": "deployment-basics",
+  "lesson": "deployments-and-replicasets",
+  "type": "single-choice",
+  "prompt": "You run kubectl scale --replicas=5, but the file says replicas: 3. What does the next kubectl apply do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Keeps 5"
+   },
+   {
+    "id": "b",
+    "text": "Sets it back to 3"
+   },
+   {
+    "id": "c",
+    "text": "Fails with a conflict"
+   },
+   {
+    "id": "d",
+    "text": "Sets 8"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Keep the file as the truth; scale is for quick experiments."
+ },
+ {
+  "id": "db-05",
+  "topic": "deployment-basics",
+  "lesson": "deployments-and-replicasets",
+  "type": "single-choice",
+  "prompt": "Can you change a Deployment's selector after creating it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, any time"
+   },
+   {
+    "id": "b",
+    "text": "No: the API server says the field is immutable"
+   },
+   {
+    "id": "c",
+    "text": "Only with kubectl scale"
+   },
+   {
+    "id": "d",
+    "text": "Only in the default namespace"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Choose the selector once; to change it, delete and recreate the Deployment."
+ },
+ {
+  "id": "db-06",
+  "topic": "deployment-basics",
+  "lesson": "rolling-updates-and-rollbacks",
+  "type": "single-choice",
+  "prompt": "Which change starts a rollout?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Changing replicas from 3 to 4"
+   },
+   {
+    "id": "b",
+    "text": "Changing the container image in the Pod template"
+   },
+   {
+    "id": "c",
+    "text": "Adding an annotation to the Deployment"
+   },
+   {
+    "id": "d",
+    "text": "Running kubectl get"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A rollout happens if and only if .spec.template changes."
+ },
+ {
+  "id": "db-07",
+  "topic": "deployment-basics",
+  "lesson": "rolling-updates-and-rollbacks",
+  "type": "single-choice",
+  "prompt": "With 3 replicas and the default maxSurge and maxUnavailable (25% each), what does a rolling update keep?",
+  "options": [
+   {
+    "id": "a",
+    "text": "At least 2 available, at most 3"
+   },
+   {
+    "id": "b",
+    "text": "At least 3 available, at most 4"
+   },
+   {
+    "id": "c",
+    "text": "Exactly 3 at all times"
+   },
+   {
+    "id": "d",
+    "text": "At most 6"
+   }
+  ],
+  "answer": "b",
+  "explanation": "25% surge rounds up to 1; 25% unavailable rounds down to 0."
+ },
+ {
+  "id": "db-08",
+  "topic": "deployment-basics",
+  "lesson": "rolling-updates-and-rollbacks",
+  "type": "single-choice",
+  "prompt": "You roll out an image tag that doesn't exist. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "All Pods stop"
+   },
+   {
+    "id": "b",
+    "text": "The rollout stalls; one new Pod is in ImagePullBackOff and the old Pods keep serving"
+   },
+   {
+    "id": "c",
+    "text": "Kubernetes rolls back automatically"
+   },
+   {
+    "id": "d",
+    "text": "The Deployment is deleted"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The controller stops scaling up the new ReplicaSet; after the progress deadline it reports failure but doesn't undo."
+ },
+ {
+  "id": "db-09",
+  "topic": "deployment-basics",
+  "lesson": "rolling-updates-and-rollbacks",
+  "type": "single-choice",
+  "prompt": "What does kubectl rollout undo restore?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The whole Deployment including replicas"
+   },
+   {
+    "id": "b",
+    "text": "Only the previous Pod template"
+   },
+   {
+    "id": "c",
+    "text": "Your YAML file in Git"
+   },
+   {
+    "id": "d",
+    "text": "The cluster from a backup"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A revision is the Pod template; fix the file too, or the next apply repeats the mistake."
+ },
+ {
+  "id": "db-10",
+  "topic": "deployment-basics",
+  "lesson": "rolling-updates-and-rollbacks",
+  "type": "fill-blank",
+  "prompt": "The annotation kubernetes.io/___ is shown as CHANGE-CAUSE in kubectl rollout history.",
+  "answer": [
+   "change-cause"
+  ],
+  "explanation": "It is copied to the revision when the rollout starts."
+ },
+ {
+  "id": "db-11",
+  "topic": "deployment-basics",
+  "lesson": "rolling-updates-and-rollbacks",
+  "type": "single-choice",
+  "prompt": "Which strategy deletes all old Pods before creating new ones?",
+  "options": [
+   {
+    "id": "a",
+    "text": "RollingUpdate"
+   },
+   {
+    "id": "b",
+    "text": "Recreate"
+   },
+   {
+    "id": "c",
+    "text": "Canary"
+   },
+   {
+    "id": "d",
+    "text": "BlueGreen"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Recreate causes a short outage but never runs two versions at once."
+ }
+]

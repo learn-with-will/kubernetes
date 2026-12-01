@@ -63,7 +63,7 @@ _Keeping copies of the API running, and changing versions without stopping it._
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
 | 6.1 | **Deployments** | `deployments-and-replicasets` | How-to | Deployment → ReplicaSet → Pods (stepped diagram); the café API with 3 replicas; self-healing; kubectl scale; owner references. | L7 `deployments-and-replicasets` | ✅ |
-| 6.2 | **Rolling updates and rollbacks** | `rolling-updates-and-rollbacks` | How-to | Changing the image; RollingUpdate vs Recreate; maxSurge/maxUnavailable (stepped diagram); rollout status, history, undo; a bad tag stuck mid-rollout. | L15 `rolling-updates-and-rollbacks` | ⬜ |
+| 6.2 | **Rolling updates and rollbacks** | `rolling-updates-and-rollbacks` | How-to | Changing the image; RollingUpdate vs Recreate; maxSurge/maxUnavailable (stepped diagram); rollout status, history, undo; a bad tag stuck mid-rollout. | L15 `rolling-updates-and-rollbacks` | ✅ |
 
 ### 7. Services
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 16 written.
+**64 lessons**, 17 written.
