@@ -106,10 +106,10 @@ _CPU and memory: what Pods ask for, what they may use, and what happens when a n
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 10.1 | **Requests and limits** | `requests-and-limits` | Concept | CPU and memory units; requests for scheduling, limits as the ceiling; throttling vs OOM kill; in-place resize (stable since 1.35). | L13 `resource-management` | ⬜ |
-| 10.2 | **QoS classes and eviction** | `qos-and-eviction` | Concept | Guaranteed, Burstable, BestEffort; which Pods go first when a node runs short; eviction vs OOM kill. | L13 `resource-management` | ⬜ |
-| 10.3 | **Quotas and defaults** | `quotas-and-defaults` | How-to | A LimitRange with defaults for cafe, a ResourceQuota with caps; what someone over the quota sees. | L13 `resource-management` | ⬜ |
-| 10.4 | **A container that keeps restarting** | `container-keeps-restarting` | Fix it | OOMKilled and exit code 137, a liveness probe failing under load, CrashLoopBackOff; describe Last State, logs --previous, events. | *(new)* | ⬜ |
+| 10.1 | **Requests and limits** | `requests-and-limits` | Concept | CPU and memory units; requests for scheduling, limits as the ceiling; throttling vs OOM kill; in-place resize (stable since 1.35). | L13 `resource-management` | ✅ |
+| 10.2 | **QoS classes and eviction** | `qos-and-eviction` | Concept | Guaranteed, Burstable, BestEffort; which Pods go first when a node runs short; eviction vs OOM kill. | L13 `resource-management` | ✅ |
+| 10.3 | **Quotas and defaults** | `quotas-and-defaults` | How-to | A LimitRange with defaults for cafe, a ResourceQuota with caps; what someone over the quota sees. | L13 `resource-management` | ✅ |
+| 10.4 | **A container that keeps restarting** | `container-keeps-restarting` | Fix it | OOMKilled and exit code 137, a liveness probe failing under load, CrashLoopBackOff; describe Last State, logs --previous, events. | *(new)* | ✅ |
 
 ### 11. Storage
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 27 written.
+**64 lessons**, 31 written.

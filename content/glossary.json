@@ -268,6 +268,14 @@
     "definedIn": "pod-lifecycle"
   },
   {
+    "term": "exit code",
+    "aliases": [
+      "exit code 137"
+    ],
+    "definition": "The number a process ends with. 0 means success; 137 means it was killed with SIGKILL.",
+    "definedIn": "container-keeps-restarting"
+  },
+  {
     "term": "ExternalName",
     "aliases": [],
     "definition": "A Service type that maps a cluster name to an outside DNS name, without Pods or a cluster IP.",
@@ -347,6 +355,12 @@
     ],
     "definition": "A ConfigMap or Secret with immutable: true. Its data can't change; you create a new one instead.",
     "definedIn": "configmaps"
+  },
+  {
+    "term": "in-place resize",
+    "aliases": [],
+    "definition": "Changing a running container's CPU and memory without replacing the Pod. Stable since Kubernetes 1.35.",
+    "definedIn": "requests-and-limits"
   },
   {
     "term": "JSONPath",
@@ -429,6 +443,12 @@
     "definedIn": "labels-and-selectors"
   },
   {
+    "term": "LimitRange",
+    "aliases": [],
+    "definition": "A namespace object that sets default requests and limits for containers and enforces minimums and maximums.",
+    "definedIn": "quotas-and-defaults"
+  },
+  {
     "term": "liveness probe",
     "aliases": [
       "livenessProbe"
@@ -463,6 +483,15 @@
     "definedIn": "rolling-updates-and-rollbacks"
   },
   {
+    "term": "millicore",
+    "aliases": [
+      "millicpu",
+      "millicores"
+    ],
+    "definition": "A thousandth of a CPU core, written with m: 100m is a tenth of a core.",
+    "definedIn": "requests-and-limits"
+  },
+  {
     "term": "minikube",
     "aliases": [],
     "definition": "A tool that runs a local Kubernetes cluster in a VM or container, with one or more nodes.",
@@ -494,6 +523,12 @@
     "definedIn": "kubernetes"
   },
   {
+    "term": "node-pressure eviction",
+    "aliases": [],
+    "definition": "The kubelet failing Pods to reclaim memory or disk when its node crosses a threshold.",
+    "definedIn": "qos-and-eviction"
+  },
+  {
     "term": "NodePort",
     "aliases": [],
     "definition": "A Service type that also opens a port, by default from 30000-32767, on every node.",
@@ -506,6 +541,15 @@
     ],
     "definition": "The Open Container Initiative, whose image format lets images built by any tool run on any compatible runtime.",
     "definedIn": "containers-and-images"
+  },
+  {
+    "term": "OOM kill",
+    "aliases": [
+      "OOMKilled",
+      "out of memory"
+    ],
+    "definition": "The kernel killing a process for using too much memory. Shown as reason OOMKilled, exit code 137.",
+    "definedIn": "requests-and-limits"
   },
   {
     "term": "owner reference",
@@ -573,6 +617,17 @@
     "definedIn": "service-discovery"
   },
   {
+    "term": "QoS class",
+    "aliases": [
+      "Quality of Service",
+      "Guaranteed",
+      "Burstable",
+      "BestEffort"
+    ],
+    "definition": "Guaranteed, Burstable or BestEffort, derived from a Pod's requests and limits. A guide to which Pods go first under pressure.",
+    "definedIn": "qos-and-eviction"
+  },
+  {
     "term": "readiness probe",
     "aliases": [
       "readinessProbe"
@@ -612,6 +667,30 @@
     ],
     "definition": "An object that keeps a set number of identical Pods running. Deployments create and manage them.",
     "definedIn": "deployments-and-replicasets"
+  },
+  {
+    "term": "resource limit",
+    "aliases": [
+      "resource limits"
+    ],
+    "definition": "The most CPU or memory a container may use. CPU over the limit is throttled; memory over it can be OOM-killed.",
+    "definedIn": "requests-and-limits"
+  },
+  {
+    "term": "resource request",
+    "aliases": [
+      "resource requests"
+    ],
+    "definition": "The CPU or memory a container reserves. The scheduler only places Pods where their requests fit.",
+    "definedIn": "requests-and-limits"
+  },
+  {
+    "term": "ResourceQuota",
+    "aliases": [
+      "quota"
+    ],
+    "definition": "A namespace object that caps the total requests, limits or object counts in that namespace.",
+    "definedIn": "quotas-and-defaults"
   },
   {
     "term": "restart policy",

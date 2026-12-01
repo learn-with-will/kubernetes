@@ -2736,5 +2736,320 @@
     ],
     "answer": "b",
     "explanation": "Late requests could otherwise reach a Pod that already stopped accepting connections."
+  },
+  {
+    "id": "cr-01",
+    "topic": "compute-resources",
+    "lesson": "requests-and-limits",
+    "type": "single-choice",
+    "prompt": "What does cpu: 100m mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "100 megabytes"
+      },
+      {
+        "id": "b",
+        "text": "A tenth of a CPU core"
+      },
+      {
+        "id": "c",
+        "text": "100 cores"
+      },
+      {
+        "id": "d",
+        "text": "100 milliseconds per request"
+      }
+    ],
+    "answer": "b",
+    "explanation": "One CPU unit is one core; m means milli."
+  },
+  {
+    "id": "cr-02",
+    "topic": "compute-resources",
+    "lesson": "requests-and-limits",
+    "type": "single-choice",
+    "prompt": "A container sets memory: 400m. What does it ask for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "400 mebibytes"
+      },
+      {
+        "id": "b",
+        "text": "400 megabytes"
+      },
+      {
+        "id": "c",
+        "text": "0.4 bytes; the API server only warns"
+      },
+      {
+        "id": "d",
+        "text": "400 millicores"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Lowercase m means milli. You almost certainly meant 400Mi."
+  },
+  {
+    "id": "cr-03",
+    "topic": "compute-resources",
+    "lesson": "requests-and-limits",
+    "type": "single-choice",
+    "prompt": "What does the scheduler use to decide whether a Pod fits on a node?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Pod's limits"
+      },
+      {
+        "id": "b",
+        "text": "The Pod's requests, added to those already on the node"
+      },
+      {
+        "id": "c",
+        "text": "The node's current actual usage"
+      },
+      {
+        "id": "d",
+        "text": "The image size"
+      }
+    ],
+    "answer": "b",
+    "explanation": "It refuses a Pod when requests don't fit, even on an idle node."
+  },
+  {
+    "id": "cr-04",
+    "topic": "compute-resources",
+    "lesson": "requests-and-limits",
+    "type": "match-pair",
+    "prompt": "Match what happens when a container goes over its limit.",
+    "pairs": [
+      {
+        "left": "CPU limit",
+        "right": "The container is throttled (slowed down)"
+      },
+      {
+        "left": "Memory limit",
+        "right": "The container may be OOM-killed"
+      }
+    ],
+    "explanation": "Memory limits are enforced reactively, when the kernel detects memory pressure."
+  },
+  {
+    "id": "cr-05",
+    "topic": "compute-resources",
+    "lesson": "qos-and-eviction",
+    "type": "single-choice",
+    "prompt": "A Pod's only container sets limits of 500m CPU and 512Mi memory, and no requests. What is its QoS class?",
+    "options": [
+      {
+        "id": "a",
+        "text": "BestEffort"
+      },
+      {
+        "id": "b",
+        "text": "Burstable"
+      },
+      {
+        "id": "c",
+        "text": "Guaranteed"
+      },
+      {
+        "id": "d",
+        "text": "None"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The limits are copied into the requests, so requests equal limits."
+  },
+  {
+    "id": "cr-06",
+    "topic": "compute-resources",
+    "lesson": "qos-and-eviction",
+    "type": "single-choice",
+    "prompt": "Under memory pressure, which Pods does the kubelet evict first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The oldest Pods"
+      },
+      {
+        "id": "b",
+        "text": "Pods whose usage exceeds their requests, by priority and by how far over they are"
+      },
+      {
+        "id": "c",
+        "text": "Guaranteed Pods"
+      },
+      {
+        "id": "d",
+        "text": "Pods in kube-system"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Guaranteed Pods and Pods within their requests go last."
+  },
+  {
+    "id": "cr-07",
+    "topic": "compute-resources",
+    "lesson": "qos-and-eviction",
+    "type": "single-choice",
+    "prompt": "How does an OOM kill differ from a node-pressure eviction?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are the same"
+      },
+      {
+        "id": "b",
+        "text": "An OOM kill stops one container, which is restarted; an eviction fails the whole Pod"
+      },
+      {
+        "id": "c",
+        "text": "An eviction only restarts the container"
+      },
+      {
+        "id": "d",
+        "text": "An OOM kill deletes the Deployment"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An evicted Pod's controller creates a replacement Pod."
+  },
+  {
+    "id": "cr-08",
+    "topic": "compute-resources",
+    "lesson": "quotas-and-defaults",
+    "type": "single-choice",
+    "prompt": "A Pod with no resources is created in a namespace with a LimitRange that has defaultRequest and default. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is refused"
+      },
+      {
+        "id": "b",
+        "text": "It gets the default requests and limits"
+      },
+      {
+        "id": "c",
+        "text": "It becomes BestEffort"
+      },
+      {
+        "id": "d",
+        "text": "Nothing; LimitRanges only apply to Deployments"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Defaults are applied first; then min/max constraints are checked."
+  },
+  {
+    "id": "cr-09",
+    "topic": "compute-resources",
+    "lesson": "quotas-and-defaults",
+    "type": "single-choice",
+    "prompt": "You add a LimitRange to a namespace. What happens to Pods already running there?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are restarted with the new limits"
+      },
+      {
+        "id": "b",
+        "text": "Nothing; LimitRanges are checked only at admission"
+      },
+      {
+        "id": "c",
+        "text": "They are evicted"
+      },
+      {
+        "id": "d",
+        "text": "They get the new defaults live"
+      }
+    ],
+    "answer": "b",
+    "explanation": "LimitRange validations occur only at Pod admission."
+  },
+  {
+    "id": "cr-10",
+    "topic": "compute-resources",
+    "lesson": "quotas-and-defaults",
+    "type": "single-choice",
+    "prompt": "The API is scaled past the namespace's pod quota. Where do you see the error?",
+    "options": [
+      {
+        "id": "a",
+        "text": "kubectl apply fails"
+      },
+      {
+        "id": "b",
+        "text": "On the Deployment as ReplicaFailure/FailedCreate, and in events"
+      },
+      {
+        "id": "c",
+        "text": "Nowhere"
+      },
+      {
+        "id": "d",
+        "text": "In the container logs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Pods are created by the ReplicaSet controller, so that's where quota refuses them."
+  },
+  {
+    "id": "cr-11",
+    "topic": "compute-resources",
+    "lesson": "container-keeps-restarting",
+    "type": "single-choice",
+    "prompt": "describe shows Last State: Terminated, Reason: OOMKilled, Exit Code: 137. What happened?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The liveness probe failed"
+      },
+      {
+        "id": "b",
+        "text": "The container used more memory than its limit and was killed"
+      },
+      {
+        "id": "c",
+        "text": "The image is missing"
+      },
+      {
+        "id": "d",
+        "text": "The node was drained"
+      }
+    ],
+    "answer": "b",
+    "explanation": "137 = killed by SIGKILL. Raise the limit or fix the leak."
+  },
+  {
+    "id": "cr-12",
+    "topic": "compute-resources",
+    "lesson": "container-keeps-restarting",
+    "type": "single-choice",
+    "prompt": "Events show 'Liveness probe failed' under load, and the API isn't stuck. What is a sensible fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove the readiness probe"
+      },
+      {
+        "id": "b",
+        "text": "Give liveness more room: longer timeoutSeconds, higher failureThreshold, a cheap /health"
+      },
+      {
+        "id": "c",
+        "text": "Point liveness at /ready"
+      },
+      {
+        "id": "d",
+        "text": "Lower the memory limit"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A liveness probe that fails because the app is busy causes needless restarts."
   }
 ]

@@ -1,0 +1,81 @@
+[
+ {
+  "term": "resource request",
+  "aliases": [
+   "resource requests"
+  ],
+  "definition": "The CPU or memory a container reserves. The scheduler only places Pods where their requests fit.",
+  "definedIn": "requests-and-limits"
+ },
+ {
+  "term": "resource limit",
+  "aliases": [
+   "resource limits"
+  ],
+  "definition": "The most CPU or memory a container may use. CPU over the limit is throttled; memory over it can be OOM-killed.",
+  "definedIn": "requests-and-limits"
+ },
+ {
+  "term": "millicore",
+  "aliases": [
+   "millicpu",
+   "millicores"
+  ],
+  "definition": "A thousandth of a CPU core, written with m: 100m is a tenth of a core.",
+  "definedIn": "requests-and-limits"
+ },
+ {
+  "term": "OOM kill",
+  "aliases": [
+   "OOMKilled",
+   "out of memory"
+  ],
+  "definition": "The kernel killing a process for using too much memory. Shown as reason OOMKilled, exit code 137.",
+  "definedIn": "requests-and-limits"
+ },
+ {
+  "term": "in-place resize",
+  "aliases": [],
+  "definition": "Changing a running container's CPU and memory without replacing the Pod. Stable since Kubernetes 1.35.",
+  "definedIn": "requests-and-limits"
+ },
+ {
+  "term": "QoS class",
+  "aliases": [
+   "Quality of Service",
+   "Guaranteed",
+   "Burstable",
+   "BestEffort"
+  ],
+  "definition": "Guaranteed, Burstable or BestEffort, derived from a Pod's requests and limits. A guide to which Pods go first under pressure.",
+  "definedIn": "qos-and-eviction"
+ },
+ {
+  "term": "node-pressure eviction",
+  "aliases": [],
+  "definition": "The kubelet failing Pods to reclaim memory or disk when its node crosses a threshold.",
+  "definedIn": "qos-and-eviction"
+ },
+ {
+  "term": "LimitRange",
+  "aliases": [],
+  "definition": "A namespace object that sets default requests and limits for containers and enforces minimums and maximums.",
+  "definedIn": "quotas-and-defaults"
+ },
+ {
+  "term": "ResourceQuota",
+  "aliases": [
+   "quota"
+  ],
+  "definition": "A namespace object that caps the total requests, limits or object counts in that namespace.",
+  "definedIn": "quotas-and-defaults"
+ },
+ {
+  "term": "exit code",
+  "aliases": [
+   "exit code 137"
+  ],
+  "definition": "The number a process ends with. 0 means success; 137 means it was killed with SIGKILL.",
+  "definedIn": "container-keeps-restarting"
+ }
+]
