@@ -153,11 +153,11 @@ _Who may do what in the cluster, what Pods may do, and which Pods may talk to wh
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 14.1 | **Authentication and kubeconfig** | `authentication-and-kubeconfig` | Concept | The kubeconfig file and switching contexts safely; certificates, tokens, OIDC; service accounts and their tokens. | L5 `kubectl-and-clusters`, L17 `rbac-and-security` | ⬜ |
-| 14.2 | **RBAC** | `rbac` | How-to | Role, ClusterRole, RoleBinding, ClusterRoleBinding; read-only access for the kitchen team; a service account for the report job; kubectl auth can-i. | L17 `rbac-and-security` | ⬜ |
-| 14.3 | **Pod security** | `pod-security` | How-to | securityContext for the café API; Pod Security Standards and the restricted label; PodSecurityPolicy removed in 1.25. | L22 `network-policies-and-pod-security` | ⬜ |
-| 14.4 | **Network policies** | `network-policies` | How-to | Default allow; default-deny, then web → API → database; DNS egress; enforcement depends on the network plugin (kind since v0.24). | L22 `network-policies-and-pod-security` | ⬜ |
-| 14.5 | **Admission control** | `admission-control` | Concept | What happens after authorization (stepped diagram); built-in admission; ValidatingAdmissionPolicy with CEL (stable since 1.30); webhooks and policy engines. | *(new)* | ⬜ |
+| 14.1 | **Authentication and kubeconfig** | `authentication-and-kubeconfig` | Concept | The kubeconfig file and switching contexts safely; certificates, tokens, OIDC; service accounts and their tokens. | L5 `kubectl-and-clusters`, L17 `rbac-and-security` | ✅ |
+| 14.2 | **RBAC** | `rbac` | How-to | Role, ClusterRole, RoleBinding, ClusterRoleBinding; read-only access for the kitchen team; a service account for the report job; kubectl auth can-i. | L17 `rbac-and-security` | ✅ |
+| 14.3 | **Pod security** | `pod-security` | How-to | securityContext for the café API; Pod Security Standards and the restricted label; PodSecurityPolicy removed in 1.25. | L22 `network-policies-and-pod-security` | ✅ |
+| 14.4 | **Network policies** | `network-policies` | How-to | Default allow; default-deny, then web → API → database; DNS egress; enforcement depends on the network plugin (kind since v0.24). | L22 `network-policies-and-pod-security` | ✅ |
+| 14.5 | **Admission control** | `admission-control` | Concept | What happens after authorization (stepped diagram); built-in admission; ValidatingAdmissionPolicy with CEL (stable since 1.30); webhooks and policy engines. | *(new)* | ✅ |
 
 ### 15. Scheduling
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 42 written.
+**64 lessons**, 47 written.

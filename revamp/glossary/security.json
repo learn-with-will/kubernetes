@@ -1,0 +1,110 @@
+[
+ {
+  "term": "kubeconfig",
+  "aliases": [
+   "kubeconfig file"
+  ],
+  "definition": "The file kubectl reads to find clusters, users and contexts. By default config in the .kube folder.",
+  "definedIn": "authentication-and-kubeconfig"
+ },
+ {
+  "term": "current context",
+  "aliases": [],
+  "definition": "The kubeconfig context kubectl uses unless told otherwise.",
+  "definedIn": "authentication-and-kubeconfig"
+ },
+ {
+  "term": "service account",
+  "aliases": [
+   "service accounts",
+   "ServiceAccount"
+  ],
+  "definition": "A namespaced identity for programs in Pods, managed by Kubernetes. Pods get short-lived tokens for it.",
+  "definedIn": "authentication-and-kubeconfig"
+ },
+ {
+  "term": "RBAC",
+  "aliases": [
+   "role-based access control"
+  ],
+  "definition": "Kubernetes's permission system: roles list allowed verbs on resources, bindings give roles to subjects.",
+  "definedIn": "rbac"
+ },
+ {
+  "term": "Role",
+  "aliases": [
+   "ClusterRole"
+  ],
+  "definition": "A list of permissions; a Role applies in one namespace, a ClusterRole cluster-wide.",
+  "definedIn": "rbac"
+ },
+ {
+  "term": "RoleBinding",
+  "aliases": [
+   "ClusterRoleBinding"
+  ],
+  "definition": "Gives a role to users, groups or service accounts, in one namespace or cluster-wide.",
+  "definedIn": "rbac"
+ },
+ {
+  "term": "least privilege",
+  "aliases": [],
+  "definition": "Giving people and programs only the permissions they need.",
+  "definedIn": "rbac"
+ },
+ {
+  "term": "securityContext",
+  "aliases": [
+   "security context"
+  ],
+  "definition": "Pod and container settings for user, privileges, capabilities, seccomp and file system access.",
+  "definedIn": "pod-security"
+ },
+ {
+  "term": "Pod Security Standards",
+  "aliases": [
+   "Privileged",
+   "Baseline",
+   "Restricted"
+  ],
+  "definition": "Three levels of Pod hardening: Privileged, Baseline and Restricted.",
+  "definedIn": "pod-security"
+ },
+ {
+  "term": "Pod Security admission",
+  "aliases": [],
+  "definition": "The built-in admission controller that applies Pod Security Standards per namespace, in enforce, audit or warn mode.",
+  "definedIn": "pod-security"
+ },
+ {
+  "term": "NetworkPolicy",
+  "aliases": [
+   "network policy",
+   "network policies"
+  ],
+  "definition": "An object that controls which connections may reach or leave the Pods it selects.",
+  "definedIn": "network-policies"
+ },
+ {
+  "term": "admission controller",
+  "aliases": [
+   "admission control"
+  ],
+  "definition": "Code in the API server that may change or reject a write request after authorization, before it is stored.",
+  "definedIn": "admission-control"
+ },
+ {
+  "term": "ValidatingAdmissionPolicy",
+  "aliases": [],
+  "definition": "A rule written in CEL that the API server checks on matching requests; applied by a binding.",
+  "definedIn": "admission-control"
+ },
+ {
+  "term": "CEL",
+  "aliases": [
+   "Common Expression Language"
+  ],
+  "definition": "A small expression language used for rules in Kubernetes, such as admission policies.",
+  "definedIn": "admission-control"
+ }
+]

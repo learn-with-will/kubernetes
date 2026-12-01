@@ -17,6 +17,14 @@
     "definedIn": "jobs"
   },
   {
+    "term": "admission controller",
+    "aliases": [
+      "admission control"
+    ],
+    "definition": "Code in the API server that may change or reject a write request after authorization, before it is stored.",
+    "definedIn": "admission-control"
+  },
+  {
     "term": "annotation",
     "aliases": [
       "annotations"
@@ -72,6 +80,14 @@
     "aliases": [],
     "definition": "One failure spreading to healthy parts, such as liveness probes restarting every API Pod during a database outage.",
     "definedIn": "probe-design"
+  },
+  {
+    "term": "CEL",
+    "aliases": [
+      "Common Expression Language"
+    ],
+    "definition": "A small expression language used for rules in Kubernetes, such as admission policies.",
+    "definedIn": "admission-control"
   },
   {
     "term": "cloud controller manager",
@@ -226,6 +242,12 @@
     ],
     "definition": "A workload that creates Jobs on a cron schedule.",
     "definedIn": "cronjobs"
+  },
+  {
+    "term": "current context",
+    "aliases": [],
+    "definition": "The kubeconfig context kubectl uses unless told otherwise.",
+    "definedIn": "authentication-and-kubeconfig"
   },
   {
     "term": "current state",
@@ -533,6 +555,14 @@
     "definedIn": "kubectl"
   },
   {
+    "term": "kubeconfig",
+    "aliases": [
+      "kubeconfig file"
+    ],
+    "definition": "The file kubectl reads to find clusters, users and contexts. By default config in the .kube folder.",
+    "definedIn": "authentication-and-kubeconfig"
+  },
+  {
     "term": "kubectl",
     "aliases": [],
     "definition": "Kubernetes's command-line tool. It sends requests to the API server.",
@@ -601,6 +631,12 @@
     ],
     "definition": "A query that matches objects by their labels, such as app=cafe-api or tier in (frontend,backend).",
     "definedIn": "labels-and-selectors"
+  },
+  {
+    "term": "least privilege",
+    "aliases": [],
+    "definition": "Giving people and programs only the permissions they need.",
+    "definedIn": "rbac"
   },
   {
     "term": "LimitRange",
@@ -680,6 +716,15 @@
     ],
     "definition": "An add-on that gives every Pod an address and lets Pods talk to each other.",
     "definedIn": "nodes"
+  },
+  {
+    "term": "NetworkPolicy",
+    "aliases": [
+      "network policy",
+      "network policies"
+    ],
+    "definition": "An object that controls which connections may reach or leave the Pods it selects.",
+    "definedIn": "network-policies"
   },
   {
     "term": "node",
@@ -777,6 +822,22 @@
     "definedIn": "pod-lifecycle"
   },
   {
+    "term": "Pod Security admission",
+    "aliases": [],
+    "definition": "The built-in admission controller that applies Pod Security Standards per namespace, in enforce, audit or warn mode.",
+    "definedIn": "pod-security"
+  },
+  {
+    "term": "Pod Security Standards",
+    "aliases": [
+      "Privileged",
+      "Baseline",
+      "Restricted"
+    ],
+    "definition": "Three levels of Pod hardening: Privileged, Baseline and Restricted.",
+    "definedIn": "pod-security"
+  },
+  {
     "term": "Pod volume",
     "aliases": [
       "Pod volumes"
@@ -834,6 +895,14 @@
     ],
     "definition": "Guaranteed, Burstable or BestEffort, derived from a Pod's requests and limits. A guide to which Pods go first under pressure.",
     "definedIn": "qos-and-eviction"
+  },
+  {
+    "term": "RBAC",
+    "aliases": [
+      "role-based access control"
+    ],
+    "definition": "Kubernetes's permission system: roles list allowed verbs on resources, bindings give roles to subjects.",
+    "definedIn": "rbac"
   },
   {
     "term": "readiness probe",
@@ -925,6 +994,22 @@
     "definedIn": "rolling-updates-and-rollbacks"
   },
   {
+    "term": "Role",
+    "aliases": [
+      "ClusterRole"
+    ],
+    "definition": "A list of permissions; a Role applies in one namespace, a ClusterRole cluster-wide.",
+    "definedIn": "rbac"
+  },
+  {
+    "term": "RoleBinding",
+    "aliases": [
+      "ClusterRoleBinding"
+    ],
+    "definition": "Gives a role to users, groups or service accounts, in one namespace or cluster-wide.",
+    "definedIn": "rbac"
+  },
+  {
     "term": "rollback",
     "aliases": [
       "rollout undo"
@@ -970,6 +1055,23 @@
     "aliases": [],
     "definition": "A field that takes one key from a Secret and sets it as one environment variable.",
     "definedIn": "secrets"
+  },
+  {
+    "term": "securityContext",
+    "aliases": [
+      "security context"
+    ],
+    "definition": "Pod and container settings for user, privileges, capabilities, seccomp and file system access.",
+    "definedIn": "pod-security"
+  },
+  {
+    "term": "service account",
+    "aliases": [
+      "service accounts",
+      "ServiceAccount"
+    ],
+    "definition": "A namespaced identity for programs in Pods, managed by Kubernetes. Pods get short-lived tokens for it.",
+    "definedIn": "authentication-and-kubeconfig"
   },
   {
     "term": "sidecar container",
@@ -1057,6 +1159,12 @@
     "aliases": [],
     "definition": "Deletes a finished Job and its Pods after this many seconds.",
     "definedIn": "jobs"
+  },
+  {
+    "term": "ValidatingAdmissionPolicy",
+    "aliases": [],
+    "definition": "A rule written in CEL that the API server checks on matching requests; applied by a binding.",
+    "definedIn": "admission-control"
   },
   {
     "term": "version skew",

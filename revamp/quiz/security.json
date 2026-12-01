@@ -1,0 +1,367 @@
+[
+ {
+  "id": "se-01",
+  "topic": "security",
+  "lesson": "authentication-and-kubeconfig",
+  "type": "single-choice",
+  "prompt": "Which cluster does kubectl talk to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The one it used last time"
+   },
+   {
+    "id": "b",
+    "text": "The cluster of the current context in the kubeconfig"
+   },
+   {
+    "id": "c",
+    "text": "Always the local one"
+   },
+   {
+    "id": "d",
+    "text": "The first one in the file"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Check with kubectl config get-contexts; the current one has a *."
+ },
+ {
+  "id": "se-02",
+  "topic": "security",
+  "lesson": "authentication-and-kubeconfig",
+  "type": "single-choice",
+  "prompt": "How do you add a person as a user to a Kubernetes cluster through the API?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl create user"
+   },
+   {
+    "id": "b",
+    "text": "You can't: Kubernetes has no objects for normal users; they authenticate with certificates or tokens from outside"
+   },
+   {
+    "id": "c",
+    "text": "With a ServiceAccount"
+   },
+   {
+    "id": "d",
+    "text": "With a RoleBinding"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Service accounts, by contrast, are Kubernetes objects."
+ },
+ {
+  "id": "se-03",
+  "topic": "security",
+  "lesson": "authentication-and-kubeconfig",
+  "type": "single-choice",
+  "prompt": "The café's API never calls the Kubernetes API. What should its Pods set?",
+  "options": [
+   {
+    "id": "a",
+    "text": "serviceAccountName: admin"
+   },
+   {
+    "id": "b",
+    "text": "automountServiceAccountToken: false"
+   },
+   {
+    "id": "c",
+    "text": "runAsUser: 0"
+   },
+   {
+    "id": "d",
+    "text": "hostNetwork: true"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A token nobody needs is only useful to an attacker."
+ },
+ {
+  "id": "se-04",
+  "topic": "security",
+  "lesson": "rbac",
+  "type": "single-choice",
+  "prompt": "How do you forbid the kitchen team from reading Secrets with RBAC?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Add a deny rule for secrets"
+   },
+   {
+    "id": "b",
+    "text": "Simply don't grant it: RBAC permissions are purely additive"
+   },
+   {
+    "id": "c",
+    "text": "Use a ClusterRole"
+   },
+   {
+    "id": "d",
+    "text": "Label the Secret"
+   }
+  ],
+  "answer": "b",
+  "explanation": "There are no deny rules; anything not granted is refused."
+ },
+ {
+  "id": "se-05",
+  "topic": "security",
+  "lesson": "rbac",
+  "type": "single-choice",
+  "prompt": "Which object gives a Role to the group kitchen in the cafe namespace?",
+  "options": [
+   {
+    "id": "a",
+    "text": "ClusterRole"
+   },
+   {
+    "id": "b",
+    "text": "RoleBinding"
+   },
+   {
+    "id": "c",
+    "text": "ServiceAccount"
+   },
+   {
+    "id": "d",
+    "text": "NetworkPolicy"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Subjects can be users, groups or service accounts."
+ },
+ {
+  "id": "se-06",
+  "topic": "security",
+  "lesson": "rbac",
+  "type": "single-choice",
+  "prompt": "Why doesn't the built-in view role allow reading Secrets?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Secrets are too big"
+   },
+   {
+    "id": "b",
+    "text": "Reading Secrets reveals service account credentials, a form of privilege escalation"
+   },
+   {
+    "id": "c",
+    "text": "Secrets are cluster-wide"
+   },
+   {
+    "id": "d",
+    "text": "It's a bug"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The docs explain this on the default roles."
+ },
+ {
+  "id": "se-07",
+  "topic": "security",
+  "lesson": "pod-security",
+  "type": "single-choice",
+  "prompt": "A namespace enforces restricted. You apply a Deployment without a securityContext. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is refused"
+   },
+   {
+    "id": "b",
+    "text": "It is created with a warning, but its Pods are refused"
+   },
+   {
+    "id": "c",
+    "text": "It runs normally"
+   },
+   {
+    "id": "d",
+    "text": "Its Pods are fixed automatically"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Enforce mode applies to Pods only; warn and audit also check workloads."
+ },
+ {
+  "id": "se-08",
+  "topic": "security",
+  "lesson": "pod-security",
+  "type": "multiple-choice",
+  "prompt": "Which settings does the restricted standard require? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "allowPrivilegeEscalation: false"
+   },
+   {
+    "id": "b",
+    "text": "capabilities drop ALL"
+   },
+   {
+    "id": "c",
+    "text": "runAsNonRoot: true"
+   },
+   {
+    "id": "d",
+    "text": "hostPath volumes"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "A seccomp profile (RuntimeDefault) is required too."
+ },
+ {
+  "id": "se-09",
+  "topic": "security",
+  "lesson": "network-policies",
+  "type": "single-choice",
+  "prompt": "What happens to a Pod once any NetworkPolicy with Ingress in policyTypes selects it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing changes"
+   },
+   {
+    "id": "b",
+    "text": "It is isolated for ingress: only connections some policy allows get in"
+   },
+   {
+    "id": "c",
+    "text": "It loses its IP"
+   },
+   {
+    "id": "d",
+    "text": "All traffic is blocked forever"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Policies are additive; their allowed connections are combined."
+ },
+ {
+  "id": "se-10",
+  "topic": "security",
+  "lesson": "network-policies",
+  "type": "single-choice",
+  "prompt": "You add a default-deny egress policy. What else breaks unless you allow it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl logs"
+   },
+   {
+    "id": "b",
+    "text": "DNS lookups"
+   },
+   {
+    "id": "c",
+    "text": "Readiness probes"
+   },
+   {
+    "id": "d",
+    "text": "Image pulls"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The docs warn that default-deny egress also blocks DNS."
+ },
+ {
+  "id": "se-11",
+  "topic": "security",
+  "lesson": "network-policies",
+  "type": "single-choice",
+  "prompt": "Your cluster's network plugin doesn't support NetworkPolicy. What do policies do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They block everything"
+   },
+   {
+    "id": "b",
+    "text": "They are stored and ignored"
+   },
+   {
+    "id": "c",
+    "text": "The API server refuses them"
+   },
+   {
+    "id": "d",
+    "text": "They turn into firewall rules on the node"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Test enforcement with a throwaway Pod."
+ },
+ {
+  "id": "se-12",
+  "topic": "security",
+  "lesson": "admission-control",
+  "type": "ordering",
+  "prompt": "Put the checks a write request passes in order.",
+  "items": [
+   {
+    "id": "a",
+    "text": "Authentication"
+   },
+   {
+    "id": "b",
+    "text": "Authorization (RBAC)"
+   },
+   {
+    "id": "c",
+    "text": "Mutating admission"
+   },
+   {
+    "id": "d",
+    "text": "Validating admission"
+   },
+   {
+    "id": "e",
+    "text": "Stored in etcd"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": "Reads (get, list, watch) bypass admission."
+ },
+ {
+  "id": "se-13",
+  "topic": "security",
+  "lesson": "admission-control",
+  "type": "single-choice",
+  "prompt": "You create a ValidatingAdmissionPolicy but nothing is ever denied. What is missing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A webhook server"
+   },
+   {
+    "id": "b",
+    "text": "A ValidatingAdmissionPolicyBinding"
+   },
+   {
+    "id": "c",
+    "text": "A ClusterRole"
+   },
+   {
+    "id": "d",
+    "text": "A restart of the API server"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The binding says where the policy applies and with which action."
+ }
+]
