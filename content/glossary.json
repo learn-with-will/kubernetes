@@ -1,5 +1,16 @@
 [
   {
+    "term": "access mode",
+    "aliases": [
+      "ReadWriteOnce",
+      "ReadWriteMany",
+      "ReadOnlyMany",
+      "ReadWriteOncePod"
+    ],
+    "definition": "How a volume may be mounted: ReadWriteOnce (one node), ReadOnlyMany, ReadWriteMany, ReadWriteOncePod.",
+    "definedIn": "persistent-volumes"
+  },
+  {
     "term": "annotation",
     "aliases": [
       "annotations"
@@ -225,6 +236,12 @@
     "definedIn": "manifests"
   },
   {
+    "term": "emptyDir",
+    "aliases": [],
+    "definition": "A volume that starts empty when the Pod is placed on a node and is deleted when the Pod leaves it.",
+    "definedIn": "volumes"
+  },
+  {
     "term": "encryption at rest",
     "aliases": [],
     "definition": "Encrypting data where it is stored; for Secrets, an API server setting so etcd holds them encrypted.",
@@ -316,6 +333,12 @@
     "definedIn": "nodes"
   },
   {
+    "term": "hostPath",
+    "aliases": [],
+    "definition": "A volume that mounts a file or folder from the node itself. A security risk; avoid it.",
+    "definedIn": "volumes"
+  },
+  {
     "term": "image digest",
     "aliases": [
       "digest"
@@ -361,6 +384,15 @@
     "aliases": [],
     "definition": "Changing a running container's CPU and memory without replacing the Pod. Stable since Kubernetes 1.35.",
     "definedIn": "requests-and-limits"
+  },
+  {
+    "term": "init container",
+    "aliases": [
+      "init containers",
+      "initContainers"
+    ],
+    "definition": "A container that runs to completion before the app containers start; several run in order.",
+    "definedIn": "init-and-sidecar-containers"
   },
   {
     "term": "JSONPath",
@@ -560,6 +592,24 @@
     "definedIn": "deployments-and-replicasets"
   },
   {
+    "term": "PersistentVolume",
+    "aliases": [
+      "PV",
+      "PersistentVolumes"
+    ],
+    "definition": "A piece of storage in the cluster with a lifecycle independent of any Pod.",
+    "definedIn": "persistent-volumes"
+  },
+  {
+    "term": "PersistentVolumeClaim",
+    "aliases": [
+      "PVC",
+      "claim"
+    ],
+    "definition": "A request for storage. It binds to one PersistentVolume, and Pods use the claim.",
+    "definedIn": "persistent-volumes"
+  },
+  {
     "term": "Pod",
     "aliases": [
       "Pods",
@@ -634,6 +684,14 @@
     ],
     "definition": "A probe whose failure removes the Pod from its Services' endpoints until it succeeds again.",
     "definedIn": "probes"
+  },
+  {
+    "term": "reclaim policy",
+    "aliases": [
+      "reclaimPolicy"
+    ],
+    "definition": "What happens to a volume when its claim is deleted: Delete or Retain.",
+    "definedIn": "persistent-volumes"
   },
   {
     "term": "reconciliation",
@@ -764,6 +822,15 @@
     "definedIn": "services"
   },
   {
+    "term": "sidecar container",
+    "aliases": [
+      "sidecar",
+      "sidecars"
+    ],
+    "definition": "An init container with restartPolicy: Always: it starts before the app and keeps running until after it.",
+    "definedIn": "init-and-sidecar-containers"
+  },
+  {
     "term": "SIGKILL",
     "aliases": [],
     "definition": "The signal that stops a process immediately; it can't be caught. Sent when the grace period runs out.",
@@ -790,10 +857,26 @@
     "definedIn": "probes"
   },
   {
+    "term": "StatefulSet",
+    "aliases": [
+      "StatefulSets"
+    ],
+    "definition": "A workload that gives each Pod a stable name, stable storage and ordered start-up and updates.",
+    "definedIn": "statefulsets"
+  },
+  {
     "term": "status",
     "aliases": [],
     "definition": "The part of an object that describes its current state. Kubernetes writes it.",
     "definedIn": "manifests"
+  },
+  {
+    "term": "StorageClass",
+    "aliases": [
+      "storage class"
+    ],
+    "definition": "An object naming a provisioner that creates volumes for claims on demand.",
+    "definedIn": "persistent-volumes"
   },
   {
     "term": "targetPort",
@@ -806,6 +889,20 @@
     "aliases": [],
     "definition": "How far apart component versions may be. kubectl is supported within one minor version of the API server.",
     "definedIn": "local-clusters"
+  },
+  {
+    "term": "volume",
+    "aliases": [
+      "volumes"
+    ],
+    "definition": "A folder Kubernetes provides to a Pod's containers. Its type decides where it comes from and how long it lasts.",
+    "definedIn": "volumes"
+  },
+  {
+    "term": "volumeClaimTemplates",
+    "aliases": [],
+    "definition": "The part of a StatefulSet that creates one PersistentVolumeClaim per Pod.",
+    "definedIn": "statefulsets"
   },
   {
     "term": "YAML",

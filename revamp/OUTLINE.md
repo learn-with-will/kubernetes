@@ -117,10 +117,10 @@ _Files that outlive a container, shared between containers, and the café's data
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 11.1 | **Volumes** | `volumes` | Concept | Container files vanish on restart; emptyDir, configMap and secret volumes, hostPath and why to avoid it; volumeMounts. | L11 `volumes-and-persistent-storage` | ⬜ |
-| 11.2 | **Init and sidecar containers** | `init-and-sidecar-containers` | Concept | Init containers run first; sidecar containers (restartPolicy: Always, stable since 1.33) start before and stop after the app; a log sidecar sharing an emptyDir. | L4 `pods` | ⬜ |
-| 11.3 | **Persistent volumes** | `persistent-volumes` | How-to | PV, PVC, StorageClass; dynamic provisioning on kind; access modes, reclaim policy; PostgreSQL with a claim; what survives which delete. | L11 `volumes-and-persistent-storage` | ⬜ |
-| 11.4 | **StatefulSets** | `statefulsets` | How-to | PostgreSQL as a StatefulSet: stable names, headless Service, volumeClaimTemplates, ordered start; why running databases yourself is hard. | L16 `statefulsets-and-daemonsets` | ⬜ |
+| 11.1 | **Volumes** | `volumes` | Concept | Container files vanish on restart; emptyDir, configMap and secret volumes, hostPath and why to avoid it; volumeMounts. | L11 `volumes-and-persistent-storage` | ✅ |
+| 11.2 | **Init and sidecar containers** | `init-and-sidecar-containers` | Concept | Init containers run first; sidecar containers (restartPolicy: Always, stable since 1.33) start before and stop after the app; a log sidecar sharing an emptyDir. | L4 `pods` | ✅ |
+| 11.3 | **Persistent volumes** | `persistent-volumes` | How-to | PV, PVC, StorageClass; dynamic provisioning on kind; access modes, reclaim policy; PostgreSQL with a claim; what survives which delete. | L11 `volumes-and-persistent-storage` | ✅ |
+| 11.4 | **StatefulSets** | `statefulsets` | How-to | PostgreSQL as a StatefulSet: stable names, headless Service, volumeClaimTemplates, ordered start; why running databases yourself is hard. | L16 `statefulsets-and-daemonsets` | ✅ |
 
 ### 12. Workloads
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 31 written.
+**64 lessons**, 35 written.

@@ -1,0 +1,99 @@
+[
+ {
+  "term": "volume",
+  "aliases": [
+   "volumes"
+  ],
+  "definition": "A folder Kubernetes provides to a Pod's containers. Its type decides where it comes from and how long it lasts.",
+  "definedIn": "volumes"
+ },
+ {
+  "term": "emptyDir",
+  "aliases": [],
+  "definition": "A volume that starts empty when the Pod is placed on a node and is deleted when the Pod leaves it.",
+  "definedIn": "volumes"
+ },
+ {
+  "term": "hostPath",
+  "aliases": [],
+  "definition": "A volume that mounts a file or folder from the node itself. A security risk; avoid it.",
+  "definedIn": "volumes"
+ },
+ {
+  "term": "init container",
+  "aliases": [
+   "init containers",
+   "initContainers"
+  ],
+  "definition": "A container that runs to completion before the app containers start; several run in order.",
+  "definedIn": "init-and-sidecar-containers"
+ },
+ {
+  "term": "sidecar container",
+  "aliases": [
+   "sidecar",
+   "sidecars"
+  ],
+  "definition": "An init container with restartPolicy: Always: it starts before the app and keeps running until after it.",
+  "definedIn": "init-and-sidecar-containers"
+ },
+ {
+  "term": "PersistentVolume",
+  "aliases": [
+   "PV",
+   "PersistentVolumes"
+  ],
+  "definition": "A piece of storage in the cluster with a lifecycle independent of any Pod.",
+  "definedIn": "persistent-volumes"
+ },
+ {
+  "term": "PersistentVolumeClaim",
+  "aliases": [
+   "PVC",
+   "claim"
+  ],
+  "definition": "A request for storage. It binds to one PersistentVolume, and Pods use the claim.",
+  "definedIn": "persistent-volumes"
+ },
+ {
+  "term": "StorageClass",
+  "aliases": [
+   "storage class"
+  ],
+  "definition": "An object naming a provisioner that creates volumes for claims on demand.",
+  "definedIn": "persistent-volumes"
+ },
+ {
+  "term": "access mode",
+  "aliases": [
+   "ReadWriteOnce",
+   "ReadWriteMany",
+   "ReadOnlyMany",
+   "ReadWriteOncePod"
+  ],
+  "definition": "How a volume may be mounted: ReadWriteOnce (one node), ReadOnlyMany, ReadWriteMany, ReadWriteOncePod.",
+  "definedIn": "persistent-volumes"
+ },
+ {
+  "term": "reclaim policy",
+  "aliases": [
+   "reclaimPolicy"
+  ],
+  "definition": "What happens to a volume when its claim is deleted: Delete or Retain.",
+  "definedIn": "persistent-volumes"
+ },
+ {
+  "term": "StatefulSet",
+  "aliases": [
+   "StatefulSets"
+  ],
+  "definition": "A workload that gives each Pod a stable name, stable storage and ordered start-up and updates.",
+  "definedIn": "statefulsets"
+ },
+ {
+  "term": "volumeClaimTemplates",
+  "aliases": [],
+  "definition": "The part of a StatefulSet that creates one PersistentVolumeClaim per Pod.",
+  "definedIn": "statefulsets"
+ }
+]

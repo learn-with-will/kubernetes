@@ -1,0 +1,332 @@
+[
+ {
+  "id": "st-01",
+  "topic": "storage",
+  "lesson": "volumes",
+  "type": "single-choice",
+  "prompt": "A container crashes and the kubelet restarts it. What happens to files it wrote in an emptyDir volume?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are lost"
+   },
+   {
+    "id": "b",
+    "text": "They survive: emptyDir is only deleted when the Pod leaves the node"
+   },
+   {
+    "id": "c",
+    "text": "They move to a new node"
+   },
+   {
+    "id": "d",
+    "text": "They are copied to etcd"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A container crash doesn't remove the Pod from the node."
+ },
+ {
+  "id": "st-02",
+  "topic": "storage",
+  "lesson": "volumes",
+  "type": "single-choice",
+  "prompt": "Why should the café avoid hostPath volumes?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are slow"
+   },
+   {
+    "id": "b",
+    "text": "They expose the node's files, behave differently per node, and aren't tracked"
+   },
+   {
+    "id": "c",
+    "text": "They can't be read-only"
+   },
+   {
+    "id": "d",
+    "text": "They only work on kind"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The docs say to avoid hostPath whenever you can."
+ },
+ {
+  "id": "st-03",
+  "topic": "storage",
+  "lesson": "volumes",
+  "type": "single-choice",
+  "prompt": "What does emptyDir with medium: Memory change?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing"
+   },
+   {
+    "id": "b",
+    "text": "Files live in RAM and count against the writing container's memory limit"
+   },
+   {
+    "id": "c",
+    "text": "The volume becomes persistent"
+   },
+   {
+    "id": "d",
+    "text": "It is shared between Pods"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Fast, but it can get the container OOM-killed."
+ },
+ {
+  "id": "st-04",
+  "topic": "storage",
+  "lesson": "init-and-sidecar-containers",
+  "type": "single-choice",
+  "prompt": "When do the app containers start in a Pod with two regular init containers?",
+  "options": [
+   {
+    "id": "a",
+    "text": "At the same time as the init containers"
+   },
+   {
+    "id": "b",
+    "text": "After both init containers have completed successfully, in order"
+   },
+   {
+    "id": "c",
+    "text": "After the first init container"
+   },
+   {
+    "id": "d",
+    "text": "Before the init containers"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Each init container must complete before the next starts."
+ },
+ {
+  "id": "st-05",
+  "topic": "storage",
+  "lesson": "init-and-sidecar-containers",
+  "type": "single-choice",
+  "prompt": "How do you declare a sidecar container?",
+  "options": [
+   {
+    "id": "a",
+    "text": "As a second entry in containers"
+   },
+   {
+    "id": "b",
+    "text": "In initContainers with restartPolicy: Always"
+   },
+   {
+    "id": "c",
+    "text": "With the label sidecar=true"
+   },
+   {
+    "id": "d",
+    "text": "In a separate Pod"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Sidecars start before the app and stop after it."
+ },
+ {
+  "id": "st-06",
+  "topic": "storage",
+  "lesson": "init-and-sidecar-containers",
+  "type": "fill-blank",
+  "prompt": "A Pod with two init containers, one finished, shows the status Init:___.",
+  "answer": [
+   "1/2"
+  ],
+  "explanation": "Init:N/M means N of M init containers have completed."
+ },
+ {
+  "id": "st-07",
+  "topic": "storage",
+  "lesson": "persistent-volumes",
+  "type": "match-pair",
+  "prompt": "Match each object to its role.",
+  "pairs": [
+   {
+    "left": "PersistentVolume",
+    "right": "A piece of storage with its own lifecycle"
+   },
+   {
+    "left": "PersistentVolumeClaim",
+    "right": "A request for storage by a user"
+   },
+   {
+    "left": "StorageClass",
+    "right": "Creates volumes on demand for claims"
+   }
+  ],
+  "explanation": "Claims and volumes bind one-to-one."
+ },
+ {
+  "id": "st-08",
+  "topic": "storage",
+  "lesson": "persistent-volumes",
+  "type": "single-choice",
+  "prompt": "On kind, a new claim stays Pending. Why is that normal?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kind has no storage"
+   },
+   {
+    "id": "b",
+    "text": "The standard class uses WaitForFirstConsumer: the volume is created when a Pod uses the claim"
+   },
+   {
+    "id": "c",
+    "text": "Claims are always Pending"
+   },
+   {
+    "id": "d",
+    "text": "The namespace is wrong"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The volume is then created on the node where that Pod runs."
+ },
+ {
+  "id": "st-09",
+  "topic": "storage",
+  "lesson": "persistent-volumes",
+  "type": "single-choice",
+  "prompt": "What does ReadWriteOnce mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only one Pod can use the volume"
+   },
+   {
+    "id": "b",
+    "text": "Read-write by a single node; several Pods on that node may use it"
+   },
+   {
+    "id": "c",
+    "text": "Read-only for everyone"
+   },
+   {
+    "id": "d",
+    "text": "Writable once, then read-only"
+   }
+  ],
+  "answer": "b",
+  "explanation": "ReadWriteOncePod limits it to one Pod."
+ },
+ {
+  "id": "st-10",
+  "topic": "storage",
+  "lesson": "persistent-volumes",
+  "type": "single-choice",
+  "prompt": "The claim's StorageClass has reclaimPolicy: Delete. You delete the claim. What happens to the data?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is kept"
+   },
+   {
+    "id": "b",
+    "text": "The volume and its data are deleted"
+   },
+   {
+    "id": "c",
+    "text": "It moves to another claim"
+   },
+   {
+    "id": "d",
+    "text": "It is archived"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Retain keeps the volume for manual handling."
+ },
+ {
+  "id": "st-11",
+  "topic": "storage",
+  "lesson": "statefulsets",
+  "type": "single-choice",
+  "prompt": "You delete the Pod cafe-db-0 of a StatefulSet. What does the replacement look like?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A random name and a new empty volume"
+   },
+   {
+    "id": "b",
+    "text": "Again cafe-db-0, attached to the same claim data-cafe-db-0"
+   },
+   {
+    "id": "c",
+    "text": "cafe-db-1 with a copy of the data"
+   },
+   {
+    "id": "d",
+    "text": "Nothing replaces it"
+   }
+  ],
+  "answer": "b",
+  "explanation": "StatefulSet Pods keep a sticky identity and storage."
+ },
+ {
+  "id": "st-12",
+  "topic": "storage",
+  "lesson": "statefulsets",
+  "type": "single-choice",
+  "prompt": "You scale the PostgreSQL StatefulSet to 3 replicas. What do you get?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One database replicated three times"
+   },
+   {
+    "id": "b",
+    "text": "Three separate databases, each with its own empty volume"
+   },
+   {
+    "id": "c",
+    "text": "An error"
+   },
+   {
+    "id": "d",
+    "text": "Three Pods sharing one volume"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Replication is the database's job, not Kubernetes's."
+ },
+ {
+  "id": "st-13",
+  "topic": "storage",
+  "lesson": "statefulsets",
+  "type": "single-choice",
+  "prompt": "Applying clusterIP: None to an existing ClusterIP Service fails. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Headless Services need a selector"
+   },
+   {
+    "id": "b",
+    "text": "The cluster IP may not change once set: delete and recreate the Service"
+   },
+   {
+    "id": "c",
+    "text": "Only StatefulSets may change it"
+   },
+   {
+    "id": "d",
+    "text": "None is not a valid value"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The API server answers: may not change once set."
+ }
+]
