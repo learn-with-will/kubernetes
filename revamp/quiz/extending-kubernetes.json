@@ -1,0 +1,286 @@
+[
+ {
+  "id": "ex-01",
+  "topic": "extending-kubernetes",
+  "lesson": "custom-resources",
+  "type": "single-choice",
+  "prompt": "What does a CustomResourceDefinition add to a cluster?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A new program"
+   },
+   {
+    "id": "b",
+    "text": "A new object kind in the Kubernetes API, with a schema"
+   },
+   {
+    "id": "c",
+    "text": "A new node"
+   },
+   {
+    "id": "d",
+    "text": "A new namespace"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Gateway and HTTPRoute arrived the same way."
+ },
+ {
+  "id": "ex-02",
+  "topic": "extending-kubernetes",
+  "lesson": "custom-resources",
+  "type": "single-choice",
+  "prompt": "What must a CRD's name be for kind Backup with plural backups in group cafe.example.com?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Backup"
+   },
+   {
+    "id": "b",
+    "text": "backups.cafe.example.com"
+   },
+   {
+    "id": "c",
+    "text": "cafe.example.com/Backup"
+   },
+   {
+    "id": "d",
+    "text": "backup-crd"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The name is <plural>.<group>."
+ },
+ {
+  "id": "ex-03",
+  "topic": "extending-kubernetes",
+  "lesson": "custom-resources",
+  "type": "single-choice",
+  "prompt": "A Backup sets keepDays: 365 and the schema says maximum: 90. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's stored anyway"
+   },
+   {
+    "id": "b",
+    "text": "The API server refuses it: should be less than or equal to 90"
+   },
+   {
+    "id": "c",
+    "text": "The value is cut to 90"
+   },
+   {
+    "id": "d",
+    "text": "The controller fixes it"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Custom objects are validated like built-in ones."
+ },
+ {
+  "id": "ex-04",
+  "topic": "extending-kubernetes",
+  "lesson": "custom-resources",
+  "type": "single-choice",
+  "prompt": "You create a Backup object, but no backup ever runs. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The schema is wrong"
+   },
+   {
+    "id": "b",
+    "text": "A CRD only stores data; no controller is acting on it"
+   },
+   {
+    "id": "c",
+    "text": "Backups need a Service"
+   },
+   {
+    "id": "d",
+    "text": "The namespace is wrong"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Custom resources plus a controller provide a true declarative API."
+ },
+ {
+  "id": "ex-05",
+  "topic": "extending-kubernetes",
+  "lesson": "custom-resources",
+  "type": "single-choice",
+  "prompt": "What happens to existing Backup objects when you delete the CRD?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing"
+   },
+   {
+    "id": "b",
+    "text": "They are deleted with it"
+   },
+   {
+    "id": "c",
+    "text": "They become ConfigMaps"
+   },
+   {
+    "id": "d",
+    "text": "They move to another namespace"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The server removes the API endpoint and all objects stored in it."
+ },
+ {
+  "id": "ex-06",
+  "topic": "extending-kubernetes",
+  "lesson": "operators",
+  "type": "single-choice",
+  "prompt": "What is an operator?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A person who runs kubectl"
+   },
+   {
+    "id": "b",
+    "text": "A controller for custom resources that encodes knowledge of running an app"
+   },
+   {
+    "id": "c",
+    "text": "A new kind of node"
+   },
+   {
+    "id": "d",
+    "text": "A Helm chart"
+   }
+  ],
+  "answer": "b",
+  "explanation": "It extends the cluster without changing Kubernetes's code."
+ },
+ {
+  "id": "ex-07",
+  "topic": "extending-kubernetes",
+  "lesson": "operators",
+  "type": "ordering",
+  "prompt": "Put one round of an operator's reconcile loop in order.",
+  "items": [
+   {
+    "id": "a",
+    "text": "You apply a custom object with the desired state"
+   },
+   {
+    "id": "b",
+    "text": "The operator notices the change"
+   },
+   {
+    "id": "c",
+    "text": "It compares with what exists and plans the steps"
+   },
+   {
+    "id": "d",
+    "text": "It creates or updates ordinary objects through the API server"
+   },
+   {
+    "id": "e",
+    "text": "It reports the status back on the custom object"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": "Then it keeps watching and repeats."
+ },
+ {
+  "id": "ex-08",
+  "topic": "extending-kubernetes",
+  "lesson": "operators",
+  "type": "multiple-choice",
+  "prompt": "Which tasks can a database operator automate? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Backups on a schedule"
+   },
+   {
+    "id": "b",
+    "text": "Version upgrades"
+   },
+   {
+    "id": "c",
+    "text": "Failover to a replica"
+   },
+   {
+    "id": "d",
+    "text": "Writing the café's SQL queries"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "It automates operating the database, not the app's logic."
+ },
+ {
+  "id": "ex-09",
+  "topic": "extending-kubernetes",
+  "lesson": "operators",
+  "type": "single-choice",
+  "prompt": "What should you check before installing an operator?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only its logo"
+   },
+   {
+    "id": "b",
+    "text": "Its maintenance, the permissions it requests, day-2 features, observability and how to get your data out"
+   },
+   {
+    "id": "c",
+    "text": "Nothing; operators are safe"
+   },
+   {
+    "id": "d",
+    "text": "Only its Helm chart version"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Operators often ask for cluster-wide permissions."
+ },
+ {
+  "id": "ex-10",
+  "topic": "extending-kubernetes",
+  "lesson": "operators",
+  "type": "single-choice",
+  "prompt": "You change a StatefulSet that an operator manages, by hand. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The change stays"
+   },
+   {
+    "id": "b",
+    "text": "The operator reconciles it back to what its custom object says"
+   },
+   {
+    "id": "c",
+    "text": "The operator stops"
+   },
+   {
+    "id": "d",
+    "text": "The StatefulSet is deleted"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Change the operator's custom object instead."
+ }
+]

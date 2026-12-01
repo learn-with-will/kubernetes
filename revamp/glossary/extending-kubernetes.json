@@ -1,0 +1,42 @@
+[
+ {
+  "term": "custom resource",
+  "aliases": [
+   "custom resources"
+  ],
+  "definition": "An extension of the Kubernetes API with its own object kind, not necessarily in a default installation.",
+  "definedIn": "custom-resources"
+ },
+ {
+  "term": "CustomResourceDefinition",
+  "aliases": [
+   "CRD",
+   "CRDs"
+  ],
+  "definition": "An object that defines a custom resource's group, names, scope, versions and schema.",
+  "definedIn": "custom-resources"
+ },
+ {
+  "term": "OpenAPI schema",
+  "aliases": [
+   "openAPIV3Schema"
+  ],
+  "definition": "The part of a CRD that describes valid objects: fields, types, required fields and limits.",
+  "definedIn": "custom-resources"
+ },
+ {
+  "term": "operator",
+  "aliases": [
+   "operators",
+   "operator pattern"
+  ],
+  "definition": "A controller for custom resources that encodes how to run a specific app, such as a database.",
+  "definedIn": "operators"
+ },
+ {
+  "term": "reconcile loop",
+  "aliases": [],
+  "definition": "A controller's cycle of comparing desired and current state and acting on the difference.",
+  "definedIn": "operators"
+ }
+]

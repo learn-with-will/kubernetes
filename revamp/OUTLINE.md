@@ -205,8 +205,8 @@ _New kinds of objects, and controllers that run complex apps for you._
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 19.1 | **Custom resources** | `custom-resources` | Concept | CustomResourceDefinitions (a Backup resource for the café's database); schema validation; kubectl get works for them; a CRD alone does nothing. | L23 `custom-resources-and-operators` | ⬜ |
-| 19.2 | **Operators** | `operators` | Concept | A custom controller that runs an app like a human operator; the reconcile loop (stepped diagram); a PostgreSQL operator in brief; how to judge one. | L23 `custom-resources-and-operators` | ⬜ |
+| 19.1 | **Custom resources** | `custom-resources` | Concept | CustomResourceDefinitions (a Backup resource for the café's database); schema validation; kubectl get works for them; a CRD alone does nothing. | L23 `custom-resources-and-operators` | ✅ |
+| 19.2 | **Operators** | `operators` | Concept | A custom controller that runs an app like a human operator; the reconcile loop (stepped diagram); a PostgreSQL operator in brief; how to judge one. | L23 `custom-resources-and-operators` | ✅ |
 
 ### 20. Cluster operations
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 59 written.
+**64 lessons**, 61 written.
