@@ -1,0 +1,74 @@
+[
+ {
+  "term": "probe",
+  "aliases": [
+   "probes"
+  ],
+  "definition": "A check the kubelet runs periodically on a container: liveness, readiness or startup.",
+  "definedIn": "probes"
+ },
+ {
+  "term": "liveness probe",
+  "aliases": [
+   "livenessProbe"
+  ],
+  "definition": "A probe whose failure makes the kubelet restart the container.",
+  "definedIn": "probes"
+ },
+ {
+  "term": "readiness probe",
+  "aliases": [
+   "readinessProbe"
+  ],
+  "definition": "A probe whose failure removes the Pod from its Services' endpoints until it succeeds again.",
+  "definedIn": "probes"
+ },
+ {
+  "term": "startup probe",
+  "aliases": [
+   "startupProbe"
+  ],
+  "definition": "A probe for slow starters; other probes wait until it succeeds, and its failure restarts the container.",
+  "definedIn": "probes"
+ },
+ {
+  "term": "failureThreshold",
+  "aliases": [],
+  "definition": "How many probe failures in a row count as failed. Default 3.",
+  "definedIn": "probes"
+ },
+ {
+  "term": "cascading failure",
+  "aliases": [],
+  "definition": "One failure spreading to healthy parts, such as liveness probes restarting every API Pod during a database outage.",
+  "definedIn": "probe-design"
+ },
+ {
+  "term": "grace period",
+  "aliases": [
+   "terminationGracePeriodSeconds"
+  ],
+  "definition": "How long a Pod gets to stop after SIGTERM before SIGKILL. Default 30 seconds.",
+  "definedIn": "pod-termination"
+ },
+ {
+  "term": "preStop hook",
+  "aliases": [
+   "preStop"
+  ],
+  "definition": "An action, such as a sleep, that runs in a container before it receives SIGTERM.",
+  "definedIn": "pod-termination"
+ },
+ {
+  "term": "SIGTERM",
+  "aliases": [],
+  "definition": "The signal that asks a process to stop cleanly. Kubernetes sends it first when stopping a container.",
+  "definedIn": "pod-termination"
+ },
+ {
+  "term": "SIGKILL",
+  "aliases": [],
+  "definition": "The signal that stops a process immediately; it can't be caught. Sent when the grace period runs out.",
+  "definedIn": "pod-termination"
+ }
+]

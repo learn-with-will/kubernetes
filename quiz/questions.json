@@ -2455,5 +2455,286 @@
     ],
     "answer": "b",
     "explanation": "Chapter 11 adds storage that outlives Pods."
+  },
+  {
+    "id": "hc-01",
+    "topic": "health-checks",
+    "lesson": "probes",
+    "type": "match-pair",
+    "prompt": "Match each probe to what its failure does.",
+    "pairs": [
+      {
+        "left": "Liveness",
+        "right": "The kubelet restarts the container"
+      },
+      {
+        "left": "Readiness",
+        "right": "The Pod is removed from its Services' endpoints"
+      },
+      {
+        "left": "Startup",
+        "right": "The container is restarted; other probes wait until it succeeds"
+      }
+    ],
+    "explanation": "Readiness never restarts anything."
+  },
+  {
+    "id": "hc-02",
+    "topic": "health-checks",
+    "lesson": "probes",
+    "type": "single-choice",
+    "prompt": "A container has no readiness probe. When is it considered ready?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Never"
+      },
+      {
+        "id": "b",
+        "text": "As soon as it starts: a missing probe counts as Success"
+      },
+      {
+        "id": "c",
+        "text": "After 30 seconds"
+      },
+      {
+        "id": "d",
+        "text": "After the first request"
+      }
+    ],
+    "answer": "b",
+    "explanation": "That is why, before chapter 9, café Pods were ready the moment they started."
+  },
+  {
+    "id": "hc-03",
+    "topic": "health-checks",
+    "lesson": "probes",
+    "type": "single-choice",
+    "prompt": "Which HTTP status codes count as success for an httpGet probe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only 200"
+      },
+      {
+        "id": "b",
+        "text": "200 up to 399"
+      },
+      {
+        "id": "c",
+        "text": "Any code below 500"
+      },
+      {
+        "id": "d",
+        "text": "Any response at all"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Success is >= 200 and < 400."
+  },
+  {
+    "id": "hc-04",
+    "topic": "health-checks",
+    "lesson": "probes",
+    "type": "single-choice",
+    "prompt": "With default settings, how many failures in a row before a probe acts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1"
+      },
+      {
+        "id": "b",
+        "text": "3"
+      },
+      {
+        "id": "c",
+        "text": "5"
+      },
+      {
+        "id": "d",
+        "text": "10"
+      }
+    ],
+    "answer": "b",
+    "explanation": "failureThreshold defaults to 3; periodSeconds to 10, timeoutSeconds to 1."
+  },
+  {
+    "id": "hc-05",
+    "topic": "health-checks",
+    "lesson": "probes",
+    "type": "single-choice",
+    "prompt": "A container sometimes needs 4 minutes to start. What do the docs suggest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A huge initialDelaySeconds on liveness"
+      },
+      {
+        "id": "b",
+        "text": "A startup probe on the same endpoint with a high failureThreshold"
+      },
+      {
+        "id": "c",
+        "text": "No probes at all"
+      },
+      {
+        "id": "d",
+        "text": "A readiness probe only"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Liveness keeps its quick defaults once the startup probe has succeeded."
+  },
+  {
+    "id": "hc-06",
+    "topic": "health-checks",
+    "lesson": "probe-design",
+    "type": "single-choice",
+    "prompt": "Why must the café API's liveness probe not check the database?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Databases don't answer HTTP"
+      },
+      {
+        "id": "b",
+        "text": "A database outage would restart every API container: a cascading failure"
+      },
+      {
+        "id": "c",
+        "text": "Liveness probes can't run SQL"
+      },
+      {
+        "id": "d",
+        "text": "It would be too slow"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Liveness checks the app; readiness additionally checks its dependencies."
+  },
+  {
+    "id": "hc-07",
+    "topic": "health-checks",
+    "lesson": "probe-design",
+    "type": "single-choice",
+    "prompt": "The database is down. What do the API Pods show with the course's probes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CrashLoopBackOff"
+      },
+      {
+        "id": "b",
+        "text": "READY 0/1 and no restarts"
+      },
+      {
+        "id": "c",
+        "text": "Pending"
+      },
+      {
+        "id": "d",
+        "text": "Terminating"
+      }
+    ],
+    "answer": "b",
+    "explanation": "/ready fails (not ready), /health still passes (no restart)."
+  },
+  {
+    "id": "hc-08",
+    "topic": "health-checks",
+    "lesson": "probe-design",
+    "type": "single-choice",
+    "prompt": "You set successThreshold: 2 on a liveness probe. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It works"
+      },
+      {
+        "id": "b",
+        "text": "The API server refuses: must be 1"
+      },
+      {
+        "id": "c",
+        "text": "The probe is ignored"
+      },
+      {
+        "id": "d",
+        "text": "It becomes a readiness probe"
+      }
+    ],
+    "answer": "b",
+    "explanation": "successThreshold must be 1 for liveness and startup probes."
+  },
+  {
+    "id": "hc-09",
+    "topic": "health-checks",
+    "lesson": "pod-termination",
+    "type": "ordering",
+    "prompt": "Put a Pod's shutdown in order.",
+    "items": [
+      {
+        "id": "a",
+        "text": "The Pod is marked Terminating and the grace period starts"
+      },
+      {
+        "id": "b",
+        "text": "The preStop hook runs"
+      },
+      {
+        "id": "c",
+        "text": "The main process receives SIGTERM"
+      },
+      {
+        "id": "d",
+        "text": "SIGKILL, if it is still running when the grace period ends"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "Removal from EndpointSlices happens in parallel with these steps."
+  },
+  {
+    "id": "hc-10",
+    "topic": "health-checks",
+    "lesson": "pod-termination",
+    "type": "fill-blank",
+    "prompt": "By default, terminationGracePeriodSeconds is ___ seconds.",
+    "answer": [
+      "30"
+    ],
+    "explanation": "The countdown starts before the preStop hook runs."
+  },
+  {
+    "id": "hc-11",
+    "topic": "health-checks",
+    "lesson": "pod-termination",
+    "type": "single-choice",
+    "prompt": "Why add a short preStop sleep to the café API?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To slow down rollouts"
+      },
+      {
+        "id": "b",
+        "text": "Removing the Pod from Services happens in parallel with SIGTERM, so the pause lets traffic move away first"
+      },
+      {
+        "id": "c",
+        "text": "To save memory"
+      },
+      {
+        "id": "d",
+        "text": "Because SIGTERM requires it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Late requests could otherwise reach a Pod that already stopped accepting connections."
   }
 ]

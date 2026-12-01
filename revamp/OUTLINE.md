@@ -96,9 +96,9 @@ _How Kubernetes knows a Pod is alive and ready, and how Pods stop without droppi
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 9.1 | **Probes** | `probes` | Concept | Liveness, readiness, startup and what each failure does; httpGet, tcpSocket, exec, grpc; timing fields. | L12 `health-checks-and-probes` | ⬜ |
-| 9.2 | **Probe design** | `probe-design` | How-to | Probes for the café: readiness may check the database, liveness must not; a startup probe; probe failures in describe. | L12 `health-checks-and-probes` | ⬜ |
-| 9.3 | **Pod termination** | `pod-termination` | Concept | Removed from the Service and SIGTERM at the same time, grace period, SIGKILL (stepped diagram); terminationGracePeriodSeconds, preStop; deploys without dropped orders. | *(new)* | ⬜ |
+| 9.1 | **Probes** | `probes` | Concept | Liveness, readiness, startup and what each failure does; httpGet, tcpSocket, exec, grpc; timing fields. | L12 `health-checks-and-probes` | ✅ |
+| 9.2 | **Probe design** | `probe-design` | How-to | Probes for the café: readiness may check the database, liveness must not; a startup probe; probe failures in describe. | L12 `health-checks-and-probes` | ✅ |
+| 9.3 | **Pod termination** | `pod-termination` | Concept | Removed from the Service and SIGTERM at the same time, grace period, SIGKILL (stepped diagram); terminationGracePeriodSeconds, preStop; deploys without dropped orders. | *(new)* | ✅ |
 
 ### 10. Resources
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 24 written.
+**64 lessons**, 27 written.
