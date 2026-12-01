@@ -110,6 +110,16 @@ checkout are untouched.
   cadence ~3/year, ~14 months support (12 + 2 maintenance), skew rules, no skipping minor versions; Helm 4 changes
   from its docs; VPA modes from the VPA page (the general autoscaling page still says no in-place, noted);
   OpenGitOps principles; kubectl `debug --copy-to` drops labels/probes by default. Next: steps 6–7, then 8.
+- **Steps 6–7 done** (2026-12-01, "Yes, do steps 6-7"): ed5e295 = home copy (featured lesson 6.1 with an
+  8-line Deployment, a health-check quiz preview, search examples), README, guided authoring contract with a
+  "where volatile facts live" table (replacing the React-era prompt). Checked on the dev server: all 24 old
+  lesson URLs (5 kept slugs open the lesson; 19 go to `/lessons?from=` with a banner naming the old lesson and
+  its replacements), all 24 old `/lesson/<slug>/quiz` URLs open the right chapter's quiz, progress import from
+  `kubernetes-learning-progress` ({completedLessons, bookmarkedLessons}, ids `lesson-NN`) marks the mapped
+  lessons and is idempotent, the old key is left in place, the theme key `kubernetes-learning-theme` is the
+  same as before; home, lessons, quiz, quick quiz, dashboard and saved pages fit 375 px; home checked in dark
+  mode. Only step 8 (publish) is left; it needs your OK, and the Docker course plus the shell's
+  `feature/extensionless-file-tabs` branch should go first.
 
 ---
 
