@@ -1,0 +1,305 @@
+[
+ {
+  "id": "pb-01",
+  "topic": "pod-basics",
+  "lesson": "pods",
+  "type": "single-choice",
+  "prompt": "What do the containers in one Pod share?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing; each has its own IP"
+   },
+   {
+    "id": "b",
+    "text": "One IP address and its ports, so they can use localhost"
+   },
+   {
+    "id": "c",
+    "text": "Only their image"
+   },
+   {
+    "id": "d",
+    "text": "Their node's hostname only"
+   }
+  ],
+  "answer": "b",
+  "explanation": "All containers in a Pod share the Pod's network namespace, including its IP address and ports."
+ },
+ {
+  "id": "pb-02",
+  "topic": "pod-basics",
+  "lesson": "pods",
+  "type": "single-choice",
+  "prompt": "The café needs three copies of the API. What should you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Put three API containers in one Pod"
+   },
+   {
+    "id": "b",
+    "text": "Run three Pods, usually through a Deployment"
+   },
+   {
+    "id": "c",
+    "text": "Give the Pod three IP addresses"
+   },
+   {
+    "id": "d",
+    "text": "Set containerPort three times"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The docs say you don't need several containers for replication; use workload resources."
+ },
+ {
+  "id": "pb-03",
+  "topic": "pod-basics",
+  "lesson": "pods",
+  "type": "single-choice",
+  "prompt": "How can you reach a Pod's port from your own computer for a quick test?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Open the Pod's IP in a browser"
+   },
+   {
+    "id": "b",
+    "text": "kubectl port-forward pod/cafe-api 8080:3000"
+   },
+   {
+    "id": "c",
+    "text": "kubectl logs"
+   },
+   {
+    "id": "d",
+    "text": "kubectl get pods -o wide"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The Pod IP is cluster-internal; port-forward tunnels a local port to it."
+ },
+ {
+  "id": "pb-04",
+  "topic": "pod-basics",
+  "lesson": "pods",
+  "type": "single-choice",
+  "prompt": "You change containerPort in a running Pod's file and apply it. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Pod updates"
+   },
+   {
+    "id": "b",
+    "text": "The API server refuses: Pod updates may not change that field"
+   },
+   {
+    "id": "c",
+    "text": "The Pod restarts with the new port"
+   },
+   {
+    "id": "d",
+    "text": "kubectl ignores the change silently"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Almost every field of a running Pod is fixed; the image is one of the few you can change."
+ },
+ {
+  "id": "pb-05",
+  "topic": "pod-basics",
+  "lesson": "pod-lifecycle",
+  "type": "match-pair",
+  "prompt": "Match each phase to its meaning.",
+  "pairs": [
+   {
+    "left": "Pending",
+    "right": "Accepted, but containers not set up yet"
+   },
+   {
+    "left": "Succeeded",
+    "right": "All containers ended successfully"
+   },
+   {
+    "left": "Unknown",
+    "right": "The Pod's state can't be obtained"
+   }
+  ],
+  "explanation": "Running and Failed are the other two phases."
+ },
+ {
+  "id": "pb-06",
+  "topic": "pod-basics",
+  "lesson": "pod-lifecycle",
+  "type": "single-choice",
+  "prompt": "What is the default restartPolicy of a Pod?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Never"
+   },
+   {
+    "id": "b",
+    "text": "OnFailure"
+   },
+   {
+    "id": "c",
+    "text": "Always"
+   },
+   {
+    "id": "d",
+    "text": "Once"
+   }
+  ],
+  "answer": "c",
+  "explanation": "Always restarts the container whenever it ends, which suits servers."
+ },
+ {
+  "id": "pb-07",
+  "topic": "pod-basics",
+  "lesson": "pod-lifecycle",
+  "type": "single-choice",
+  "prompt": "What does CrashLoopBackOff mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A phase of the Pod"
+   },
+   {
+    "id": "b",
+    "text": "The kubelet is waiting before restarting a container that keeps failing"
+   },
+   {
+    "id": "c",
+    "text": "The image can't be pulled"
+   },
+   {
+    "id": "d",
+    "text": "The node is down"
+   }
+  ],
+  "answer": "b",
+  "explanation": "It's shown in kubectl's STATUS column while the restart back-off is in effect."
+ },
+ {
+  "id": "pb-08",
+  "topic": "pod-basics",
+  "lesson": "pod-lifecycle",
+  "type": "fill-blank",
+  "prompt": "The restart back-off doubles from 10 seconds and is capped at ___ seconds.",
+  "answer": [
+   "300"
+  ],
+  "explanation": "That is 5 minutes; after 10 minutes of healthy running the delay is reset."
+ },
+ {
+  "id": "pb-09",
+  "topic": "pod-basics",
+  "lesson": "pod-lifecycle",
+  "type": "single-choice",
+  "prompt": "A Pod's node fails. What happens to that Pod?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is moved to another node"
+   },
+   {
+    "id": "b",
+    "text": "It is never rescheduled; a controller has to create a replacement Pod"
+   },
+   {
+    "id": "c",
+    "text": "It restarts on the same node later automatically"
+   },
+   {
+    "id": "d",
+    "text": "kubectl moves it"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Pods are scheduled once; replacements are new Pods with a new UID."
+ },
+ {
+  "id": "pb-10",
+  "topic": "pod-basics",
+  "lesson": "pod-wont-start",
+  "type": "single-choice",
+  "prompt": "A Pod shows ImagePullBackOff on kind with the image cafe-api:1.0. What is a likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The API code has a bug"
+   },
+   {
+    "id": "b",
+    "text": "The image wasn't loaded into this cluster, or the name has a typo"
+   },
+   {
+    "id": "c",
+    "text": "The node has too little memory"
+   },
+   {
+    "id": "d",
+    "text": "The port is wrong"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The kubelet couldn't pull the image, so it looked on Docker Hub."
+ },
+ {
+  "id": "pb-11",
+  "topic": "pod-basics",
+  "lesson": "pod-wont-start",
+  "type": "single-choice",
+  "prompt": "A container keeps crashing and its current log is empty. Which command shows why it crashed?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl logs cafe-api --previous"
+   },
+   {
+    "id": "b",
+    "text": "kubectl get pods -o wide"
+   },
+   {
+    "id": "c",
+    "text": "kubectl explain pod"
+   },
+   {
+    "id": "d",
+    "text": "kubectl port-forward"
+   }
+  ],
+  "answer": "a",
+  "explanation": "--previous shows the log of the last terminated container."
+ },
+ {
+  "id": "pb-12",
+  "topic": "pod-basics",
+  "lesson": "pod-wont-start",
+  "type": "single-choice",
+  "prompt": "A Pod stays Pending. Where do you find the reason?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In the container's logs"
+   },
+   {
+    "id": "b",
+    "text": "In a FailedScheduling event from the scheduler, via kubectl describe"
+   },
+   {
+    "id": "c",
+    "text": "In the image"
+   },
+   {
+    "id": "d",
+    "text": "In kubectl version"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A Pending Pod has no node, so it has no logs; the scheduler explains in an event."
+ }
+]

@@ -74,6 +74,14 @@
     "definedIn": "containers-and-images"
   },
   {
+    "term": "container state",
+    "aliases": [
+      "container states"
+    ],
+    "definition": "Waiting, Running or Terminated, tracked for each container in a Pod.",
+    "definedIn": "pod-lifecycle"
+  },
+  {
     "term": "control plane",
     "aliases": [],
     "definition": "The part of a cluster that stores the desired state, makes decisions such as scheduling, and runs the controllers.",
@@ -95,6 +103,12 @@
     ],
     "definition": "The control-plane program that runs the built-in controllers in one process.",
     "definedIn": "control-plane"
+  },
+  {
+    "term": "CrashLoopBackOff",
+    "aliases": [],
+    "definition": "kubectl's status for a container that keeps failing while the kubelet waits, with a growing delay, before restarting it.",
+    "definedIn": "pod-lifecycle"
   },
   {
     "term": "crictl",
@@ -143,6 +157,21 @@
     "definedIn": "kubectl"
   },
   {
+    "term": "eviction",
+    "aliases": [
+      "evicted",
+      "evict"
+    ],
+    "definition": "Removing Pods from a node, for example when it runs short of resources or goes into maintenance.",
+    "definedIn": "pod-lifecycle"
+  },
+  {
+    "term": "FailedScheduling",
+    "aliases": [],
+    "definition": "The event reason the scheduler uses when no node fits a Pod. Its message says why.",
+    "definedIn": "pod-wont-start"
+  },
+  {
     "term": "heartbeat",
     "aliases": [
       "heartbeats"
@@ -174,6 +203,14 @@
     ],
     "definition": "A label for an image version, such as 1.1. Tags can be moved to another image.",
     "definedIn": "containers-and-images"
+  },
+  {
+    "term": "ImagePullBackOff",
+    "aliases": [
+      "ErrImagePull"
+    ],
+    "definition": "kubectl's status for a container whose image can't be pulled; Kubernetes keeps retrying with a growing delay.",
+    "definedIn": "pod-wont-start"
   },
   {
     "term": "JSONPath",
@@ -231,6 +268,14 @@
     "definedIn": "kubernetes"
   },
   {
+    "term": "manifest",
+    "aliases": [
+      "manifests"
+    ],
+    "definition": "A file, usually YAML, that describes the desired state of one or more Kubernetes objects.",
+    "definedIn": "pods"
+  },
+  {
     "term": "minikube",
     "aliases": [],
     "definition": "A tool that runs a local Kubernetes cluster in a VM or container, with one or more nodes.",
@@ -271,6 +316,23 @@
     "definedIn": "control-plane"
   },
   {
+    "term": "Pod phase",
+    "aliases": [
+      "phase"
+    ],
+    "definition": "A one-word summary of a Pod's life: Pending, Running, Succeeded, Failed or Unknown.",
+    "definedIn": "pod-lifecycle"
+  },
+  {
+    "term": "port forwarding",
+    "aliases": [
+      "port-forward",
+      "kubectl port-forward"
+    ],
+    "definition": "kubectl forwarding a port on your computer to a Pod or Service, for testing. It runs until you stop it.",
+    "definedIn": "pods"
+  },
+  {
     "term": "reconciliation",
     "aliases": [
       "reconcile"
@@ -286,6 +348,14 @@
     ],
     "definition": "A server that stores images, such as Docker Hub. Clusters pull images from registries.",
     "definedIn": "containers-and-images"
+  },
+  {
+    "term": "restart policy",
+    "aliases": [
+      "restartPolicy"
+    ],
+    "definition": "A Pod setting, Always, OnFailure or Never, that decides when the kubelet restarts its containers.",
+    "definedIn": "pod-lifecycle"
   },
   {
     "term": "scheduler",

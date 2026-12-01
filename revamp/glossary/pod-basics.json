@@ -1,0 +1,72 @@
+[
+ {
+  "term": "manifest",
+  "aliases": [
+   "manifests"
+  ],
+  "definition": "A file, usually YAML, that describes the desired state of one or more Kubernetes objects.",
+  "definedIn": "pods"
+ },
+ {
+  "term": "port forwarding",
+  "aliases": [
+   "port-forward",
+   "kubectl port-forward"
+  ],
+  "definition": "kubectl forwarding a port on your computer to a Pod or Service, for testing. It runs until you stop it.",
+  "definedIn": "pods"
+ },
+ {
+  "term": "Pod phase",
+  "aliases": [
+   "phase"
+  ],
+  "definition": "A one-word summary of a Pod's life: Pending, Running, Succeeded, Failed or Unknown.",
+  "definedIn": "pod-lifecycle"
+ },
+ {
+  "term": "container state",
+  "aliases": [
+   "container states"
+  ],
+  "definition": "Waiting, Running or Terminated, tracked for each container in a Pod.",
+  "definedIn": "pod-lifecycle"
+ },
+ {
+  "term": "restart policy",
+  "aliases": [
+   "restartPolicy"
+  ],
+  "definition": "A Pod setting, Always, OnFailure or Never, that decides when the kubelet restarts its containers.",
+  "definedIn": "pod-lifecycle"
+ },
+ {
+  "term": "CrashLoopBackOff",
+  "aliases": [],
+  "definition": "kubectl's status for a container that keeps failing while the kubelet waits, with a growing delay, before restarting it.",
+  "definedIn": "pod-lifecycle"
+ },
+ {
+  "term": "eviction",
+  "aliases": [
+   "evicted",
+   "evict"
+  ],
+  "definition": "Removing Pods from a node, for example when it runs short of resources or goes into maintenance.",
+  "definedIn": "pod-lifecycle"
+ },
+ {
+  "term": "ImagePullBackOff",
+  "aliases": [
+   "ErrImagePull"
+  ],
+  "definition": "kubectl's status for a container whose image can't be pulled; Kubernetes keeps retrying with a growing delay.",
+  "definedIn": "pod-wont-start"
+ },
+ {
+  "term": "FailedScheduling",
+  "aliases": [],
+  "definition": "The event reason the scheduler uses when no node fits a Pod. Its message says why.",
+  "definedIn": "pod-wont-start"
+ }
+]

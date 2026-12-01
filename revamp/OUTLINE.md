@@ -41,9 +41,9 @@ _The smallest thing Kubernetes runs: what a Pod is, how it lives and dies, and w
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 4.1 | **Pods** | `pods` | How-to | Containers sharing a network address and storage; the café API's first Pod manifest; apply, get pods -o wide, logs, port-forward, delete. | L4 `pods` | ⬜ |
-| 4.2 | **The Pod lifecycle** | `pod-lifecycle` | Concept | Phases, container states, restartPolicy, restart back-off; a deleted Pod is gone for good. | L4 `pods` | ⬜ |
-| 4.3 | **A Pod that won't start** | `pod-wont-start` | Fix it | ImagePullBackOff (typo, image not loaded, :latest), CrashLoopBackOff (logs --previous), Pending (events in describe). | L4 `pods` | ⬜ |
+| 4.1 | **Pods** | `pods` | How-to | Containers sharing a network address and storage; the café API's first Pod manifest; apply, get pods -o wide, logs, port-forward, delete. | L4 `pods` | ✅ |
+| 4.2 | **The Pod lifecycle** | `pod-lifecycle` | Concept | Phases, container states, restartPolicy, restart back-off; a deleted Pod is gone for good. | L4 `pods` | ✅ |
+| 4.3 | **A Pod that won't start** | `pod-wont-start` | Fix it | ImagePullBackOff (typo, image not loaded, :latest), CrashLoopBackOff (logs --previous), Pending (events in describe). | L4 `pods` | ✅ |
 
 ### 5. Objects and manifests
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 9 written.
+**64 lessons**, 12 written.
