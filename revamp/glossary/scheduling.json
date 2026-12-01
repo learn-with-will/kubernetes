@@ -1,0 +1,91 @@
+[
+ {
+  "term": "filtering and scoring",
+  "aliases": [
+   "filtering",
+   "scoring"
+  ],
+  "definition": "The scheduler's two steps: drop nodes that can't run a Pod, then rank the rest.",
+  "definedIn": "node-selection"
+ },
+ {
+  "term": "nodeSelector",
+  "aliases": [],
+  "definition": "A Pod field that requires nodes with certain labels.",
+  "definedIn": "node-selection"
+ },
+ {
+  "term": "node affinity",
+  "aliases": [
+   "nodeAffinity"
+  ],
+  "definition": "Rules attracting Pods to nodes by label, required (hard) or preferred (soft).",
+  "definedIn": "node-selection"
+ },
+ {
+  "term": "topology domain",
+  "aliases": [
+   "topologyKey"
+  ],
+  "definition": "A group of nodes that can fail together, named by a node label such as the hostname or zone.",
+  "definedIn": "spreading-pods"
+ },
+ {
+  "term": "topology spread constraint",
+  "aliases": [
+   "topologySpreadConstraints",
+   "maxSkew"
+  ],
+  "definition": "A rule limiting how unevenly matching Pods are spread over topology domains.",
+  "definedIn": "spreading-pods"
+ },
+ {
+  "term": "Pod anti-affinity",
+  "aliases": [
+   "podAntiAffinity"
+  ],
+  "definition": "A rule keeping Pods away from nodes that run certain other Pods.",
+  "definedIn": "spreading-pods"
+ },
+ {
+  "term": "PriorityClass",
+  "aliases": [
+   "priority class",
+   "preemption"
+  ],
+  "definition": "A named Pod priority; higher-priority Pods may preempt lower ones when there is no room.",
+  "definedIn": "spreading-pods"
+ },
+ {
+  "term": "cordon",
+  "aliases": [
+   "uncordon"
+  ],
+  "definition": "Marking a node unschedulable (cordon) or schedulable again (uncordon).",
+  "definedIn": "node-maintenance"
+ },
+ {
+  "term": "drain",
+  "aliases": [
+   "kubectl drain"
+  ],
+  "definition": "Cordoning a node and evicting its Pods so they move elsewhere, respecting PodDisruptionBudgets.",
+  "definedIn": "node-maintenance"
+ },
+ {
+  "term": "PodDisruptionBudget",
+  "aliases": [
+   "PDB"
+  ],
+  "definition": "Limits how many Pods of an app may be down at once from voluntary disruptions.",
+  "definedIn": "node-maintenance"
+ },
+ {
+  "term": "voluntary disruption",
+  "aliases": [
+   "involuntary disruption"
+  ],
+  "definition": "A chosen action that removes Pods, such as a drain or update; involuntary ones, like hardware failure, just happen.",
+  "definedIn": "node-maintenance"
+ }
+]

@@ -1,0 +1,305 @@
+[
+ {
+  "id": "sc-01",
+  "topic": "scheduling",
+  "lesson": "node-selection",
+  "type": "ordering",
+  "prompt": "Put the scheduler's steps in order.",
+  "items": [
+   {
+    "id": "a",
+    "text": "Filter out nodes that can't run the Pod"
+   },
+   {
+    "id": "b",
+    "text": "Score the remaining nodes"
+   },
+   {
+    "id": "c",
+    "text": "Bind the Pod to the best node"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Hard rules act in filtering, soft rules in scoring."
+ },
+ {
+  "id": "sc-02",
+  "topic": "scheduling",
+  "lesson": "node-selection",
+  "type": "single-choice",
+  "prompt": "A Pod has nodeSelector disk: ssd, and no node has that label. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It runs anywhere"
+   },
+   {
+    "id": "b",
+    "text": "It stays Pending"
+   },
+   {
+    "id": "c",
+    "text": "It is deleted"
+   },
+   {
+    "id": "d",
+    "text": "The label is added automatically"
+   }
+  ],
+  "answer": "b",
+  "explanation": "nodeSelector is a hard rule."
+ },
+ {
+  "id": "sc-03",
+  "topic": "scheduling",
+  "lesson": "node-selection",
+  "type": "single-choice",
+  "prompt": "What does a toleration do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sends the Pod to the tainted node"
+   },
+   {
+    "id": "b",
+    "text": "Allows the Pod onto a node with a matching taint, without requiring it"
+   },
+   {
+    "id": "c",
+    "text": "Removes the taint"
+   },
+   {
+    "id": "d",
+    "text": "Evicts other Pods"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Combine a taint with a selector to reserve a node."
+ },
+ {
+  "id": "sc-04",
+  "topic": "scheduling",
+  "lesson": "node-selection",
+  "type": "match-pair",
+  "prompt": "Match each taint effect to what it does.",
+  "pairs": [
+   {
+    "left": "NoSchedule",
+    "right": "No new Pods without a toleration; running Pods stay"
+   },
+   {
+    "left": "PreferNoSchedule",
+    "right": "The scheduler tries to avoid the node"
+   },
+   {
+    "left": "NoExecute",
+    "right": "Also evicts running Pods that don't tolerate it"
+   }
+  ],
+  "explanation": "tolerationSeconds delays NoExecute evictions."
+ },
+ {
+  "id": "sc-05",
+  "topic": "scheduling",
+  "lesson": "spreading-pods",
+  "type": "single-choice",
+  "prompt": "Why spread the café's API Pods over nodes?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To use less memory"
+   },
+   {
+    "id": "b",
+    "text": "So one node failing can't take every copy down"
+   },
+   {
+    "id": "c",
+    "text": "Because Services require it"
+   },
+   {
+    "id": "d",
+    "text": "To speed up rollouts"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Copies only protect you if they're apart."
+ },
+ {
+  "id": "sc-06",
+  "topic": "scheduling",
+  "lesson": "spreading-pods",
+  "type": "single-choice",
+  "prompt": "With maxSkew: 1 over two nodes, how are three API Pods placed?",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 and 0"
+   },
+   {
+    "id": "b",
+    "text": "2 and 1"
+   },
+   {
+    "id": "c",
+    "text": "They stay Pending"
+   },
+   {
+    "id": "d",
+    "text": "1 and 1, the third Pending"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The counts may differ by at most one."
+ },
+ {
+  "id": "sc-07",
+  "topic": "scheduling",
+  "lesson": "spreading-pods",
+  "type": "single-choice",
+  "prompt": "A required Pod anti-affinity (one per node) is set and the API is scaled to 3 on two workers. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "All three run"
+   },
+   {
+    "id": "b",
+    "text": "The third Pod stays Pending"
+   },
+   {
+    "id": "c",
+    "text": "Two share a node anyway"
+   },
+   {
+    "id": "d",
+    "text": "The rule is ignored"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Topology spread copes better with more Pods than nodes."
+ },
+ {
+  "id": "sc-08",
+  "topic": "scheduling",
+  "lesson": "spreading-pods",
+  "type": "single-choice",
+  "prompt": "What happens when a high-priority Pod can't be scheduled?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It waits forever"
+   },
+   {
+    "id": "b",
+    "text": "The scheduler may preempt (evict) lower-priority Pods"
+   },
+   {
+    "id": "c",
+    "text": "It runs on the control plane"
+   },
+   {
+    "id": "d",
+    "text": "It is deleted"
+   }
+  ],
+  "answer": "b",
+  "explanation": "PriorityClasses set the values; restrict who may use high ones."
+ },
+ {
+  "id": "sc-09",
+  "topic": "scheduling",
+  "lesson": "node-maintenance",
+  "type": "single-choice",
+  "prompt": "What does kubectl cordon do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Evicts all Pods"
+   },
+   {
+    "id": "b",
+    "text": "Marks the node unschedulable; running Pods stay"
+   },
+   {
+    "id": "c",
+    "text": "Deletes the node"
+   },
+   {
+    "id": "d",
+    "text": "Reboots the node"
+   }
+  ],
+  "answer": "b",
+  "explanation": "drain cordons and then evicts."
+ },
+ {
+  "id": "sc-10",
+  "topic": "scheduling",
+  "lesson": "node-maintenance",
+  "type": "single-choice",
+  "prompt": "An eviction would break a PodDisruptionBudget. What does the API server answer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "200 OK"
+   },
+   {
+    "id": "b",
+    "text": "429 Too Many Requests"
+   },
+   {
+    "id": "c",
+    "text": "404 Not Found"
+   },
+   {
+    "id": "d",
+    "text": "500 Internal Server Error"
+   }
+  ],
+  "answer": "b",
+  "explanation": "kubectl drain waits and retries."
+ },
+ {
+  "id": "sc-11",
+  "topic": "scheduling",
+  "lesson": "node-maintenance",
+  "type": "single-choice",
+  "prompt": "Which actions bypass PodDisruptionBudgets?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl drain"
+   },
+   {
+    "id": "b",
+    "text": "Deleting Pods or Deployments directly"
+   },
+   {
+    "id": "c",
+    "text": "The Eviction API"
+   },
+   {
+    "id": "d",
+    "text": "kubectl cordon"
+   }
+  ],
+  "answer": "b",
+  "explanation": "PDBs only limit voluntary disruptions that go through the Eviction API."
+ },
+ {
+  "id": "sc-12",
+  "topic": "scheduling",
+  "lesson": "node-maintenance",
+  "type": "fill-blank",
+  "prompt": "To drain a node that runs DaemonSet Pods, add the flag --ignore-___.",
+  "answer": [
+   "daemonsets"
+  ],
+  "explanation": "DaemonSet Pods stay; their controller would just recreate them."
+ }
+]

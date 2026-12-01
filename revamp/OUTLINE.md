@@ -165,9 +165,9 @@ _Which node a Pod lands on, keeping copies apart, and taking nodes out for maint
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 15.1 | **Node selection** | `node-selection` | Concept | Filter then score; nodeSelector, node affinity; taints and tolerations; the database on the node with the fast disk. | *(new)* | ⬜ |
-| 15.2 | **Spreading Pods** | `spreading-pods` | How-to | Pod anti-affinity and topology spread constraints; zones in managed clusters; priority classes in brief. | *(new)* | ⬜ |
-| 15.3 | **Node maintenance** | `node-maintenance` | How-to | cordon, drain, uncordon on kind; PodDisruptionBudgets; what a drain does to a bare Pod. | *(new)* | ⬜ |
+| 15.1 | **Node selection** | `node-selection` | Concept | Filter then score; nodeSelector, node affinity; taints and tolerations; the database on the node with the fast disk. | *(new)* | ✅ |
+| 15.2 | **Spreading Pods** | `spreading-pods` | How-to | Pod anti-affinity and topology spread constraints; zones in managed clusters; priority classes in brief. | *(new)* | ✅ |
+| 15.3 | **Node maintenance** | `node-maintenance` | How-to | cordon, drain, uncordon on kind; PodDisruptionBudgets; what a drain does to a bare Pod. | *(new)* | ✅ |
 
 ### 16. Autoscaling
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 47 written.
+**64 lessons**, 50 written.

@@ -216,6 +216,14 @@
     "definedIn": "control-plane"
   },
   {
+    "term": "cordon",
+    "aliases": [
+      "uncordon"
+    ],
+    "definition": "Marking a node unschedulable (cordon) or schedulable again (uncordon).",
+    "definedIn": "node-maintenance"
+  },
+  {
     "term": "CrashLoopBackOff",
     "aliases": [],
     "definition": "kubectl's status for a container that keeps failing while the kubelet waits, with a growing delay, before restarting it.",
@@ -306,6 +314,14 @@
     "definedIn": "daemonsets"
   },
   {
+    "term": "drain",
+    "aliases": [
+      "kubectl drain"
+    ],
+    "definition": "Cordoning a node and evicting its Pods so they move elsewhere, respecting PodDisruptionBudgets.",
+    "definedIn": "node-maintenance"
+  },
+  {
     "term": "dry run",
     "aliases": [
       "--dry-run"
@@ -387,6 +403,15 @@
     "aliases": [],
     "definition": "How many probe failures in a row count as failed. Default 3.",
     "definedIn": "probes"
+  },
+  {
+    "term": "filtering and scoring",
+    "aliases": [
+      "filtering",
+      "scoring"
+    ],
+    "definition": "The scheduler's two steps: drop nodes that can't run a Pod, then rank the rest.",
+    "definedIn": "node-selection"
   },
   {
     "term": "Gateway",
@@ -736,6 +761,14 @@
     "definedIn": "kubernetes"
   },
   {
+    "term": "node affinity",
+    "aliases": [
+      "nodeAffinity"
+    ],
+    "definition": "Rules attracting Pods to nodes by label, required (hard) or preferred (soft).",
+    "definedIn": "node-selection"
+  },
+  {
     "term": "node-pressure eviction",
     "aliases": [],
     "definition": "The kubelet failing Pods to reclaim memory or disk when its node crosses a threshold.",
@@ -746,6 +779,12 @@
     "aliases": [],
     "definition": "A Service type that also opens a port, by default from 30000-32767, on every node.",
     "definedIn": "service-types"
+  },
+  {
+    "term": "nodeSelector",
+    "aliases": [],
+    "definition": "A Pod field that requires nodes with certain labels.",
+    "definedIn": "node-selection"
   },
   {
     "term": "object status",
@@ -814,6 +853,14 @@
     "definedIn": "control-plane"
   },
   {
+    "term": "Pod anti-affinity",
+    "aliases": [
+      "podAntiAffinity"
+    ],
+    "definition": "A rule keeping Pods away from nodes that run certain other Pods.",
+    "definedIn": "spreading-pods"
+  },
+  {
     "term": "Pod phase",
     "aliases": [
       "phase"
@@ -852,6 +899,14 @@
     "definedIn": "deployments-and-replicasets"
   },
   {
+    "term": "PodDisruptionBudget",
+    "aliases": [
+      "PDB"
+    ],
+    "definition": "Limits how many Pods of an app may be down at once from voluntary disruptions.",
+    "definedIn": "node-maintenance"
+  },
+  {
     "term": "port forwarding",
     "aliases": [
       "port-forward",
@@ -867,6 +922,15 @@
     ],
     "definition": "An action, such as a sleep, that runs in a container before it receives SIGTERM.",
     "definedIn": "pod-termination"
+  },
+  {
+    "term": "PriorityClass",
+    "aliases": [
+      "priority class",
+      "preemption"
+    ],
+    "definition": "A named Pod priority; higher-priority Pods may preempt lower ones when there is no room.",
+    "definedIn": "spreading-pods"
   },
   {
     "term": "probe",
@@ -1155,6 +1219,23 @@
     "definedIn": "daemonsets"
   },
   {
+    "term": "topology domain",
+    "aliases": [
+      "topologyKey"
+    ],
+    "definition": "A group of nodes that can fail together, named by a node label such as the hostname or zone.",
+    "definedIn": "spreading-pods"
+  },
+  {
+    "term": "topology spread constraint",
+    "aliases": [
+      "topologySpreadConstraints",
+      "maxSkew"
+    ],
+    "definition": "A rule limiting how unevenly matching Pods are spread over topology domains.",
+    "definedIn": "spreading-pods"
+  },
+  {
     "term": "ttlSecondsAfterFinished",
     "aliases": [],
     "definition": "Deletes a finished Job and its Pods after this many seconds.",
@@ -1177,6 +1258,14 @@
     "aliases": [],
     "definition": "The part of a StatefulSet that creates one PersistentVolumeClaim per Pod.",
     "definedIn": "statefulsets"
+  },
+  {
+    "term": "voluntary disruption",
+    "aliases": [
+      "involuntary disruption"
+    ],
+    "definition": "A chosen action that removes Pods, such as a drain or update; involuntary ones, like hardware failure, just happen.",
+    "definedIn": "node-maintenance"
   },
   {
     "term": "YAML",
