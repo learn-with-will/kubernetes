@@ -56,6 +56,24 @@ checkout are untouched.
   and 930 words; no sideways scroll at 375 px (the diagrams scroll inside their box, as in Docker).
   Lab gotcha: without a controller manager no `default` service account exists, so Pods need
   `kubectl create sa default -n <ns>` first.
+- **Track 1 written** (2026-12-01, "Continue Track 1", samples accepted unchanged): chapters 1–7,
+  **22 lessons, 83 quiz questions, 81 glossary terms**, one commit per chapter (09db6ab..b40746f).
+  `validate` passes (51 advisory notes, mostly forward mentions of "Deployment" in early lessons, which
+  point ahead on purpose); all 22 pages checked at 375 px (no page scroll, no overflowing text or
+  tables). Every doc quote checked against the raw kubernetes/website sources; kind behaviour against
+  kind v0.33.0's source (node names, context set/removed, default iptables proxy mode, Pod subnet
+  10.244.0.0/16, `kind load` targets all nodes). Real output from the 1.37 lab used in lessons: YAML
+  type errors (`1.10`, `yes`, `on`), tab and indent parse errors, unknown-field errors (server dry run
+  only), Pod update refusal, generated Pod YAML, `kubectl explain`, `api-resources`, `get nodes`
+  columns, label selector results, `kubectl diff` exit codes, Service cluster IP/NodePort allocation,
+  `<pending>` LoadBalancer, out-of-range nodePort error (not caught by dry run), `Endpoints: <none>`,
+  and `kubectl apply -f k8s/` on a fresh cluster failing for files before `namespace.yaml`. The café
+  API ran locally with Node (bad `PORT` → `ERR_SOCKET_BAD_PORT`). Facts found: kind's known issue with
+  the containerd image store (workaround `docker image save --platform` + `kind load image-archive`);
+  cloud-provider-kind needs an administrator shell on Windows (sudo on macOS/WSL2) and maps LoadBalancer
+  IPs to a `localhost` port there; ipvs deprecated since 1.35; Endpoints API deprecated since 1.33;
+  kubectl 1.37 delete message names the namespace. `html` added to `codeLanguages`. Waiting at step 4
+  (check-in) before Track 2.
 
 ---
 
