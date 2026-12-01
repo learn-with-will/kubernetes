@@ -6122,5 +6122,230 @@
     ],
     "answer": "b",
     "explanation": "Use autoscaling/v2; kubectl convert can rewrite old files."
+  },
+  {
+    "id": "fp-01",
+    "topic": "final-project",
+    "lesson": "production-capstone",
+    "type": "single-choice",
+    "prompt": "Why does the base leave out namespace: from its files?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Namespaces aren't allowed in Kustomize"
+      },
+      {
+        "id": "b",
+        "text": "The overlay sets the namespace for every object"
+      },
+      {
+        "id": "c",
+        "text": "The API server adds it"
+      },
+      {
+        "id": "d",
+        "text": "For speed"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Overlays decide per-environment values like the namespace."
+  },
+  {
+    "id": "fp-02",
+    "topic": "final-project",
+    "lesson": "production-capstone",
+    "type": "single-choice",
+    "prompt": "Why is replicas removed from the API Deployment in the base?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replicas are set by the PDB"
+      },
+      {
+        "id": "b",
+        "text": "The HPA owns the replica count; a fixed value would reset it on every apply"
+      },
+      {
+        "id": "c",
+        "text": "Kustomize forbids it"
+      },
+      {
+        "id": "d",
+        "text": "StatefulSets need it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "One owner per field."
+  },
+  {
+    "id": "fp-03",
+    "topic": "final-project",
+    "lesson": "production-capstone",
+    "type": "single-choice",
+    "prompt": "With enforce: restricted, which café workloads drew Pod Security warnings?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the API"
+      },
+      {
+        "id": "b",
+        "text": "The website, the database and the report Job"
+      },
+      {
+        "id": "c",
+        "text": "None"
+      },
+      {
+        "id": "d",
+        "text": "Only the Gateway"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The official nginx and PostgreSQL images run as root by default."
+  },
+  {
+    "id": "fp-04",
+    "topic": "final-project",
+    "lesson": "production-capstone",
+    "type": "single-choice",
+    "prompt": "Why does the prod namespace enforce baseline and warn/audit restricted?",
+    "options": [
+      {
+        "id": "a",
+        "text": "restricted doesn't exist"
+      },
+      {
+        "id": "b",
+        "text": "Enforce what all workloads meet today, while every apply reports what still needs hardening"
+      },
+      {
+        "id": "c",
+        "text": "baseline is stricter"
+      },
+      {
+        "id": "d",
+        "text": "Warnings are required by Kustomize"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Switch enforce to restricted once everything complies."
+  },
+  {
+    "id": "fp-05",
+    "topic": "final-project",
+    "lesson": "production-capstone",
+    "type": "ordering",
+    "prompt": "Put the checks before a production change in order.",
+    "items": [
+      {
+        "id": "a",
+        "text": "kubectl kustomize to build the objects"
+      },
+      {
+        "id": "b",
+        "text": "kubectl apply -k --dry-run=server to validate them"
+      },
+      {
+        "id": "c",
+        "text": "kubectl diff -k to see what would change"
+      },
+      {
+        "id": "d",
+        "text": "kubectl apply -k to apply"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "Each step catches different problems."
+  },
+  {
+    "id": "fp-06",
+    "topic": "final-project",
+    "lesson": "production-capstone",
+    "type": "single-choice",
+    "prompt": "How is a bad release rolled back in this setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "kubectl delete namespace"
+      },
+      {
+        "id": "b",
+        "text": "Revert the image tag change in the file (git revert) and apply again"
+      },
+      {
+        "id": "c",
+        "text": "Restart the nodes"
+      },
+      {
+        "id": "d",
+        "text": "Delete the HPA"
+      }
+    ],
+    "answer": "b",
+    "explanation": "kubectl rollout undo alone leaves the file pointing at the bad version."
+  },
+  {
+    "id": "fp-07",
+    "topic": "final-project",
+    "lesson": "production-capstone",
+    "type": "single-choice",
+    "prompt": "Where does the cluster-wide image-tag admission policy live, and why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the base, like everything else"
+      },
+      {
+        "id": "b",
+        "text": "In its own folder: it is cluster-scoped, not part of any namespace"
+      },
+      {
+        "id": "c",
+        "text": "In the overlay's namespace.yaml"
+      },
+      {
+        "id": "d",
+        "text": "Inside the API Deployment"
+      }
+    ],
+    "answer": "b",
+    "explanation": "ValidatingAdmissionPolicies and bindings are cluster-wide objects."
+  },
+  {
+    "id": "fp-08",
+    "topic": "final-project",
+    "lesson": "production-capstone",
+    "type": "multiple-choice",
+    "prompt": "Which features keep the café's API available during a node drain? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Topology spread over both workers"
+      },
+      {
+        "id": "b",
+        "text": "A PodDisruptionBudget with minAvailable: 2"
+      },
+      {
+        "id": "c",
+        "text": "Readiness probes and a preStop pause"
+      },
+      {
+        "id": "d",
+        "text": "The nightly report CronJob"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Together they keep enough ready copies serving while Pods move."
   }
 ]

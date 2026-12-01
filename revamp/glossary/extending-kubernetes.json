@@ -25,10 +25,10 @@
   "definedIn": "custom-resources"
  },
  {
-  "term": "operator",
+  "term": "Kubernetes operator",
   "aliases": [
-   "operators",
-   "operator pattern"
+   "operator pattern",
+   "Kubernetes operators"
   ],
   "definition": "A controller for custom resources that encodes how to run a specific app, such as a database.",
   "definedIn": "operators"

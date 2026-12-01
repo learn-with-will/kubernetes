@@ -797,6 +797,15 @@
     "definedIn": "manifests"
   },
   {
+    "term": "Kubernetes operator",
+    "aliases": [
+      "operator pattern",
+      "Kubernetes operators"
+    ],
+    "definition": "A controller for custom resources that encodes how to run a specific app, such as a database.",
+    "definedIn": "operators"
+  },
+  {
     "term": "Kubernetes Service",
     "aliases": [
       "Kubernetes Services"
@@ -1049,15 +1058,6 @@
     ],
     "definition": "The part of a CRD that describes valid objects: fields, types, required fields and limits.",
     "definedIn": "custom-resources"
-  },
-  {
-    "term": "operator",
-    "aliases": [
-      "operators",
-      "operator pattern"
-    ],
-    "definition": "A controller for custom resources that encodes how to run a specific app, such as a database.",
-    "definedIn": "operators"
   },
   {
     "term": "owner reference",
