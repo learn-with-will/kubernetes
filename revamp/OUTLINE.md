@@ -23,7 +23,7 @@ _The parts of a cluster and what happens between kubectl apply and a running con
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
 | 2.1 | **The control plane** | `control-plane` | Concept | API server (the only door), etcd, scheduler, controller manager, cloud controller manager; everything talks through the API server. | L3 `kubernetes-architecture` | ⬜ |
-| 2.2 | **Nodes** | `nodes` | Concept | kubelet, container runtime, kube-proxy; add-ons (DNS, network plugin); from kubectl apply to a running container (stepped diagram). | L3 `kubernetes-architecture` | ⬜ |
+| 2.2 | **Nodes** | `nodes` | Concept | kubelet, container runtime, kube-proxy; add-ons (DNS, network plugin); from kubectl apply to a running container (stepped diagram). | L3 `kubernetes-architecture` | ✅ |
 
 ### 3. Your first cluster
 
@@ -62,7 +62,7 @@ _Keeping copies of the API running, and changing versions without stopping it._
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 6.1 | **Deployments** | `deployments-and-replicasets` | How-to | Deployment → ReplicaSet → Pods (stepped diagram); the café API with 3 replicas; self-healing; kubectl scale; owner references. | L7 `deployments-and-replicasets` | ⬜ |
+| 6.1 | **Deployments** | `deployments-and-replicasets` | How-to | Deployment → ReplicaSet → Pods (stepped diagram); the café API with 3 replicas; self-healing; kubectl scale; owner references. | L7 `deployments-and-replicasets` | ✅ |
 | 6.2 | **Rolling updates and rollbacks** | `rolling-updates-and-rollbacks` | How-to | Changing the image; RollingUpdate vs Recreate; maxSurge/maxUnavailable (stepped diagram); rollout status, history, undo; a bad tag stuck mid-rollout. | L15 `rolling-updates-and-rollbacks` | ⬜ |
 
 ### 7. Services
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 0 written.
+**64 lessons**, 2 written.

@@ -43,7 +43,19 @@ checkout are untouched.
   lessons), `revamp/OUTLINE.md`. Old manifest and the 144 old questions in `revamp/old/`. Five
   lessons keep their old slug: `containers-and-images`, `pods`, `deployments-and-replicasets`,
   `rolling-updates-and-rollbacks`, `production-capstone`. `validate` fails only because no lesson or
-  quiz exists yet.
+  quiz exists yet. Outline approved 2026-12-01.
+- **Step 2 (samples) written, waiting for your review:** 2.2 *Nodes* (concept, stepped diagram
+  from `kubectl apply` to a running container, heartbeats) and 6.1 *Deployments* (how-to with the
+  café API). Facts from the raw kubernetes/website sources (components, architecture, nodes,
+  controller, kube-scheduler, deployment, replicaset); kind node names (`cafe-worker2`) from kind
+  v0.33.0's own source. Real output from the 1.37 lab: the defaults the API server fills in, the
+  selector/labels mismatch error, `spec.selector ... field is immutable`, `kubectl scale` undone by
+  the next `apply`, and kubectl 1.37's delete message `pod "…" deleted from cafe namespace`.
+  Output blocks that need running Pods (`get deployments`, `get rs`, `get pods --show-labels`) follow
+  the docs' examples with the café's names, introduced as "something like this". Prose about 1,150
+  and 930 words; no sideways scroll at 375 px (the diagrams scroll inside their box, as in Docker).
+  Lab gotcha: without a controller manager no `default` service account exists, so Pods need
+  `kubectl create sa default -n <ns>` first.
 
 ---
 
