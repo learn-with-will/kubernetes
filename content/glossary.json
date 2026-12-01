@@ -1,5 +1,21 @@
 [
   {
+    "term": "annotation",
+    "aliases": [
+      "annotations"
+    ],
+    "definition": "Non-identifying key/value metadata on an object. Never used for selecting; values can be any text.",
+    "definedIn": "labels-and-selectors"
+  },
+  {
+    "term": "API group",
+    "aliases": [
+      "API groups"
+    ],
+    "definition": "A family of Kubernetes types. apps/v1 means group apps, version v1; core types have no group.",
+    "definedIn": "manifests"
+  },
+  {
     "term": "API server",
     "aliases": [
       "kube-apiserver",
@@ -143,6 +159,14 @@
     "definedIn": "containers-and-images"
   },
   {
+    "term": "dry run",
+    "aliases": [
+      "--dry-run"
+    ],
+    "definition": "Building or validating an object without saving it: client-side (kubectl only) or server-side (full validation).",
+    "definedIn": "manifests"
+  },
+  {
     "term": "etcd",
     "aliases": [],
     "definition": "The key-value store where Kubernetes keeps all cluster data. Only the API server uses it directly.",
@@ -268,6 +292,31 @@
     "definedIn": "kubernetes"
   },
   {
+    "term": "Kubernetes object",
+    "aliases": [
+      "Kubernetes objects"
+    ],
+    "definition": "A record of intent stored by the API server, such as a Pod or a Deployment. Kubernetes works to make it true.",
+    "definedIn": "manifests"
+  },
+  {
+    "term": "label",
+    "aliases": [
+      "labels"
+    ],
+    "definition": "A key/value tag in an object's metadata, used to identify and group objects.",
+    "definedIn": "labels-and-selectors"
+  },
+  {
+    "term": "label selector",
+    "aliases": [
+      "selector",
+      "selectors"
+    ],
+    "definition": "A query that matches objects by their labels, such as app=cafe-api or tier in (frontend,backend).",
+    "definedIn": "labels-and-selectors"
+  },
+  {
     "term": "manifest",
     "aliases": [
       "manifests"
@@ -280,6 +329,14 @@
     "aliases": [],
     "definition": "A tool that runs a local Kubernetes cluster in a VM or container, with one or more nodes.",
     "definedIn": "local-clusters"
+  },
+  {
+    "term": "namespace",
+    "aliases": [
+      "namespaces"
+    ],
+    "definition": "A way to isolate groups of objects in one cluster. Names must be unique only within a namespace.",
+    "definedIn": "namespaces"
   },
   {
     "term": "network plugin",
@@ -366,9 +423,27 @@
     "definedIn": "control-plane"
   },
   {
+    "term": "spec",
+    "aliases": [],
+    "definition": "The part of an object that describes its desired state. You write it.",
+    "definedIn": "manifests"
+  },
+  {
+    "term": "status",
+    "aliases": [],
+    "definition": "The part of an object that describes its current state. Kubernetes writes it.",
+    "definedIn": "manifests"
+  },
+  {
     "term": "version skew",
     "aliases": [],
     "definition": "How far apart component versions may be. kubectl is supported within one minor version of the API server.",
     "definedIn": "local-clusters"
+  },
+  {
+    "term": "YAML",
+    "aliases": [],
+    "definition": "A text format for structured data using indentation, maps and lists. Kubernetes manifests are usually YAML.",
+    "definedIn": "yaml-for-kubernetes"
   }
 ]

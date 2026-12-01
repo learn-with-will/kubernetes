@@ -1,0 +1,373 @@
+[
+ {
+  "id": "om-01",
+  "topic": "objects-and-manifests",
+  "lesson": "yaml-for-kubernetes",
+  "type": "single-choice",
+  "prompt": "A label is written version: 1.10 without quotes. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is stored as the text 1.10"
+   },
+   {
+    "id": "b",
+    "text": "YAML reads the number 1.1 and kubectl refuses it, because label values must be text"
+   },
+   {
+    "id": "c",
+    "text": "It becomes version 1.10.0"
+   },
+   {
+    "id": "d",
+    "text": "Kubernetes adds the quotes"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Quote values that must stay text: version: \"1.10\"."
+ },
+ {
+  "id": "om-02",
+  "topic": "objects-and-manifests",
+  "lesson": "yaml-for-kubernetes",
+  "type": "multiple-choice",
+  "prompt": "Which unquoted values does YAML turn into something other than text? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "yes"
+   },
+   {
+    "id": "b",
+    "text": "on"
+   },
+   {
+    "id": "c",
+    "text": "1.10"
+   },
+   {
+    "id": "d",
+    "text": "cafe-api"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "yes and on become true; 1.10 becomes the number 1.1."
+ },
+ {
+  "id": "om-03",
+  "topic": "objects-and-manifests",
+  "lesson": "yaml-for-kubernetes",
+  "type": "single-choice",
+  "prompt": "What separates two objects in one YAML file?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A blank line"
+   },
+   {
+    "id": "b",
+    "text": "A line containing only ---"
+   },
+   {
+    "id": "c",
+    "text": "A comma"
+   },
+   {
+    "id": "d",
+    "text": "A # comment"
+   }
+  ],
+  "answer": "b",
+  "explanation": "kubectl apply -f applies every object in the file."
+ },
+ {
+  "id": "om-04",
+  "topic": "objects-and-manifests",
+  "lesson": "yaml-for-kubernetes",
+  "type": "single-choice",
+  "prompt": "kubectl says: found character that cannot start any token. What is a likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A tab used for indentation"
+   },
+   {
+    "id": "b",
+    "text": "A missing apiVersion"
+   },
+   {
+    "id": "c",
+    "text": "A wrong image tag"
+   },
+   {
+    "id": "d",
+    "text": "A missing namespace"
+   }
+  ],
+  "answer": "a",
+  "explanation": "YAML indentation must use spaces, not tabs."
+ },
+ {
+  "id": "om-05",
+  "topic": "objects-and-manifests",
+  "lesson": "manifests",
+  "type": "single-choice",
+  "prompt": "Who writes an object's status section?",
+  "options": [
+   {
+    "id": "a",
+    "text": "You, in the manifest"
+   },
+   {
+    "id": "b",
+    "text": "Kubernetes and its components"
+   },
+   {
+    "id": "c",
+    "text": "kubectl when you run get"
+   },
+   {
+    "id": "d",
+    "text": "Nobody; it stays empty"
+   }
+  ],
+  "answer": "b",
+  "explanation": "You provide the spec (desired state); Kubernetes fills in the status (current state)."
+ },
+ {
+  "id": "om-06",
+  "topic": "objects-and-manifests",
+  "lesson": "manifests",
+  "type": "single-choice",
+  "prompt": "What is the apiVersion of a Deployment?",
+  "options": [
+   {
+    "id": "a",
+    "text": "v1"
+   },
+   {
+    "id": "b",
+    "text": "apps/v1"
+   },
+   {
+    "id": "c",
+    "text": "deployments/v1"
+   },
+   {
+    "id": "d",
+    "text": "core/v1"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Deployments are in the apps group; core types like Pods use just v1."
+ },
+ {
+  "id": "om-07",
+  "topic": "objects-and-manifests",
+  "lesson": "manifests",
+  "type": "single-choice",
+  "prompt": "Which dry run catches a misspelled field such as port instead of ports?",
+  "options": [
+   {
+    "id": "a",
+    "text": "--dry-run=client"
+   },
+   {
+    "id": "b",
+    "text": "--dry-run=server"
+   },
+   {
+    "id": "c",
+    "text": "Both"
+   },
+   {
+    "id": "d",
+    "text": "Neither"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Only the API server knows the full schema; the client dry run accepts the unknown field."
+ },
+ {
+  "id": "om-08",
+  "topic": "objects-and-manifests",
+  "lesson": "manifests",
+  "type": "single-choice",
+  "prompt": "What does kubectl diff -f k8s/ show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The files' history in Git"
+   },
+   {
+    "id": "b",
+    "text": "How the live objects would change if you applied the files"
+   },
+   {
+    "id": "c",
+    "text": "Differences between two clusters"
+   },
+   {
+    "id": "d",
+    "text": "The cluster's events"
+   }
+  ],
+  "answer": "b",
+  "explanation": "It exits with 1 when there are differences and 0 when there are none."
+ },
+ {
+  "id": "om-09",
+  "topic": "objects-and-manifests",
+  "lesson": "labels-and-selectors",
+  "type": "single-choice",
+  "prompt": "Which Pods does the selector app=cafe-api,tier=backend match?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Pods with either label"
+   },
+   {
+    "id": "b",
+    "text": "Pods with both labels"
+   },
+   {
+    "id": "c",
+    "text": "Pods with neither label"
+   },
+   {
+    "id": "d",
+    "text": "All Pods in the namespace"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Commas mean AND; there is no OR operator."
+ },
+ {
+  "id": "om-10",
+  "topic": "objects-and-manifests",
+  "lesson": "labels-and-selectors",
+  "type": "single-choice",
+  "prompt": "Where should you put a long, free-text note such as who to contact about an object?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In a label"
+   },
+   {
+    "id": "b",
+    "text": "In an annotation"
+   },
+   {
+    "id": "c",
+    "text": "In the object's name"
+   },
+   {
+    "id": "d",
+    "text": "In the spec"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Annotations hold non-identifying data and have no character restrictions."
+ },
+ {
+  "id": "om-11",
+  "topic": "objects-and-manifests",
+  "lesson": "labels-and-selectors",
+  "type": "fill-blank",
+  "prompt": "kubectl get pods ___ tier=backend lists only Pods labelled tier=backend.",
+  "answer": [
+   "-l",
+   "--selector"
+  ],
+  "explanation": "-l (or --selector) takes a label selector."
+ },
+ {
+  "id": "om-12",
+  "topic": "objects-and-manifests",
+  "lesson": "namespaces",
+  "type": "single-choice",
+  "prompt": "kubectl get pods shows nothing, but the café's Pods exist in the cafe namespace. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They crashed"
+   },
+   {
+    "id": "b",
+    "text": "Without -n, kubectl looks in the default namespace (or the context's namespace)"
+   },
+   {
+    "id": "c",
+    "text": "kubectl needs a restart"
+   },
+   {
+    "id": "d",
+    "text": "Pods can't be listed"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Add -n cafe, use -A, or set cafe as the context's namespace."
+ },
+ {
+  "id": "om-13",
+  "topic": "objects-and-manifests",
+  "lesson": "namespaces",
+  "type": "multiple-choice",
+  "prompt": "Which objects are cluster-wide, not in any namespace? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nodes"
+   },
+   {
+    "id": "b",
+    "text": "Namespaces"
+   },
+   {
+    "id": "c",
+    "text": "Pods"
+   },
+   {
+    "id": "d",
+    "text": "PersistentVolumes"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "Pods, Deployments and Services live in namespaces."
+ },
+ {
+  "id": "om-14",
+  "topic": "objects-and-manifests",
+  "lesson": "namespaces",
+  "type": "single-choice",
+  "prompt": "What does kubectl delete namespace cafe-test do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Deletes the namespace only if it is empty"
+   },
+   {
+    "id": "b",
+    "text": "Deletes the namespace and everything in it, without asking"
+   },
+   {
+    "id": "c",
+    "text": "Moves its objects to default"
+   },
+   {
+    "id": "d",
+    "text": "Asks for confirmation first"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The docs warn it deletes everything under the namespace."
+ }
+]

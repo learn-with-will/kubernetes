@@ -51,10 +51,10 @@ _Describing what you want in YAML files, and naming and grouping what you create
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 5.1 | **YAML for Kubernetes** | `yaml-for-kubernetes` | Concept | Maps, lists, indentation, --- between documents; quoting traps; multi-line strings; what kubectl prints for broken YAML. | L6 `yaml-and-manifests` | ⬜ |
-| 5.2 | **Manifests** | `manifests` | How-to | apiVersion, kind, metadata, spec, status; API groups and versions; kubectl create --dry-run=client -o yaml; explain; apply vs create; kubectl diff; a k8s/ folder in Git. | L6 `yaml-and-manifests` | ⬜ |
-| 5.3 | **Labels and selectors** | `labels-and-selectors` | Concept | Labels on the café's Pods; equality and set selectors, -l; recommended app.kubernetes.io labels; annotations. | L9 `labels-selectors-namespaces` | ⬜ |
-| 5.4 | **Namespaces** | `namespaces` | How-to | A new cluster's namespaces; a cafe namespace; -n and a default namespace for the context; namespaced vs cluster-wide objects; deleting a namespace. | L9 `labels-selectors-namespaces` | ⬜ |
+| 5.1 | **YAML for Kubernetes** | `yaml-for-kubernetes` | Concept | Maps, lists, indentation, --- between documents; quoting traps; multi-line strings; what kubectl prints for broken YAML. | L6 `yaml-and-manifests` | ✅ |
+| 5.2 | **Manifests** | `manifests` | How-to | apiVersion, kind, metadata, spec, status; API groups and versions; kubectl create --dry-run=client -o yaml; explain; apply vs create; kubectl diff; a k8s/ folder in Git. | L6 `yaml-and-manifests` | ✅ |
+| 5.3 | **Labels and selectors** | `labels-and-selectors` | Concept | Labels on the café's Pods; equality and set selectors, -l; recommended app.kubernetes.io labels; annotations. | L9 `labels-selectors-namespaces` | ✅ |
+| 5.4 | **Namespaces** | `namespaces` | How-to | A new cluster's namespaces; a cafe namespace; -n and a default namespace for the context; namespaced vs cluster-wide objects; deleting a namespace. | L9 `labels-selectors-namespaces` | ✅ |
 
 ### 6. Deployments
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 12 written.
+**64 lessons**, 16 written.
