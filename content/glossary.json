@@ -167,6 +167,14 @@
     "definedIn": "kustomize"
   },
   {
+    "term": "conformance",
+    "aliases": [
+      "Certified Kubernetes"
+    ],
+    "definition": "Passing the Kubernetes conformance tests, so standard manifests work the same on that platform.",
+    "definedIn": "managed-kubernetes"
+  },
+  {
     "term": "consolidation",
     "aliases": [],
     "definition": "A node autoscaler removing underutilized nodes and moving their Pods elsewhere.",
@@ -343,6 +351,15 @@
     "definedIn": "deployments-and-replicasets"
   },
   {
+    "term": "deprecated API",
+    "aliases": [
+      "deprecation",
+      "removed API"
+    ],
+    "definition": "An API version marked for removal; after removal, manifests using it are refused.",
+    "definedIn": "versions-and-upgrades"
+  },
+  {
     "term": "desired state",
     "aliases": [],
     "definition": "A description of the result you want, such as three copies of an image, rather than the steps to get there.",
@@ -409,6 +426,14 @@
     "aliases": [],
     "definition": "Encrypting data where it is stored; for Secrets, an API server setting so etcd holds them encrypted.",
     "definedIn": "secrets"
+  },
+  {
+    "term": "end of life",
+    "aliases": [
+      "EOL"
+    ],
+    "definition": "The date after which a Kubernetes minor version gets no more patches.",
+    "definedIn": "versions-and-upgrades"
   },
   {
     "term": "EndpointSlice",
@@ -845,6 +870,17 @@
     "definedIn": "logs-and-events"
   },
   {
+    "term": "managed Kubernetes",
+    "aliases": [
+      "managed cluster",
+      "EKS",
+      "GKE",
+      "AKS"
+    ],
+    "definition": "A cluster service where a provider runs the control plane, and often nodes and upgrades.",
+    "definedIn": "managed-kubernetes"
+  },
+  {
     "term": "manifest",
     "aliases": [
       "manifests"
@@ -945,6 +981,15 @@
     ],
     "definition": "Adding nodes for Pods that can't be scheduled and removing underused ones; Cluster Autoscaler and Karpenter are two implementations.",
     "definedIn": "vertical-and-cluster-autoscaling"
+  },
+  {
+    "term": "node pool",
+    "aliases": [
+      "node pools",
+      "node group"
+    ],
+    "definition": "A group of identical nodes, with the same machine type, labels and taints, managed together.",
+    "definedIn": "managed-kubernetes"
   },
   {
     "term": "node-pressure eviction",
@@ -1482,6 +1527,14 @@
     "aliases": [],
     "definition": "How far apart component versions may be. kubectl is supported within one minor version of the API server.",
     "definedIn": "local-clusters"
+  },
+  {
+    "term": "version skew policy",
+    "aliases": [
+      "version skew"
+    ],
+    "definition": "Rules for how far apart Kubernetes component versions may be, e.g. kubelet up to three minor versions older.",
+    "definedIn": "versions-and-upgrades"
   },
   {
     "term": "VerticalPodAutoscaler",

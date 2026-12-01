@@ -214,8 +214,8 @@ _Clusters someone else runs for you, and keeping any cluster up to date._
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 20.1 | **Managed Kubernetes** | `managed-kubernetes` | Concept | What EKS, GKE and AKS run for you and what stays yours; node pools; shared responsibility; what drives the bill. | *(new)* | ⬜ |
-| 20.2 | **Versions and upgrades** | `versions-and-upgrades` | Concept | Three releases a year and about 14 months of patches; version skew; deprecated and removed APIs; upgrade order. | *(new)* | ⬜ |
+| 20.1 | **Managed Kubernetes** | `managed-kubernetes` | Concept | What EKS, GKE and AKS run for you and what stays yours; node pools; shared responsibility; what drives the bill. | *(new)* | ✅ |
+| 20.2 | **Versions and upgrades** | `versions-and-upgrades` | Concept | Three releases a year and about 14 months of patches; version skew; deprecated and removed APIs; upgrade order. | *(new)* | ✅ |
 
 ### 21. Final project
 
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 61 written.
+**64 lessons**, 63 written.

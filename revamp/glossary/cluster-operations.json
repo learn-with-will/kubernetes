@@ -1,0 +1,55 @@
+[
+ {
+  "term": "managed Kubernetes",
+  "aliases": [
+   "managed cluster",
+   "EKS",
+   "GKE",
+   "AKS"
+  ],
+  "definition": "A cluster service where a provider runs the control plane, and often nodes and upgrades.",
+  "definedIn": "managed-kubernetes"
+ },
+ {
+  "term": "node pool",
+  "aliases": [
+   "node pools",
+   "node group"
+  ],
+  "definition": "A group of identical nodes, with the same machine type, labels and taints, managed together.",
+  "definedIn": "managed-kubernetes"
+ },
+ {
+  "term": "conformance",
+  "aliases": [
+   "Certified Kubernetes"
+  ],
+  "definition": "Passing the Kubernetes conformance tests, so standard manifests work the same on that platform.",
+  "definedIn": "managed-kubernetes"
+ },
+ {
+  "term": "version skew policy",
+  "aliases": [
+   "version skew"
+  ],
+  "definition": "Rules for how far apart Kubernetes component versions may be, e.g. kubelet up to three minor versions older.",
+  "definedIn": "versions-and-upgrades"
+ },
+ {
+  "term": "end of life",
+  "aliases": [
+   "EOL"
+  ],
+  "definition": "The date after which a Kubernetes minor version gets no more patches.",
+  "definedIn": "versions-and-upgrades"
+ },
+ {
+  "term": "deprecated API",
+  "aliases": [
+   "deprecation",
+   "removed API"
+  ],
+  "definition": "An API version marked for removal; after removal, manifests using it are refused.",
+  "definedIn": "versions-and-upgrades"
+ }
+]

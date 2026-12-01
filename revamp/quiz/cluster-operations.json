@@ -1,0 +1,230 @@
+[
+ {
+  "id": "co-01",
+  "topic": "cluster-operations",
+  "lesson": "managed-kubernetes",
+  "type": "single-choice",
+  "prompt": "What does a managed control plane typically mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "You run etcd yourself"
+   },
+   {
+    "id": "b",
+    "text": "The provider manages the control plane's scale, availability, patches and upgrades"
+   },
+   {
+    "id": "c",
+    "text": "The provider runs your app"
+   },
+   {
+    "id": "d",
+    "text": "There are no nodes"
+   }
+  ],
+  "answer": "b",
+  "explanation": "You still own your manifests, data and security settings."
+ },
+ {
+  "id": "co-02",
+  "topic": "cluster-operations",
+  "lesson": "managed-kubernetes",
+  "type": "single-choice",
+  "prompt": "Which stays the café's job on a managed cluster?",
+  "options": [
+   {
+    "id": "a",
+    "text": "etcd backups"
+   },
+   {
+    "id": "b",
+    "text": "Backups of the café's own database data"
+   },
+   {
+    "id": "c",
+    "text": "Patching the API server"
+   },
+   {
+    "id": "d",
+    "text": "Control-plane availability"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The provider keeps Kubernetes running; your app and its data are yours."
+ },
+ {
+  "id": "co-03",
+  "topic": "cluster-operations",
+  "lesson": "managed-kubernetes",
+  "type": "single-choice",
+  "prompt": "What is a node pool?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A group of Pods"
+   },
+   {
+    "id": "b",
+    "text": "A group of identical nodes managed together"
+   },
+   {
+    "id": "c",
+    "text": "A storage class"
+   },
+   {
+    "id": "d",
+    "text": "A namespace"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Pools per hardware type and zone support scheduling rules."
+ },
+ {
+  "id": "co-04",
+  "topic": "cluster-operations",
+  "lesson": "managed-kubernetes",
+  "type": "single-choice",
+  "prompt": "Oversized resource requests cost money on a cloud cluster because...",
+  "options": [
+   {
+    "id": "a",
+    "text": "requests are billed per byte"
+   },
+   {
+    "id": "b",
+    "text": "they decide how many Pods fit per node, so more nodes are kept"
+   },
+   {
+    "id": "c",
+    "text": "they disable autoscaling"
+   },
+   {
+    "id": "d",
+    "text": "they create load balancers"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Node autoscalers also work from requests."
+ },
+ {
+  "id": "co-05",
+  "topic": "cluster-operations",
+  "lesson": "versions-and-upgrades",
+  "type": "single-choice",
+  "prompt": "How many Kubernetes minor versions are supported at a time?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One"
+   },
+   {
+    "id": "b",
+    "text": "The most recent three"
+   },
+   {
+    "id": "c",
+    "text": "Five"
+   },
+   {
+    "id": "d",
+    "text": "All since 1.0"
+   }
+  ],
+  "answer": "b",
+  "explanation": "As of 2026-12-01: 1.37, 1.36 and 1.35."
+ },
+ {
+  "id": "co-06",
+  "topic": "cluster-operations",
+  "lesson": "versions-and-upgrades",
+  "type": "fill-blank",
+  "prompt": "Each minor version gets roughly ___ months of patch support (12 standard plus 2 maintenance).",
+  "answer": [
+   "14",
+   "fourteen"
+  ],
+  "explanation": "Then it reaches end of life."
+ },
+ {
+  "id": "co-07",
+  "topic": "cluster-operations",
+  "lesson": "versions-and-upgrades",
+  "type": "single-choice",
+  "prompt": "How do you upgrade from 1.35 to 1.37?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Directly"
+   },
+   {
+    "id": "b",
+    "text": "Through 1.36 first: skipping minor versions is unsupported"
+   },
+   {
+    "id": "c",
+    "text": "Nodes first, then the control plane"
+   },
+   {
+    "id": "d",
+    "text": "Reinstall the cluster"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Control plane first, then nodes, one minor version at a time."
+ },
+ {
+  "id": "co-08",
+  "topic": "cluster-operations",
+  "lesson": "versions-and-upgrades",
+  "type": "single-choice",
+  "prompt": "How far may a kubelet be behind the API server?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Not at all"
+   },
+   {
+    "id": "b",
+    "text": "Up to three minor versions older, never newer"
+   },
+   {
+    "id": "c",
+    "text": "One minor version either way"
+   },
+   {
+    "id": "d",
+    "text": "Any amount"
+   }
+  ],
+  "answer": "b",
+  "explanation": "kubectl must be within one minor version either way."
+ },
+ {
+  "id": "co-09",
+  "topic": "cluster-operations",
+  "lesson": "versions-and-upgrades",
+  "type": "single-choice",
+  "prompt": "An old chart uses autoscaling/v2beta2. What happens on Kubernetes 1.37?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It works"
+   },
+   {
+    "id": "b",
+    "text": "It's refused: that version is no longer served (since 1.26)"
+   },
+   {
+    "id": "c",
+    "text": "It's converted automatically"
+   },
+   {
+    "id": "d",
+    "text": "Only a warning"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Use autoscaling/v2; kubectl convert can rewrite old files."
+ }
+]
