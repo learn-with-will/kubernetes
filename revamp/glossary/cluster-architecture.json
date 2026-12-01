@@ -1,0 +1,93 @@
+[
+ {
+  "term": "Pod",
+  "aliases": [
+   "Pods",
+   "pod"
+  ],
+  "definition": "The smallest thing Kubernetes runs: one or more containers that are placed, started and stopped together.",
+  "definedIn": "control-plane"
+ },
+ {
+  "term": "API server",
+  "aliases": [
+   "kube-apiserver",
+   "Kubernetes API"
+  ],
+  "definition": "The control-plane component that exposes the Kubernetes API. Every component and every kubectl command goes through it.",
+  "definedIn": "control-plane"
+ },
+ {
+  "term": "etcd",
+  "aliases": [],
+  "definition": "The key-value store where Kubernetes keeps all cluster data. Only the API server uses it directly.",
+  "definedIn": "control-plane"
+ },
+ {
+  "term": "scheduler",
+  "aliases": [
+   "kube-scheduler"
+  ],
+  "definition": "The control-plane component that picks a node for each new Pod and records its choice.",
+  "definedIn": "control-plane"
+ },
+ {
+  "term": "controller manager",
+  "aliases": [
+   "kube-controller-manager"
+  ],
+  "definition": "The control-plane program that runs the built-in controllers in one process.",
+  "definedIn": "control-plane"
+ },
+ {
+  "term": "cloud controller manager",
+  "aliases": [
+   "cloud-controller-manager"
+  ],
+  "definition": "The control-plane component that runs cloud-specific controllers. Local clusters don't have one.",
+  "definedIn": "control-plane"
+ },
+ {
+  "term": "node",
+  "aliases": [
+   "nodes",
+   "worker node"
+  ],
+  "definition": "A physical or virtual machine that belongs to a cluster and runs Pods.",
+  "definedIn": "kubernetes"
+ },
+ {
+  "term": "kubelet",
+  "aliases": [],
+  "definition": "The agent on each node that makes sure the Pods assigned to it are running and reports their status.",
+  "definedIn": "nodes"
+ },
+ {
+  "term": "kube-proxy",
+  "aliases": [],
+  "definition": "The component on each node that keeps network rules so Services reach their Pods. Optional when the network plugin does this.",
+  "definedIn": "nodes"
+ },
+ {
+  "term": "binding",
+  "aliases": [],
+  "definition": "The scheduler telling the API server which node a Pod should run on.",
+  "definedIn": "nodes"
+ },
+ {
+  "term": "network plugin",
+  "aliases": [
+   "CNI plugin"
+  ],
+  "definition": "An add-on that gives every Pod an address and lets Pods talk to each other.",
+  "definedIn": "nodes"
+ },
+ {
+  "term": "heartbeat",
+  "aliases": [
+   "heartbeats"
+  ],
+  "definition": "A node's regular report that it is alive: status updates and a Lease in the kube-node-lease namespace.",
+  "definedIn": "nodes"
+ }
+]

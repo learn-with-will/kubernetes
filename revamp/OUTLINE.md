@@ -22,7 +22,7 @@ _The parts of a cluster and what happens between kubectl apply and a running con
 
 | # | Lesson | Slug | Kind | Content | From (old lessons) | Status |
 |---|---|---|---|---|---|---|
-| 2.1 | **The control plane** | `control-plane` | Concept | API server (the only door), etcd, scheduler, controller manager, cloud controller manager; everything talks through the API server. | L3 `kubernetes-architecture` | ⬜ |
+| 2.1 | **The control plane** | `control-plane` | Concept | API server (the only door), etcd, scheduler, controller manager, cloud controller manager; everything talks through the API server. | L3 `kubernetes-architecture` | ✅ |
 | 2.2 | **Nodes** | `nodes` | Concept | kubelet, container runtime, kube-proxy; add-ons (DNS, network plugin); from kubectl apply to a running container (stepped diagram). | L3 `kubernetes-architecture` | ✅ |
 
 ### 3. Your first cluster
@@ -225,4 +225,4 @@ _Everything together: the café, secured, scaled and shipped._
 |---|---|---|---|---|---|---|
 | 21.1 | **Project: the café in production** | `production-capstone` | Project | Pod Security restricted, RBAC, network policies, Kustomize overlays, an HPA and a PodDisruptionBudget, a Gateway with TLS, probes and resources, logs and metrics; a release drill. | L24 `production-capstone` | ⬜ |
 
-**64 lessons**, 5 written.
+**64 lessons**, 6 written.

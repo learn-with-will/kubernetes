@@ -1,0 +1,281 @@
+[
+ {
+  "id": "ca-01",
+  "topic": "cluster-architecture",
+  "lesson": "control-plane",
+  "type": "single-choice",
+  "prompt": "Which component do all other components and kubectl talk to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "etcd"
+   },
+   {
+    "id": "b",
+    "text": "The API server"
+   },
+   {
+    "id": "c",
+    "text": "The scheduler"
+   },
+   {
+    "id": "d",
+    "text": "The kubelet"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The API server is the front end of the control plane; the others never talk to each other directly."
+ },
+ {
+  "id": "ca-02",
+  "topic": "cluster-architecture",
+  "lesson": "control-plane",
+  "type": "single-choice",
+  "prompt": "Where is the café's Deployment stored once you apply it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "On every node's disk"
+   },
+   {
+    "id": "b",
+    "text": "In etcd, through the API server"
+   },
+   {
+    "id": "c",
+    "text": "Inside kubectl"
+   },
+   {
+    "id": "d",
+    "text": "In the container image"
+   }
+  ],
+  "answer": "b",
+  "explanation": "etcd is the backing store for all cluster data; only the API server uses it directly."
+ },
+ {
+  "id": "ca-03",
+  "topic": "cluster-architecture",
+  "lesson": "control-plane",
+  "type": "single-choice",
+  "prompt": "What does the scheduler do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Starts containers on nodes"
+   },
+   {
+    "id": "b",
+    "text": "Picks a node for each new Pod and records its choice"
+   },
+   {
+    "id": "c",
+    "text": "Stores all cluster data"
+   },
+   {
+    "id": "d",
+    "text": "Builds images"
+   }
+  ],
+  "answer": "b",
+  "explanation": "It only chooses; the kubelet on the chosen node starts the containers."
+ },
+ {
+  "id": "ca-04",
+  "topic": "cluster-architecture",
+  "lesson": "control-plane",
+  "type": "match-pair",
+  "prompt": "Match each built-in controller to its job.",
+  "pairs": [
+   {
+    "left": "Node controller",
+    "right": "Notices and responds when nodes go down"
+   },
+   {
+    "left": "Job controller",
+    "right": "Creates Pods to run one-off tasks to completion"
+   },
+   {
+    "left": "ServiceAccount controller",
+    "right": "Creates default accounts for new namespaces"
+   }
+  ],
+  "explanation": "All of them run inside kube-controller-manager."
+ },
+ {
+  "id": "ca-05",
+  "topic": "cluster-architecture",
+  "lesson": "control-plane",
+  "type": "single-choice",
+  "prompt": "Does a cluster on your own laptop have a cloud-controller-manager?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, every cluster needs one"
+   },
+   {
+    "id": "b",
+    "text": "No, it only exists for clusters in a cloud"
+   },
+   {
+    "id": "c",
+    "text": "Only if it has more than one node"
+   },
+   {
+    "id": "d",
+    "text": "Only while kubectl is running"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The docs say a learning environment inside your own PC has no cloud controller manager."
+ },
+ {
+  "id": "ca-06",
+  "topic": "cluster-architecture",
+  "lesson": "nodes",
+  "type": "multiple-choice",
+  "prompt": "Which parts run on every node? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubelet"
+   },
+   {
+    "id": "b",
+    "text": "A container runtime"
+   },
+   {
+    "id": "c",
+    "text": "etcd"
+   },
+   {
+    "id": "d",
+    "text": "kube-proxy (unless the network plugin does its job)"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "etcd belongs to the control plane. kube-proxy is optional when a network plugin implements Services itself."
+ },
+ {
+  "id": "ca-07",
+  "topic": "cluster-architecture",
+  "lesson": "nodes",
+  "type": "ordering",
+  "prompt": "Put the steps from kubectl apply to a running container in order.",
+  "items": [
+   {
+    "id": "a",
+    "text": "The API server stores the new Pod without a node"
+   },
+   {
+    "id": "b",
+    "text": "The scheduler binds the Pod to a node"
+   },
+   {
+    "id": "c",
+    "text": "The kubelet on that node sees the Pod"
+   },
+   {
+    "id": "d",
+    "text": "The container runtime pulls the image and starts the container"
+   },
+   {
+    "id": "e",
+    "text": "The kubelet reports the Pod's status to the API server"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": "Each part watches the API server and writes its result back."
+ },
+ {
+  "id": "ca-08",
+  "topic": "cluster-architecture",
+  "lesson": "nodes",
+  "type": "single-choice",
+  "prompt": "No node has enough free memory for a new Pod. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The scheduler starts it anyway"
+   },
+   {
+    "id": "b",
+    "text": "The Pod stays unscheduled (Pending) until a node becomes suitable"
+   },
+   {
+    "id": "c",
+    "text": "The Pod is deleted"
+   },
+   {
+    "id": "d",
+    "text": "The API server rejects it"
+   }
+  ],
+  "answer": "b",
+  "explanation": "If filtering leaves no node, the Pod remains unscheduled until the scheduler can place it."
+ },
+ {
+  "id": "ca-09",
+  "topic": "cluster-architecture",
+  "lesson": "nodes",
+  "type": "single-choice",
+  "prompt": "A node loses power. By default, how long does the node controller wait after marking it Unknown before evicting its Pods?",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 seconds"
+   },
+   {
+    "id": "b",
+    "text": "1 minute"
+   },
+   {
+    "id": "c",
+    "text": "5 minutes"
+   },
+   {
+    "id": "d",
+    "text": "Never"
+   }
+  ],
+  "answer": "c",
+  "explanation": "The node controller waits 5 minutes between marking the node Unknown and the first eviction request."
+ },
+ {
+  "id": "ca-10",
+  "topic": "cluster-architecture",
+  "lesson": "nodes",
+  "type": "single-choice",
+  "prompt": "A bare Pod (not part of a Deployment) was on a node that failed. What happens to it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It starts on another node automatically"
+   },
+   {
+    "id": "b",
+    "text": "It is gone; nothing recreates it"
+   },
+   {
+    "id": "c",
+    "text": "It waits on the node until power returns"
+   },
+   {
+    "id": "d",
+    "text": "kubectl moves it"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Only Pods that belong to something like a Deployment are replaced elsewhere."
+ }
+]
